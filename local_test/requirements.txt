@@ -1,0 +1,8 @@
+# Controller'lar (bizimki ve örnek rakipler) için Python paketleri.
+# Python 3.10 önerilir (resmi Docker imajı Ubuntu 22.04 -> Python 3.10).
+# 3.11 ve 3.12 de bu sürümlerle çalışır; 3.13 çalışmaz (numpy 1.26.4'ün 3.13 paketi yok).
+# Resmi controllers/Dockerfile sürüm sabitlemiyor; yerelde tekrarlanabilirlik için sabitledik.
+numpy==1.26.4
+opencv-python==4.8.1.78
+scipy==1.11.4
+ahrs==0.3.1
