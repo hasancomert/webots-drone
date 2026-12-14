@@ -185,6 +185,15 @@ class KomutSatiriTest(unittest.TestCase):
             subprocess.run(arac + ['--cikti', str(Path(tmp) / 'b.wbt')], check=True, capture_output=True, timeout=60)
             self.assertEqual((Path(tmp) / '.b.wbproj').read_text(encoding='utf-8'), 'kullanicinin duzeni')
 
+    def test_demo_dunyalari_ureticiyle_guncel(self):
+        """worlds/demo.wbt ve yedek.wbt, üreticinin bugünkü çıktısıyla aynı olmalı
+        (üretici değişip dünyalar yeniden üretilmezse demo eski dünyayla açılır)."""
+        for ad, seed in (('demo', 121), ('yedek', 123)):
+            beklenen = D.dunya_metni(L.Labirent(5, seed, 2), ayarlar=['--mod=llm', '--model=qwen2.5:3b'])
+            dosya = KOK / 'worlds' / f'{ad}.wbt'
+            self.assertEqual(dosya.read_bytes().decode('utf-8'), beklenen, f'{ad}.wbt eski: tools/dunya_uret.py ile yeniden üretin')
+            self.assertEqual((KOK / 'worlds' / f'.{ad}.wbproj').read_text(encoding='utf-8'), D.wbproj_metni())
+
     def test_gecersiz_mod_reddedilir(self):
         sonuc = subprocess.run(
             [sys.executable, str(KOK / 'tools' / 'dunya_uret.py'), '--seed', '1', '--mod', 'uydurma'],

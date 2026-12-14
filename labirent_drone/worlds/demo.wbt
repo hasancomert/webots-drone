@@ -1,0 +1,359 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/bitcraze/crazyflie/protos/Crazyflie.proto"
+WorldInfo {
+  info [
+    "Labirent drone: 5x5, seed 121"
+    "tools/dunya_uret.py ile uretildi"
+  ]
+  title "Labirent Drone"
+}
+Viewpoint {
+  orientation -0.4579 0.4579 0.762 1.8393
+  position 0 -4.0661 8.2114
+  fieldOfView 0.95
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 21 21
+  appearance PBRAppearance { baseColor 0.93 0.93 0.9 roughness 1 metalness 0 }
+}
+DEF BASLANGIC_PEDI Pose { translation 0 0 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.96 0.76 0.15 roughness 1 metalness 0 } geometry Cylinder { height 0.002 radius 0.2 } } ] }
+DEF DRONE_ISARETI Pose { translation 0 0 0.012 children [ Shape { appearance PBRAppearance { baseColor 1 0.45 0 transparency 0.25 roughness 1 metalness 0 emissiveColor 0.6 0.25 0 } geometry Cylinder { height 0.002 radius 0.11 } } ] }
+DEF CIKIS_ISARETI Pose {
+  translation 0 -1.8 0
+  children [
+    Pose { translation 0 0 0.002 children [ Shape { appearance DEF CIKIS PBRAppearance { baseColor 0.1 0.72 0.3 roughness 0.5 metalness 0 emissiveColor 0 0.25 0.08 } geometry Box { size 0.52 0.52 0.004 } } ] }
+    Pose { translation 0.3 0.3 0.4 children [ Shape { appearance USE CIKIS geometry DEF KAPI_DIREGI Cylinder { height 0.8 radius 0.04 } } ] }
+    Pose { translation -0.3 0.3 0.4 children [ Shape { appearance USE CIKIS geometry USE KAPI_DIREGI } ] }
+    Pose { translation 0 0.3 0.8 children [ Shape { appearance USE CIKIS geometry Box { size 0.68 0.06 0.06 } } ] }
+  ]
+}
+Solid {
+  children [
+    DEF DIREKLER Group {
+      children [
+        Pose { translation -1.5 -1.5 0.255 children [ Shape { appearance DEF DIREK PBRAppearance { baseColor 0.13 0.16 0.22 roughness 0.7 metalness 0 } geometry DEF DIREK_KUTU Box { size 0.05 0.05 0.51 } } ] }
+        Pose { translation -1.5 -0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -1.5 -0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -1.5 0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -1.5 0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -1.5 1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.9 -1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.9 -0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.9 -0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.9 0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.9 0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.9 1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.3 -1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.3 -0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.3 -0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.3 0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.3 0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation -0.3 1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.3 -1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.3 -0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.3 -0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.3 0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.3 0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.3 1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.9 -1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.9 -0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.9 -0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.9 0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.9 0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 0.9 1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 1.5 -1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 1.5 -0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 1.5 -0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 1.5 0.3 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 1.5 0.9 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+        Pose { translation 1.5 1.5 0.255 children [ Shape { appearance USE DIREK geometry USE DIREK_KUTU } ] }
+      ]
+    }
+  ]
+  boundingObject USE DIREKLER
+  name "direkler"
+}
+Solid {
+  translation -1.2 -0.9 0.25
+  children [
+    Shape { appearance DEF DUVAR PBRAppearance { baseColor 0.22 0.27 0.36 roughness 0.7 metalness 0 } geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_0_0_K"
+}
+Solid {
+  translation -1.2 -1.5 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_0_0_G"
+}
+Solid {
+  translation -1.5 -1.2 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_0_0_B"
+}
+Solid {
+  translation -1.5 -0.6 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_0_1_B"
+}
+Solid {
+  translation -1.5 0 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_0_2_B"
+}
+Solid {
+  translation -0.9 0.6 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_0_3_D"
+}
+Solid {
+  translation -1.5 0.6 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_0_3_B"
+}
+Solid {
+  translation -1.2 1.5 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_0_4_K"
+}
+Solid {
+  translation -0.9 1.2 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_0_4_D"
+}
+Solid {
+  translation -1.5 1.2 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_0_4_B"
+}
+Solid {
+  translation -0.6 -1.5 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_1_0_G"
+}
+Solid {
+  translation -0.6 -0.3 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_1_1_K"
+}
+Solid {
+  translation -0.3 -0.6 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_1_1_D"
+}
+Solid {
+  translation -0.3 0 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_1_2_D"
+}
+Solid {
+  translation -0.3 0.6 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_1_3_D"
+}
+Solid {
+  translation -0.6 1.5 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_1_4_K"
+}
+Solid {
+  translation 0 -0.3 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_2_1_K"
+}
+Solid {
+  translation 0.3 0 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_2_2_D"
+}
+Solid {
+  translation 0 1.5 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_2_4_K"
+}
+Solid {
+  translation 0.3 1.2 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_2_4_D"
+}
+Solid {
+  translation 0.9 -1.2 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_3_0_D"
+}
+Solid {
+  translation 0.6 -1.5 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_3_0_G"
+}
+Solid {
+  translation 0.9 -0.6 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_3_1_D"
+}
+Solid {
+  translation 0.6 0.3 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_3_2_K"
+}
+Solid {
+  translation 0.9 0.6 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_3_3_D"
+}
+Solid {
+  translation 0.6 1.5 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_3_4_K"
+}
+Solid {
+  translation 1.5 -1.2 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_4_0_D"
+}
+Solid {
+  translation 1.2 -1.5 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_4_0_G"
+}
+Solid {
+  translation 1.5 -0.6 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_4_1_D"
+}
+Solid {
+  translation 1.5 0 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_4_2_D"
+}
+Solid {
+  translation 1.5 0.6 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_4_3_D"
+}
+Solid {
+  translation 1.2 1.5 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.55 0.04 0.5 } }
+  ]
+  boundingObject Box { size 0.55 0.04 0.5 }
+  name "duvar_4_4_K"
+}
+Solid {
+  translation 1.5 1.2 0.25
+  children [
+    Shape { appearance USE DUVAR geometry Box { size 0.04 0.55 0.5 } }
+  ]
+  boundingObject Box { size 0.04 0.55 0.5 }
+  name "duvar_4_4_D"
+}
+Crazyflie {
+  translation 0 0 0.015
+  controller "labirent_drone"
+  controllerArgs [
+    "--n=5"
+    "--boy=0.6"
+    "--irtifa=0.3"
+    "--mod=llm"
+    "--model=qwen2.5:3b"
+  ]
+  supervisor TRUE
+}
