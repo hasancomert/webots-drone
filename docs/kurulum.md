@@ -123,4 +123,4 @@ xvfb-run -a /opt/webots/webots --batch --minimize --mode=fast --no-rendering --s
 - Varsayılan maç `Red is KO. Blue wins!` ile bitti.
 - Kamera kullanan controller'larda hız düşecek: kamera görüntüsü yazılımla çiziliyor. Bunu Aşama 2'de ölçeceğim.
 
-Not: Bu oturumda varsayılan hakem maç bitince Webots'u kapatmıyor; maç sonucunu çıktıdan okuyup Webots'u elle kapattım. Sonucu dosyaya yazıp kapanan hakem Aşama 2'de (`local_test/`) gelecek.
+Not: Varsayılan hakem maç bitince Webots'u kapatmıyor; yukarıdaki ölçümlerde sonucu çıktıdan okuyup Webots'u elle kapattım. Aşama 2'den beri maçlar `local_test/run_matches.py` ile koşuyor: sonucu dosyaya yazan ve Webots'u kapatan bir hakem kopyası kullanıyor. Kullanımı `local_test/README.md`'de.

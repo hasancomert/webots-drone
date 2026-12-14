@@ -1,0 +1,44 @@
+{
+  "alice": {
+    "repo": "https://github.com/cyberbotics/wrestling-alice",
+    "commit": "990c4e47e73973be195be3fa3db24b96805b58bb",
+    "date": "2023-06-28",
+    "path": "controllers/participant",
+    "license": "Apache-2.0"
+  },
+  "bob": {
+    "repo": "https://github.com/cyberbotics/wrestling-bob",
+    "commit": "921ca4e7ebdb6807747484af2e93423ba5fbb332",
+    "date": "2023-06-28",
+    "path": "controllers/participant",
+    "license": "Apache-2.0"
+  },
+  "charlie": {
+    "repo": "https://github.com/cyberbotics/wrestling-charlie",
+    "commit": "62832e92d753eb621effc6340d5fc15e8af521a9",
+    "date": "2023-06-28",
+    "path": "controllers/participant",
+    "license": "Apache-2.0"
+  },
+  "david": {
+    "repo": "https://github.com/cyberbotics/wrestling-david",
+    "commit": "3aeb655f757fa32d4d8d3b3a8161707198ba322b",
+    "date": "2023-06-28",
+    "path": "controllers/participant",
+    "license": "Apache-2.0"
+  },
+  "eve": {
+    "repo": "https://github.com/cyberbotics/wrestling-eve",
+    "commit": "12abe15d1c82f70403ae7d7ad598cb8e51be217d",
+    "date": "2023-06-28",
+    "path": "controllers/participant",
+    "license": "Apache-2.0"
+  },
+  "fatima": {
+    "repo": "https://github.com/cyberbotics/wrestling-fatima",
+    "commit": "bdf7c7e128813528ba8ddb35f59b4f0d622bf846",
+    "date": "2023-06-28",
+    "path": "controllers/participant",
+    "license": "Apache-2.0"
+  }
+}
