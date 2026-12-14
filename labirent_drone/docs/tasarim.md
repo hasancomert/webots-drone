@@ -1,0 +1,110 @@
+# Tasarım: Labirentten çıkışı bulan drone (Webots + yerel LLM)
+
+Tarih: 2026-12-14. Kullanıcının onayladığı tasarımın yazılı hâli. "Benim kararım" diye işaretli satırları uygulamada ben belirledim; değiştirilebilir.
+
+## Amaç
+
+Ders projesi. Hoca öğrencinin ekranına yaklaşık 1 dakika bakacak. Bu sürede şunlar net görünmeli:
+
+1. Drone, haritasını bilmediği bir labirentin içine bırakılıyor.
+2. Kendi sensörleriyle yol bulup çıkıştan çıkıyor.
+3. Kavşaklarda kararı yerel bir dil modeli (LLM) veriyor, gerekçesi ekranda okunuyor.
+4. LLM kötü bir şey yapsa da drone yine çıkıyor.
+
+Sunum yok. Görsel olarak düzgün ve güvenilir çalışan bir demo yeterli. Süre 3 gün.
+
+## Hedefler
+
+- Webots'ta gerçek bir drone modeli (Crazyflie) labirentte uçar ve çıkışı bulur.
+- LLM kavşaklarda karar verir. Kararı ve tek cümlelik gerekçesi 3D görüntünün üstünde yazar.
+- Klasik algoritma (Trémaux) çıkışı garanti eder. LLM hep bu algoritmanın izin verdiği seçenekler arasından seçer.
+- Demo tek komutla açılır ve yaklaşık 1 dakikada biter.
+
+## Hedef olmayanlar
+
+- LLM'in klasik algoritmadan "daha iyi" olduğunu kanıtlamak. Demo bunu iddia etmez.
+- Gerçekçi konum kestirimi (SLAM). Konum simülatörün GPS'inden gelir; raporda varsayım olarak yazılır.
+- Kameradan görüntü işleme.
+- Tarayıcı arayüzü. Arkadaş grubunun projesi (MuJoCo + tarayıcı) ile karışmaması için her şey Webots penceresinde.
+
+## Kısıtlar
+
+- Webots R2023b. Kullanıcının laptopunda kurulu: Windows, RTX 4060, Python 3.10 sanal ortamı (`C:\webots-ws\venv`).
+- Controller yalnız standart kütüphane ve numpy kullanır (sanal ortamda var). Ek paket yok.
+- LLM: kullanıcının laptopunda Ollama, küçük bir model. Model adı laptopta ölçülerek seçilir.
+- Geliştirme ortamında (bulut container) GPU ve Ollama yok. LLM yerine sahte bir karar verici kullanılır, gerçek LLM laptopta denenir.
+- Arkadaş grubunun kodu kullanılmaz.
+- Kod, kullanıcının isteğiyle güreş projesinin reposunda kendi klasöründe durur (`labirent_drone/`, ayrı bir Webots projesi). Güreş dosyalarına dokunulmaz.
+
+## Yaklaşımlar
+
+| Yaklaşım | Artısı | Eksisi | Karar |
+|---|---|---|---|
+| **Webots + Crazyflie** | Kurulu; gerçek drone modeli ve fizik; Bitcraze'in MIT lisanslı uçuş kontrolcüsü hazır; arkadaş projesinden belirgin farklı | Uçuş ayarı ve 3D görünüm için zaman gerekir | **Seçildi** |
+| Tarayıcıda 3D (Three.js) | Görsel kontrol tam | Arkadaş projesine benzer görünür; fizik yok | Elendi |
+| 2D pygame | En hızlı | Drone gibi görünmez, zayıf demo | Elendi |
+
+## Tasarım
+
+### Labirent
+
+- Bir sayıdan (seed) üretilen N×N ızgara.
+  - Önce geri izlemeli rastgele DFS ile mükemmel labirent kurulur.
+  - Sonra birkaç iç duvar kaldırılıp döngü eklenir. Döngü olunca Trémaux'nun "geri dön" kuralı da görünür.
+- **Başlangıç:** orta hücre. Drone labirentin içine bırakılır.
+- **Çıkış:** başlangıca yol mesafesi en uzak kenar hücresinin dış duvarındaki açıklık.
+- **Ölçüler (benim kararım):** demo için 5×5, hücre 0,6 m, duvar yüksekliği 0,5 m, uçuş irtifası 0,3 m.
+- Üretici bir Webots dünyası (`.wbt`) yazar: duvarlar, zemin, çıkış işareti, başlangıç pedi, drone ve kamera açısı.
+
+### Drone ne biliyor?
+
+- **Bildikleri:** labirentin dış sınırı (N ve hücre boyu) ve kendi konumu (GPS).
+- **Bilmedikleri:** iç duvarlar. Bunları her hücre merkezinde 4 mesafe sensörüyle (en çok 2 m, gürültüsüz) ölçer. Sensör mesafesi yarım hücreden belirgin büyükse o yön açıktır.
+
+### Uçuş
+
+- Bitcraze'in `pid_velocity_fixed_height_controller` kontrolcüsü aynen kullanılır (MIT, başlık korunur).
+- Üstüne konum için P-denetleyici eklenir: hücre merkezine doğru hız komutu, hız sınırlı.
+- **Yön (benim kararım):** drone yönünü değiştirmez, hep doğuya bakar. Böylece sensörler doğrudan pusula yönlerine karşılık gelir.
+
+### Karar (Trémaux + LLM)
+
+- İşaretler geçitlerin uçlarına konur, Wikipedia'daki kurallarla:
+  1. Yalnız az önce geçilen giriş işaretliyse ya da hiçbir giriş işaretli değilse işaretsiz bir giriş seçilir.
+  2. Başka girişler işaretliyse ve geldiği giriş iki kez işaretli değilse geldiği yoldan geri döner.
+  3. Hiçbiri olmazsa en az işaretli girişlerden biri seçilir.
+- **Çıkış kuralı:** bulunulan hücrede dış duvara açılan bir taraf varsa doğrudan çıkılır.
+- **LLM'e sorulan durum:** kurallar birden fazla seçeneğe izin veriyorsa ("herhangi biri" denen yerler). Seçenek tek ise karar otomatiktir.
+- **LLM'e giden bilgi:**
+  - konum ve labirent boyutu,
+  - her seçenek için: komşu hücreye kaç kez gidildiği, sensörün o yönde ne kadar açık koridor gördüğü ve dış duvara kaç hücre kaldığı,
+  - son hamleler.
+- **LLM'in cevabı:** JSON `{"gerekce": "...", "yon": "..."}`. `yon` alanı JSON şemasıyla yalnız izinli seçeneklerle sınırlıdır.
+- **Yedek:** cevap geçersizse ya da süre aşılırsa (benim kararım: 3 sn) Trémaux kendi seçer. Ekranda "Yedek" yazar.
+- LLM düşünürken drone havada bekler. İstek ayrı bir thread'de gider, simülasyon durmaz.
+
+### Ekran
+
+- **Sol üst (Webots etiketleri, `setLabel`):** hücre, durum ("LLM düşünüyor…"), karar ve gerekçe, karar süresi.
+- **Sağ üst:** süre ve karar sayaçları (LLM, yedek, otomatik).
+- **Zemin:** geçilen geçitler renkli şeritle boyanır. Bir kez geçilen mavi, iki kez geçilen kırmızı. Trémaux işaretleri bu sayede gözle görünür.
+- **Sonda:** büyük yazıyla "ÇIKIŞ BULUNDU", süre ve karar sayıları. Drone dışarı çıkıp iner.
+
+### Çalıştırma
+
+- **Demo:** laptopta tek komut. Webots demo dünyasıyla açılır.
+  - Kontrolcü modeli başta ısıtır, ilk cevap yavaş gelmesin diye.
+  - Mod (llm / klasik), model adı ve süre sınırı controller argümanlarından ya da ortam değişkenlerinden okunur.
+- **Container'da toplu test:** Webots görüntüsüz, klasik ve sahte-LLM modlarında birçok labirent koşar. Hepsinde çıkış bulunmalı. Sonuç CSV'ye yazılır.
+
+## Uygulayana bırakılanlar
+
+- Kamera açısı, renkler, etiket yerleşimi.
+- Hız sınırı ve varış toleransları (uçuş kararlılığına göre).
+- Demo labirentinin seed'i: 1 dakikaya sığan, en az 3–4 LLM kararı olan bir labirent.
+
+## Kaynaklar
+
+- Wikipedia, "Maze-solving algorithm", Trémaux bölümü: <https://en.wikipedia.org/wiki/Maze-solving_algorithm>
+- Webots R2023b Crazyflie modeli ve örnek controller'ı (MIT): <https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/bitcraze/crazyflie/protos/Crazyflie.proto>
+- Webots R2023b Supervisor belgesi (`wb_supervisor_set_label`): <https://raw.githubusercontent.com/cyberbotics/webots/R2023b/docs/reference/supervisor.md>
