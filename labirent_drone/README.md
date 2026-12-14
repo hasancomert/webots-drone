@@ -197,7 +197,7 @@ Belge, etiket metninde yalnız 32–127 arası karakterleri öngörüyor [5]. R2
 
 Geliştirme ortamında (Linux, Webots R2023b):
 
-- **Birim testleri:** 93 test, hepsi geçti. Repo kökünden: `python -m unittest discover -s labirent_drone/tests`
+- **Birim testleri:** 94 test, hepsi geçti. Repo kökünden: `python -m unittest discover -s labirent_drone/tests`
 - **Kabul koşusu** (seed 1–10, klasik ve sahte mod, görüntüsüz): 20/20 çıkış bulundu.
 
   | Mod | Ortalama uçuş | Ortalama hamle |

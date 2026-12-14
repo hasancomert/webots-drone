@@ -192,7 +192,9 @@ class KomutSatiriTest(unittest.TestCase):
             beklenen = D.dunya_metni(L.Labirent(5, seed, 2), ayarlar=['--mod=llm', '--model=qwen2.5:3b'])
             dosya = KOK / 'worlds' / f'{ad}.wbt'
             self.assertEqual(dosya.read_bytes().decode('utf-8'), beklenen, f'{ad}.wbt eski: tools/dunya_uret.py ile yeniden üretin')
-            self.assertEqual((KOK / 'worlds' / f'.{ad}.wbproj').read_text(encoding='utf-8'), D.wbproj_metni())
+            # Webots kapanışta .wbproj'a pencere düzenini ekler; kamera kutusunu gizleyen satır kalmalı
+            proje = (KOK / 'worlds' / f'.{ad}.wbproj').read_text(encoding='utf-8')
+            self.assertIn('renderingDevicePerspectives: Crazyflie:camera;0;1;0;0', proje.splitlines())
 
     def test_gecersiz_mod_reddedilir(self):
         sonuc = subprocess.run(
