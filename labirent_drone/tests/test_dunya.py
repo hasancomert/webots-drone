@@ -1,3 +1,4 @@
+import math
 import re
 import subprocess
 import sys
@@ -14,6 +15,14 @@ import labirent as L  # noqa: E402
 
 DUVAR = re.compile(r'Solid \{\s*translation (\S+) (\S+) (\S+)(.*?)name "(duvar_(\d+)_(\d+)_([KDGB]))"', re.S)
 SAYI = r'(-?[\d.]+(?:e-?\d+)?)'
+
+
+def dondur(eksen, aci, v):
+    """Eksen-açı dönüşü (Rodrigues)."""
+    c, s = math.cos(aci), math.sin(aci)
+    kx = (eksen[1] * v[2] - eksen[2] * v[1], eksen[2] * v[0] - eksen[0] * v[2], eksen[0] * v[1] - eksen[1] * v[0])
+    kv = sum(eksen[i] * v[i] for i in range(3))
+    return tuple(v[i] * c + kx[i] * s + eksen[i] * kv * (1 - c) for i in range(3))
 
 
 def drone_blogu(metin):
@@ -97,6 +106,52 @@ class DunyaMetniTest(unittest.TestCase):
         self.assertAlmostEqual(y, ey, places=4)
         self.assertGreater(max(abs(x), abs(y)), 5 * 0.6 / 2)
 
+    def test_kamera_yarim_hucre_kuzeye_62_derece_egimle_bakar(self):
+        m = re.search(r'Viewpoint \{\s*orientation ' + ' '.join([SAYI] * 4) + r'\s*position '
+                      + ' '.join([SAYI] * 3) + r'\s*fieldOfView ' + SAYI, self.metin)
+        self.assertIsNotNone(m)
+        ux, uy, uz, aci, px, py, pz, gorus = map(float, m.groups())
+        ileri = dondur((ux, uy, uz), aci, (1, 0, 0))
+        t = -pz / ileri[2]
+        # dünya dosyası 4 basamak yazar; ~9 m uzaklıkta bu, nişanda ~1 mm sapma demek
+        self.assertAlmostEqual(px + t * ileri[0], 0.0, delta=0.005)
+        self.assertAlmostEqual(py + t * ileri[1], 0.3, delta=0.005)
+        self.assertAlmostEqual(math.degrees(math.asin(-ileri[2])), 62, places=1)
+        self.assertAlmostEqual(dondur((ux, uy, uz), aci, (0, 1, 0))[2], 0.0, places=3)  # ufuk yatay
+        self.assertAlmostEqual(gorus, 0.95)
+
+    def test_kameranin_gordugu_her_yer_zemin(self):
+        """Üst banttaki yazılar hep açık renk zeminin üstüne düşsün (arka plan dokusu
+        makineden makineye değişir; konteynerde koyu griydi, yazı okunmuyordu)."""
+        for lab, boy in ((self.lab, 0.6), (L.Labirent(4, seed=3, dongu=0), 0.5)):
+            metin = D.dunya_metni(lab, boy=boy)
+            m = re.search(r'Viewpoint \{\s*orientation ' + ' '.join([SAYI] * 4) + r'\s*position '
+                          + ' '.join([SAYI] * 3) + r'\s*fieldOfView ' + SAYI, metin)
+            ux, uy, uz, aci, px, py, pz, gorus = map(float, m.groups())
+            zemin = re.search(r'^Floor \{\s*size ' + SAYI + ' ' + SAYI, metin, re.M)
+            yari = min(float(zemin.group(1)), float(zemin.group(2))) / 2
+            ileri, sol, ust = (dondur((ux, uy, uz), aci, e) for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
+            tan = math.tan(gorus / 2)
+            for oran in (0.8, 1.0, 1.33, 1.6, 1.78, 2.0, 2.4):  # pencere en/boy
+                # fieldOfView geniş pencerede yatay, dar pencerede dikey açıdır
+                th, tv = (tan, tan / oran) if oran >= 1 else (tan * oran, tan)
+                for a in (-1, 1):
+                    for b in (-1, 1):
+                        d = [ileri[i] + a * th * sol[i] + b * tv * ust[i] for i in range(3)]
+                        self.assertLess(d[2], 0, f'köşe ışını ufkun üstünde (oran {oran})')
+                        t = -pz / d[2]
+                        x, y = px + t * d[0], py + t * d[1]
+                        self.assertLess(max(abs(x), abs(y)), yari - 0.5,
+                                        f'{lab.n}x{lab.n}, oran {oran}: köşe ({x:.1f}, {y:.1f}) zeminin dışında')
+
+    def test_drone_isareti_baslangic_merkezinde(self):
+        m = re.search(r'DEF DRONE_ISARETI Pose \{\s*translation ' + ' '.join([SAYI] * 3), self.metin)
+        self.assertIsNotNone(m)
+        bx, by = L.hucre_merkezi(self.lab.baslangic, 5, 0.6)
+        self.assertAlmostEqual(float(m.group(1)), bx, places=4)
+        self.assertAlmostEqual(float(m.group(2)), by, places=4)
+        self.assertLess(float(m.group(3)), 0.02)
+
     def test_farkli_olculer(self):
         lab = L.Labirent(4, seed=3, dongu=0)
         metin = D.dunya_metni(lab, boy=0.5, duvar_h=0.4, irtifa=0.25)
@@ -118,6 +173,17 @@ class KomutSatiriTest(unittest.TestCase):
             self.assertNotIn('\r\n', metin)
             self.assertEqual(metin, D.dunya_metni(L.Labirent(5, seed=7, dongu=2),
                                                   ayarlar=['--mod=llm', '--model=qwen2.5:3b']))
+
+    def test_kamera_kutusunu_gizleyen_wbproj_yazar_ama_var_olani_ezmez(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            arac = [sys.executable, str(KOK / 'tools' / 'dunya_uret.py'), '--seed', '3']
+            subprocess.run(arac + ['--cikti', str(Path(tmp) / 'a.wbt')], check=True, capture_output=True, timeout=60)
+            proje = (Path(tmp) / '.a.wbproj').read_text(encoding='utf-8')
+            self.assertTrue(proje.startswith('Webots Project File version R2023b\n'))
+            self.assertIn('renderingDevicePerspectives: Crazyflie:camera;0;1;0;0\n', proje)
+            (Path(tmp) / '.b.wbproj').write_text('kullanicinin duzeni', encoding='utf-8')
+            subprocess.run(arac + ['--cikti', str(Path(tmp) / 'b.wbt')], check=True, capture_output=True, timeout=60)
+            self.assertEqual((Path(tmp) / '.b.wbproj').read_text(encoding='utf-8'), 'kullanicinin duzeni')
 
     def test_gecersiz_mod_reddedilir(self):
         sonuc = subprocess.run(

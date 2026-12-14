@@ -24,8 +24,14 @@ from labirent import ADIM, Labirent, hucre_merkezi, komsu  # noqa: E402
 DUVAR_KALINLIK = 0.04
 DIREK_KALINLIK = 0.05
 KAPI_YUKSEKLIK = 0.8
-BAKIS_ACISI = math.radians(58)   # kameranın yatayla açısı
-UZAKLIK_KATSAYISI = 1.9          # kamera uzaklığı = katsayı × labirent kenarı
+BAKIS_ACISI = math.radians(62)   # kameranın yatayla açısı (duvarlar hücre ortasını kapatmasın)
+GORUS_ACISI = 0.95               # Viewpoint.fieldOfView (geniş pencerede yatay açı)
+UZAKLIK_KATSAYISI = 3.1          # kamera uzaklığı = katsayı × labirent kenarı
+ZEMIN_KATSAYISI = 7              # zemin kenarı = katsayı × labirent kenarı
+# Kadraj, iğne deliği kamera hesabıyla seçildi: 1,4-1,78 en/boy oranında labirent
+# görüntünün alt ~%70'ine sığar, üstteki ~%25'lik bant yazılara kalır. Zemin,
+# 0,8-2,4 oranlı her pencerede görüntünün tamamını kaplar: yazılar hep açık renk
+# zeminin üstüne düşer, makineye göre değişen arka plan dokusu görünmez.
 
 R2023B = 'https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects'
 PROTOLAR = (
@@ -134,8 +140,20 @@ def _baslangic_pedi(lab, boy):
                                           'Cylinder { height 0.002 radius 0.2 }', _uclu(bx, by, 0.001)) + '\n')
 
 
+def _drone_isareti(lab, boy):
+    """Drone'un altında zeminde turuncu disk; controller her adımda drone'un x, y'sine taşır.
+    Uzaktan bakan kamerada küçük drone'u kolay bulmak için (yalnız görsel, sensör görmez)."""
+    bx, by = hucre_merkezi(lab.baslangic, lab.n, boy)
+    gorunum = 'PBRAppearance { baseColor 1 0.45 0 transparency 0.25 roughness 1 metalness 0 emissiveColor 0.6 0.25 0 }'
+    return 'DEF DRONE_ISARETI ' + _sekil(gorunum, 'Cylinder { height 0.002 radius 0.11 }', _uclu(bx, by, 0.012)) + '\n'
+
+
 def _viewpoint(n, boy):
-    """Kamera güneyde, kuzeye ve aşağı bakar: dönüş = Rz(90°)·Ry(açı), eksen-açı biçiminde."""
+    """Kamera güneyde, merkezin yarım hücre kuzeyine aşağı doğru bakar.
+
+    Dönüş = Rz(90°)·Ry(açı), eksen-açı biçiminde. Hedefin kuzeye kayması
+    labirenti görüntüde aşağı iter, üstte yazılara yer açar.
+    """
     t = BAKIS_ACISI
     aci = math.acos((math.cos(t) - 1) / 2)
     ex, ey, ez = -math.sin(t), math.sin(t), 1 + math.cos(t)
@@ -144,7 +162,8 @@ def _viewpoint(n, boy):
     return (
         'Viewpoint {\n'
         f'  orientation {_uclu(ex / norm, ey / norm, ez / norm)} {_s(aci)}\n'
-        f'  position {_uclu(0, -uzaklik * math.cos(t), uzaklik * math.sin(t))}\n'
+        f'  position {_uclu(0, boy / 2 - uzaklik * math.cos(t), uzaklik * math.sin(t))}\n'
+        f'  fieldOfView {_s(GORUS_ACISI)}\n'
         '}\n')
 
 
@@ -152,7 +171,7 @@ def dunya_metni(lab, boy=0.6, duvar_h=0.5, irtifa=0.3, ayarlar=()):
     """Labirentin Webots dünyasını metin olarak döndürür."""
     bx, by = hucre_merkezi(lab.baslangic, lab.n, boy)
     argumanlar = [f'--n={lab.n}', f'--boy={boy:g}', f'--irtifa={irtifa:g}', *ayarlar]
-    zemin = max(8.0, lab.n * boy + 4)
+    zemin = ZEMIN_KATSAYISI * lab.n * boy
     parcalar = [
         '#VRML_SIM R2023b utf8\n\n' + ''.join(f'EXTERNPROTO "{p}"\n' for p in PROTOLAR),
         'WorldInfo {\n'
@@ -164,6 +183,7 @@ def dunya_metni(lab, boy=0.6, duvar_h=0.5, irtifa=0.3, ayarlar=()):
         'TexturedBackground {\n}\nTexturedBackgroundLight {\n}\n',
         f'Floor {{\n  size {_s(zemin)} {_s(zemin)}\n  appearance {_gorunum(RENK_ZEMIN, puruz=1)}\n}}\n',
         _baslangic_pedi(lab, boy),
+        _drone_isareti(lab, boy),
         _cikis_isareti(lab, boy),
         _direkler(lab.n, boy, duvar_h),
         ''.join(_duvar(c, y, lab.n, boy, duvar_h, ilk=(k == 0))
@@ -178,6 +198,25 @@ def dunya_metni(lab, boy=0.6, duvar_h=0.5, irtifa=0.3, ayarlar=()):
     return ''.join(parcalar)
 
 
+def wbproj_metni():
+    """Dünyanın .wbproj dosyası: drone kamerasının sol üstteki siyah kutusunu gizler.
+
+    R2023b'de bu satırla kutunun gizlendiği ekran görüntüsüyle doğrulandı. Webots
+    pencere düzenini kapanışta bu dosyaya kendisi yazar.
+    """
+    return 'Webots Project File version R2023b\nrenderingDevicePerspectives: Crazyflie:camera;0;1;0;0\n'
+
+
+def dunya_yaz(cikti, metin):
+    """Dünyayı UTF-8/LF yazar; yanında .wbproj yoksa onu da yazar (kullanıcının düzenini ezmez)."""
+    cikti = Path(cikti)
+    cikti.parent.mkdir(parents=True, exist_ok=True)
+    cikti.write_text(metin, encoding='utf-8', newline='\n')
+    proje = cikti.with_name(f'.{cikti.stem}.wbproj')
+    if not proje.exists():
+        proje.write_text(wbproj_metni(), encoding='utf-8', newline='\n')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Seed'den labirent dünyası (.wbt) üretir.")
     ap.add_argument('--n', type=int, default=5, help='labirent kenarı (hücre)')
@@ -190,8 +229,7 @@ def main(argv=None):
     lab = Labirent(a.n, a.seed, a.dongu)
     ayarlar = ([f'--mod={a.mod}'] if a.mod else []) + ([f'--model={a.model}'] if a.model else [])
     cikti = a.cikti or PROJE / 'worlds' / f'labirent_s{a.seed}.wbt'
-    cikti.parent.mkdir(parents=True, exist_ok=True)
-    cikti.write_text(dunya_metni(lab, ayarlar=ayarlar), encoding='utf-8', newline='\n')
+    dunya_yaz(cikti, dunya_metni(lab, ayarlar=ayarlar))
     print(f'{cikti}: {a.n}x{a.n}, seed {a.seed}, en kısa yol {lab.en_kisa_yol()} hamle, '
           f'{len(lab.kapali_kenarlar())} duvar')
 
