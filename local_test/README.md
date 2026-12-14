@@ -139,6 +139,7 @@ Makine: 4 vCPU, GPU yok (Mesa llvmpipe). Bütün satırlar `results/asama2.csv` 
 |---|---|---|
 | Birim testleri | `python -m unittest discover -s local_test/tests` | 66 test, hepsi geçti. |
 | Determinizm | `--participant alice --opponent david --n 2 --sync` | İki maç bütün sütunlarda birebir aynı. David, Alice'i ringden itti: 27,64. saniyede KO. Coverage 0.12339963818938084'e 1.914435412903078. |
+| Determinizm, kameralı rakip | `--participant alice --opponent fatima --n 2 --sync --parallel 2` | İki maç, süre ve hız dışında (×0,497 ve ×0,478) bütün sütunlarda aynı; 2 paralel yük de sonucu değiştirmedi. Coverage 0.004935262485347468'e 0.48473878676221793. Asenkron baz çizgide fatima ortalama 0,753 almıştı. Yani `--sync` hata ayıklarken aynı maçı tekrar üretmek için; performans ölçümü asenkron yapılmalı. |
 | Resmi hakemle aynı karar | Aynı maç, `--referee official` | Resmi hakem de `Red is KO. Blue wins!` yazdı. |
 | Resmi hakemle aynı sayılar | `--participant alice --opponent bob --sync`, sonra aynısı `--referee official` ile | İki hakem de `Blue wins coverage: 0.5332724335564977 >= 0.004935262485347468` verdi; yerel hakemin JSON'u da aynı sayıları içeriyor. |
 | Real-time modu | `--participant alice --opponent bob --speed realtime` | Hız ×0,956. Aynı maç fast modda ×1,698 hızla oynanmıştı. Sonuç ikisinde de aynı: bob coverage ile kazandı (0,533'e 0,005). |
