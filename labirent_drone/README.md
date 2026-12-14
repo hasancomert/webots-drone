@@ -20,11 +20,13 @@ Webots'ta bir Crazyflie drone'u [4], iç duvarlarını bilmediği 5×5'lik bir l
 ```powershell
 cd C:\webots-ws\webots-insans-g-re-
 git fetch origin
-git checkout claude/beautiful-hamilton-9b2dt8
+git checkout main
 git pull
 ```
 
 Repo GitHub'da `webots-drone` adını aldı. Eski adres yönlendirildiği için yukarıdaki komutlar çalışır.
+
+Not: Repo güreş yarışması şablonundan geldiği için `.github/workflows/trigger.yml` iş akışını içerir. `main`'e `controllers/` altında değişiklik içeren bir push, repoyu webots.cloud üzerinden güreş yarışmasına gönderir. Bu klasördeki (`labirent_drone/`) değişiklikler bunu tetiklemez.
 
 **2. Ollama ve model.**
 
