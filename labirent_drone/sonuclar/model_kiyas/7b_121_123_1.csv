@@ -1,0 +1,4 @@
+seed,mod,model,basari,neden,hamle,en_kisa,ziyaret,llm,yedek,guvenlik,tremaux,otomatik,llm_orani,cikis_sunuldu,cikis_secilmedi,dusunme_sn,medyan_karar_sn,hamleler
+121,llm,qwen2.5:7b,True,çıkış bulundu,55,11,12,49,0,5,0,1,0.891,0,0,302.5,5.951,KDKDGGGKKKGGGKKKGGGKKKBDGGKKGGGKKKGGGKKKGGGKKKGGGKBGGBG
+123,llm,qwen2.5:7b,True,çıkış bulundu,60,12,16,42,0,10,0,8,0.7,0,0,310.81,7.449,KDKGDGGKBDGGKKKKGGGKKKGGGKKKGGGKKKGGGKKKGGGGKKKGGGKKBGGBKBGG
+1,llm,qwen2.5:7b,True,çıkış bulundu,65,19,19,40,0,24,0,1,0.615,0,0,247.95,6.195,DGKGKGDGBDKGKGBDKGKGBDKGKGBDKGKGBDBDBBDDKGBDKGKGBDBBBBKKKDKDDDGGD
