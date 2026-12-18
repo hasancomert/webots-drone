@@ -31,11 +31,14 @@ class SahteOllama:
                 time.sleep(sahte.bekleme)
                 govde = json.dumps(dict({'message': {'role': 'assistant', 'content': sahte.icerik},
                                          'done': True}, **sahte.ek)).encode('utf-8')
-                self.send_response(sahte.durum)
-                self.send_header('Content-Type', 'application/json')
-                self.send_header('Content-Length', str(len(govde)))
-                self.end_headers()
-                self.wfile.write(govde)
+                try:
+                    self.send_response(sahte.durum)
+                    self.send_header('Content-Type', 'application/json')
+                    self.send_header('Content-Length', str(len(govde)))
+                    self.end_headers()
+                    self.wfile.write(govde)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass  # süre sınırı testlerinde istemci cevabı beklemeden bağlantıyı kapatır
 
             def log_message(self, *args):
                 pass

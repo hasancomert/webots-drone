@@ -96,6 +96,10 @@ class OnerTest(unittest.TestCase):
         self.assertIsNone(H.oner({'yavas': {'sureler': [3.5], 'gecerli': 1, 'toplam': 1, 'hatalar': []}}, sinir=3.0))
         self.assertIsNone(H.oner({'yok': None}, sinir=3.0))
 
+    def test_varsayilan_sinir_controller_ile_ayni(self):
+        # controller'ın varsayılan süre sınırı (LABIRENT_SURE) 10 sn; 5 sn'lik model uygun sayılmalı
+        self.assertEqual(H.oner({'model': {'sureler': [5.0], 'gecerli': 1, 'toplam': 1, 'hatalar': []}}), 'model')
+
 
 class KomutSatiriTest(unittest.TestCase):
     def test_hicbir_modele_ulasilamazsa_suresini_degil_baglantiyi_soyler(self):

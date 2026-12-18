@@ -1,12 +1,12 @@
 """Laptopta LLM hız testi: hangi Ollama modeli hücre kararını süre sınırında verir?
 
 Kullanım (labirent_drone klasöründen, Ollama açıkken):
-    python tools/llm_hiz_testi.py qwen2.5:3b llama3.2:3b [--tekrar 5] [--sinir 3] [--url http://127.0.0.1:11434]
+    python tools/llm_hiz_testi.py qwen2.5:3b qwen2.5:7b [--tekrar 5] [--sinir 10] [--gerekce] [--url http://127.0.0.1:11434]
 
 Her model önce ısıtılır (belleğe yüklenir). Sonra demo labirentinden alınmış
 gerçek hücre durumları (llm modundaki gibi bütün açık yönlerle) controller'ın
 gönderdiği mesajın aynısıyla sorulur.
-Süre (medyan, en kötü), geçerli cevap oranı ve örnek Türkçe gerekçeler yazılır.
+Süre (medyan, en kötü), geçerli cevap oranı ve örnek kararlar yazılır (--gerekce ile gerekçeleriyle).
 Hepsi geçerli olan ve en kötü süresi sınırın altında kalan en hızlı model önerilir.
 """
 import argparse
@@ -73,7 +73,7 @@ def olc(verici, durumlar, n=5, saat=time.monotonic):
     return sonuc
 
 
-def oner(sonuclar, sinir=3.0):
+def oner(sonuclar, sinir=10.0):
     """Hepsi geçerli ve en kötü süresi sınırın altında olanlardan medyanı en düşük model."""
     uygun = [(statistics.median(s['sureler']), model) for model, s in sonuclar.items()
              if s and s['toplam'] and s['gecerli'] == s['toplam'] and max(s['sureler']) < sinir]
