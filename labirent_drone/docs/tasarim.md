@@ -2,6 +2,24 @@
 
 Tarih: 2026-12-14. Kullanıcının onayladığı tasarımın yazılı hâli. "Benim kararım" diye işaretli satırları uygulamada ben belirledim; değiştirilebilir.
 
+## Güncelleme (2026-12-18): geri bildirimden sonra
+
+Not geri bildiriminde iki ana eleştiri vardı:
+
+- "Trémaux yönleri eliyor, LLM yalnız eşit kalanlar arasından seçiyor; çıkış LLM'siz de garanti."
+- "Gerçek LLM ile tek bir koşu yok."
+
+Tasarım bu yüzden şöyle değişti:
+
+- **Kararı LLM veriyor.** LLM, iki ya da daha çok açık yönü olan her hücrede bütün açık yönler arasından seçer; geldiği yön de seçeneklerde. Trémaux artık karar vermez, yalnız hafıza tutar: ziyaret ve geçiş sayıları.
+- **Çıkış garantisi güvenlik katmanında.** Katman yalnız şu durumlarda seçer: cevap geçersiz ya da geç; drone iki hücre arasında gidip geliyor; 2·n² hamlelik bütçe doldu. Seçimi en yakın keşfedilmemiş yöne doğrudur (`guvenlik.py`).
+- **İstem algoritma kuralı vermez.** Amaç ve bilinenler anlatılır: çıkış, ziyaret ve geçiş sayıları, geldiği yön, koridor uzunluğu, dış duvara uzaklık.
+- **Varsayılan süre sınırı 10 sn.** 3 sn, CPU'da çalışan 3B modelin cevap süresine yetmiyordu: geliştirme ortamında medyan 3,0 sn, en kötü 9,0 sn (2B değerlendirme, 382 karar).
+- **Cevap varsayılan olarak yalnız yön.** 3B modelin Türkçe gerekçeleri çoğu zaman anlamsızdı. Gerekçe isteğe bağlı (`LABIRENT_GEREKCE=1`).
+- **Eski davranış `llm-kisitli` modunda duruyor.** Karşılaştırma için tutuldu. Aşağıdaki "Karar (Trémaux + LLM)" bölümü artık bu modu anlatıyor.
+
+Aşağıdaki metin ilk tasarımdır (2026-12-14) ve değiştirilmedi.
+
 ## Amaç
 
 Ders projesi. Hoca öğrencinin ekranına yaklaşık 1 dakika bakacak. Bu sürede şunlar net görünmeli:
