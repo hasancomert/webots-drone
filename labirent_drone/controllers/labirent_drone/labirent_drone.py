@@ -22,7 +22,7 @@ from controller import Supervisor
 from algi import acik_yonler, sensorden_yone
 from ayarlar import ayarlar
 from ekran import (YAZI_GRI, YAZI_KIRMIZI, YAZI_KOYU, YAZI_MAVI, YAZI_TURUNCU, YAZI_YESIL,
-                   Ekran, satir_bol, sayi)
+                   Ekran, satir_bol, sayac_satirlari, sayi)
 from karar import (YON_TR, ArkaPlanKarar, SahteLLM, istemci_olustur, kullanici_mesaji, secenek_ozeti,
                    sistem_mesaji)
 from labirent import hucre_bul, hucre_merkezi
@@ -377,16 +377,12 @@ class Drone:
                      0.012, 0.228, 0.03, YAZI_GRI)
         # bitişte saat durur: sağ üstteki süre, durum satırındaki çıkış süresiyle aynı kalır
         e.etiket(10, f"Süre {sayi(self.t_bitis if self.durum == 'BITTI' else t)} sn", 0.78, 0.012, 0.045, YAZI_KOYU)
-        if self.mod == 'klasik':
-            sayilar = f"Trémaux {self.sayac['tremaux']} · Otomatik {self.sayac['otomatik']}"
-        else:
-            sayilar = f"LLM {self.sayac['llm']} · Yedek {self.sayac['yedek']} · Otomatik {self.sayac['otomatik']}"
-            if self.sayac['guvenlik']:
-                sayilar += f" · Güvenlik {self.sayac['guvenlik']}"
-        e.etiket(11, sayilar, 0.78, 0.065, 0.034, YAZI_GRI)
+        sayilar = sayac_satirlari(self.mod, self.sayac) + ['']
+        e.etiket(11, sayilar[0], 0.78, 0.065, 0.034, YAZI_GRI)
         hafiza = self.pilot.hafiza
         e.etiket(12, f'Hamle {len(hafiza.hamleler)} · Gezilen hücre {len(hafiza.ziyaret)}',
                  0.78, 0.102, 0.034, YAZI_GRI)
+        e.etiket(13, sayilar[1], 0.78, 0.139, 0.034, YAZI_TURUNCU)
         if self.durum == 'BITTI':
             if self.basari:
                 e.etiket(20, 'ÇIKIŞ BULUNDU', 0.3, 0.45, 0.11, YAZI_YESIL, 'Arial Black')

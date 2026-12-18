@@ -60,6 +60,16 @@ def satir_bol(metin, en_fazla, satir_sayisi=2):
     return satirlar[:satir_sayisi - 1] + [sonuncu]
 
 
+def sayac_satirlari(mod, sayac):
+    """Sağ üstteki karar sayaçları. Sağ sütun dar olduğu için güvenlik sayacı ayrı satırdadır."""
+    if mod == 'klasik':
+        return [f"Trémaux {sayac['tremaux']} · Otomatik {sayac['otomatik']}"]
+    satirlar = [f"LLM {sayac['llm']} · Yedek {sayac['yedek']} · Otomatik {sayac['otomatik']}"]
+    if sayac['guvenlik']:
+        satirlar.append(f"Güvenlik katmanı {sayac['guvenlik']}")
+    return satirlar
+
+
 def iz_adi(a, b):
     """Geçidin DEF adı; iki yönden de aynıdır. Dış hücrelerdeki eksi işaret 'm' olur."""
     p, q = sorted([a, b])

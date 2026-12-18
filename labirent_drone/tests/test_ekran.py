@@ -33,6 +33,30 @@ class SatirBolTest(unittest.TestCase):
         self.assertTrue(all(len(s) <= 10 for s in satirlar))
 
 
+class SayacSatirlariTest(unittest.TestCase):
+    SAYAC = {'llm': 45, 'yedek': 0, 'guvenlik': 0, 'tremaux': 0, 'otomatik': 2}
+
+    def test_klasik_tremaux_ve_otomatik(self):
+        sayac = dict(self.SAYAC, llm=0, tremaux=5, otomatik=14)
+        self.assertEqual(E.sayac_satirlari('klasik', sayac), ['Trémaux 5 · Otomatik 14'])
+
+    def test_guvenlik_yoksa_tek_satir(self):
+        self.assertEqual(E.sayac_satirlari('llm', self.SAYAC), ['LLM 45 · Yedek 0 · Otomatik 2'])
+
+    def test_guvenlik_ayri_satirda(self):
+        sayac = dict(self.SAYAC, guvenlik=8)
+        self.assertEqual(E.sayac_satirlari('llm', sayac),
+                         ['LLM 45 · Yedek 0 · Otomatik 2', 'Güvenlik katmanı 8'])
+
+    def test_satirlar_sag_sutuna_sigar(self):
+        # 1056 piksel genişliğindeki ekran görüntüsünde sağ sütuna ~37 karakter sığıyor.
+        # Güvenlik sayacı aynı satıra eklenince satır pencereden taşıyordu.
+        sayac = dict.fromkeys(self.SAYAC, 99)
+        for mod in ('llm', 'llm-kisitli', 'sahte', 'klasik'):
+            for satir in E.sayac_satirlari(mod, sayac):
+                self.assertLessEqual(len(satir), 32, satir)
+
+
 class IzDugumuTest(unittest.TestCase):
     def ceviri(self, metin):
         return tuple(map(float, re.search(r'translation (\S+) (\S+) (\S+)', metin).groups()))
