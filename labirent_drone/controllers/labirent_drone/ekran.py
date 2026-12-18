@@ -8,6 +8,7 @@ Webots R2023b'de ekran görüntüsüyle görülenler:
 İzler: bir kez geçilen geçit mavi, iki kez geçilen kırmızı şerit (Trémaux işaretleri).
 """
 from labirent import hucre_merkezi
+from pilot import TAM_YETKI
 
 MAVI = (0.15, 0.4, 0.95)
 KIRMIZI = (0.9, 0.15, 0.15)
@@ -64,10 +65,35 @@ def sayac_satirlari(mod, sayac):
     """Sağ üstteki karar sayaçları. Sağ sütun dar olduğu için güvenlik sayacı ayrı satırdadır."""
     if mod == 'klasik':
         return [f"Trémaux {sayac['tremaux']} · Otomatik {sayac['otomatik']}"]
-    satirlar = [f"LLM {sayac['llm']} · Yedek {sayac['yedek']} · Otomatik {sayac['otomatik']}"]
+    kim = 'Sahte' if mod == 'sahte' else 'LLM'
+    satirlar = [f"{kim} {sayac['llm']} · Yedek {sayac['yedek']} · Otomatik {sayac['otomatik']}"]
     if sayac['guvenlik']:
         satirlar.append(f"Güvenlik katmanı {sayac['guvenlik']}")
     return satirlar
+
+
+def bitis_ozeti(mod, sure, hamle, sayac):
+    """Bitişte durum satırındaki özet: süre, hamle ve modda kararları kimin verdiği."""
+    ozet = f'{sayi(sure)} sn · {hamle} hamle'
+    if mod != 'klasik':
+        kim = 'Sahte LLM' if mod == 'sahte' else 'LLM'
+        ozet += f" · {kim} {sayac['llm']} karar · Yedek {sayac['yedek']}"
+        if sayac['guvenlik']:
+            ozet += f" · Güvenlik {sayac['guvenlik']}"
+    return ozet
+
+
+def karar_basligi(mod, kaynak, yon_tr, sure):
+    """Son kararın başlığı ve rengi. Sahte modda kararı LLM değil elle yazılmış kural verir."""
+    if kaynak == 'llm':
+        kim = 'Sahte LLM' if mod == 'sahte' else 'LLM'
+        return f'Karar: {yon_tr} · {kim} ({sayi(sure)} sn)', YAZI_MAVI
+    if kaynak == 'yedek':
+        kim = 'güvenlik katmanı' if mod in TAM_YETKI else 'Trémaux'
+        return f'Karar: {yon_tr} · YEDEK ({kim})', YAZI_TURUNCU
+    if kaynak == 'guvenlik':
+        return f'Karar: {yon_tr} · GÜVENLİK KATMANI', YAZI_TURUNCU
+    return f'Karar: {yon_tr} · Trémaux', YAZI_KOYU
 
 
 def iz_adi(a, b):

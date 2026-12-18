@@ -21,8 +21,8 @@ from controller import Supervisor
 
 from algi import acik_yonler, sensorden_yone
 from ayarlar import ayarlar
-from ekran import (YAZI_GRI, YAZI_KIRMIZI, YAZI_KOYU, YAZI_MAVI, YAZI_TURUNCU, YAZI_YESIL,
-                   Ekran, satir_bol, sayac_satirlari, sayi)
+from ekran import (YAZI_GRI, YAZI_KIRMIZI, YAZI_KOYU, YAZI_TURUNCU, YAZI_YESIL,
+                   Ekran, bitis_ozeti, karar_basligi, satir_bol, sayac_satirlari, sayi)
 from karar import (YON_TR, ArkaPlanKarar, SahteLLM, istemci_olustur, kullanici_mesaji, secenek_ozeti,
                    sistem_mesaji)
 from labirent import hucre_bul, hucre_merkezi
@@ -347,11 +347,7 @@ class Drone:
             return f'Hücre {hucre_metni(eski)} → {hucre_metni(yeni)} · {YON_TR[yon]}'
         if d == 'INIS':
             return 'Labirentten çıktı · iniş'
-        ozet = f'{sayi(self.t_bitis)} sn · {len(hafiza.hamleler)} hamle'
-        if self.mod != 'klasik':
-            ozet += f" · LLM {self.sayac['llm']} karar · Yedek {self.sayac['yedek']}"
-            if self.sayac['guvenlik']:
-                ozet += f" · Güvenlik {self.sayac['guvenlik']}"
+        ozet = bitis_ozeti(self.mod, self.t_bitis, len(hafiza.hamleler), self.sayac)
         return f'Çıkış bulundu: {ozet}' if self.basari else f'Durdu ({self.neden}): {ozet}'
 
     def _ekrani_guncelle(self, t):
@@ -360,16 +356,8 @@ class Drone:
         e.etiket(1, self._durum_metni(t), 0.012, 0.062, 0.038, YAZI_KOYU)
         if self.son_karar:
             kaynak, yon, gerekce, sure, izinli, kural = self.son_karar
-            if kaynak == 'llm':
-                ust, renk, alt = f'Karar: {YON_TR[yon]} · LLM ({sayi(sure)} sn)', YAZI_MAVI, gerekce
-            elif kaynak == 'yedek':
-                kim = 'güvenlik katmanı' if self.pilot.tam_yetki else 'Trémaux'
-                ust, renk, alt = f'Karar: {YON_TR[yon]} · YEDEK ({kim})', YAZI_TURUNCU, gerekce
-            elif kaynak == 'guvenlik':
-                ust, renk, alt = f'Karar: {YON_TR[yon]} · GÜVENLİK KATMANI', YAZI_TURUNCU, gerekce
-            else:
-                ust, renk, alt = f'Karar: {YON_TR[yon]} · Trémaux', YAZI_KOYU, gerekce
-            satirlar = satir_bol(alt, 52) + ['', '']
+            ust, renk = karar_basligi(self.mod, kaynak, YON_TR[yon], sure)
+            satirlar = satir_bol(gerekce, 52) + ['', '']
             e.etiket(2, ust, 0.012, 0.107, 0.04, renk)
             e.etiket(3, satirlar[0], 0.012, 0.152, 0.035, YAZI_KOYU)
             e.etiket(4, satirlar[1], 0.012, 0.188, 0.035, YAZI_KOYU)

@@ -48,13 +48,54 @@ class SayacSatirlariTest(unittest.TestCase):
         self.assertEqual(E.sayac_satirlari('llm', sayac),
                          ['LLM 45 · Yedek 0 · Otomatik 2', 'Güvenlik katmanı 8'])
 
+    def test_sahte_modda_llm_yazmaz(self):
+        # sahte mod elle yazılmış bir kuraldır; ekranda LLM gibi sayılmamalı
+        self.assertEqual(E.sayac_satirlari('sahte', self.SAYAC), ['Sahte 45 · Yedek 0 · Otomatik 2'])
+
     def test_satirlar_sag_sutuna_sigar(self):
         # 1056 piksel genişliğindeki ekran görüntüsünde sağ sütuna ~37 karakter sığıyor.
         # Güvenlik sayacı aynı satıra eklenince satır pencereden taşıyordu.
         sayac = dict.fromkeys(self.SAYAC, 99)
         for mod in ('llm', 'llm-kisitli', 'sahte', 'klasik'):
             for satir in E.sayac_satirlari(mod, sayac):
-                self.assertLessEqual(len(satir), 32, satir)
+                self.assertLessEqual(len(satir), 34, satir)
+
+
+class KararBasligiTest(unittest.TestCase):
+    def test_llm_karari(self):
+        self.assertEqual(E.karar_basligi('llm', 'llm', 'DOĞU', 3.24),
+                         ('Karar: DOĞU · LLM (3,2 sn)', E.YAZI_MAVI))
+
+    def test_sahte_modda_sahte_llm_yazar(self):
+        self.assertEqual(E.karar_basligi('sahte', 'llm', 'DOĞU', 0.8),
+                         ('Karar: DOĞU · Sahte LLM (0,8 sn)', E.YAZI_MAVI))
+
+    def test_yedek_tam_yetkide_guvenlik_katmani_kisitlida_tremaux(self):
+        self.assertEqual(E.karar_basligi('llm', 'yedek', 'BATI', 10.0),
+                         ('Karar: BATI · YEDEK (güvenlik katmanı)', E.YAZI_TURUNCU))
+        self.assertEqual(E.karar_basligi('llm-kisitli', 'yedek', 'BATI', 10.0),
+                         ('Karar: BATI · YEDEK (Trémaux)', E.YAZI_TURUNCU))
+
+    def test_guvenlik_ve_tremaux(self):
+        self.assertEqual(E.karar_basligi('llm', 'guvenlik', 'GÜNEY', None),
+                         ('Karar: GÜNEY · GÜVENLİK KATMANI', E.YAZI_TURUNCU))
+        self.assertEqual(E.karar_basligi('klasik', 'tremaux', 'KUZEY', None),
+                         ('Karar: KUZEY · Trémaux', E.YAZI_KOYU))
+
+
+class BitisOzetiTest(unittest.TestCase):
+    SAYAC = {'llm': 45, 'yedek': 0, 'guvenlik': 8, 'tremaux': 0, 'otomatik': 2}
+
+    def test_klasikte_yalniz_sure_ve_hamle(self):
+        self.assertEqual(E.bitis_ozeti('klasik', 37.6, 15, self.SAYAC), '37,6 sn · 15 hamle')
+
+    def test_llm_guvenlik_sayaciyla(self):
+        self.assertEqual(E.bitis_ozeti('llm', 125.92, 55, self.SAYAC),
+                         '125,9 sn · 55 hamle · LLM 45 karar · Yedek 0 · Güvenlik 8')
+
+    def test_sahte_modda_sahte_llm_yazar(self):
+        sayac = dict(self.SAYAC, llm=13, guvenlik=0)
+        self.assertEqual(E.bitis_ozeti('sahte', 37.6, 15, sayac), '37,6 sn · 15 hamle · Sahte LLM 13 karar · Yedek 0')
 
 
 class IzDugumuTest(unittest.TestCase):
