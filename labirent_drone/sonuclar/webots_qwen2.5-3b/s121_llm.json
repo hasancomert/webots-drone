@@ -1,0 +1,1939 @@
+{
+ "basari": true,
+ "neden": "çıkış bulundu",
+ "mod": "llm",
+ "istenen_mod": "llm",
+ "model": "qwen2.5:3b",
+ "sure_siniri_sn": 10.0,
+ "butce": 50,
+ "sure_sn": 127.36,
+ "dusunme_sn": 1.44,
+ "ucus_sn": 125.92,
+ "hamle": 55,
+ "hamleler": "KKGKGDKDGKGKGGGGKKGKKKGGKGGKKGGKKGGKKGGKKGGKKGGKKGBGGBG",
+ "ziyaret": 14,
+ "karar": {
+  "llm": 45,
+  "yedek": 0,
+  "guvenlik": 8,
+  "tremaux": 0,
+  "otomatik": 2
+ },
+ "isinma": "hazir",
+ "isinma_hatasi": "",
+ "kararlar": [
+  {
+   "t": 3.39,
+   "hucre": [
+    2,
+    2
+   ],
+   "secenekler": [
+    "K"
+   ],
+   "kaynak": "otomatik",
+   "yon": "K",
+   "gerekce": "Çıkmaz: tek açık yön",
+   "sure": 0.0
+  },
+  {
+   "t": 5.63,
+   "hucre": [
+    2,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "D",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 6.95,
+   "istem": "Konum: hücre (2,3), labirent 5x5. Ziyaret edilen hücre: 2/25.\nSeçenekler:\n- KUZEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- DOGU: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin (geldiğin yön), koridor 0.8 m açık, dış duvara 3 hücre\nSon hamleler: KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 6945636926,
+    "load_duration": 1428351,
+    "prompt_eval_count": 442,
+    "prompt_eval_duration": 5695467000,
+    "eval_count": 10,
+    "eval_duration": 1241262000
+   }
+  },
+  {
+   "t": 7.87,
+   "hucre": [
+    2,
+    4
+   ],
+   "secenekler": [
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.19,
+   "istem": "Konum: hücre (2,4), labirent 5x5. Ziyaret edilen hücre: 3/25.\nSeçenekler:\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin (geldiğin yön), koridor 1.5 m açık, dış duvara 4 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 2 hücre\nSon hamleler: KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3191730627,
+    "load_duration": 959185,
+    "prompt_eval_count": 403,
+    "prompt_eval_duration": 2090114999,
+    "eval_count": 9,
+    "eval_duration": 1095878000
+   }
+  },
+  {
+   "t": 10.11,
+   "hucre": [
+    2,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "D",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.13,
+   "istem": "Konum: hücre (2,3), labirent 5x5. Ziyaret edilen hücre: 3/25.\nSeçenekler:\n- KUZEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin (geldiğin yön), koridor 0.8 m açık, dış duvara 1 hücre\n- DOGU: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin, koridor 0.9 m açık, dış duvara 3 hücre\nSon hamleler: KUZEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4124173064,
+    "load_duration": 1028544,
+    "prompt_eval_count": 454,
+    "prompt_eval_duration": 2821207000,
+    "eval_count": 10,
+    "eval_duration": 1296812000
+   }
+  },
+  {
+   "t": 12.35,
+   "hucre": [
+    2,
+    4
+   ],
+   "secenekler": [
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.7,
+   "istem": "Konum: hücre (2,4), labirent 5x5. Ziyaret edilen hücre: 3/25.\nSeçenekler:\n- GUNEY: komşu hücreye 2 kez gidildi, bu geçitten 3 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 4 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 2 hücre\nSon hamleler: KUZEY, KUZEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3694483139,
+    "load_duration": 1357998,
+    "prompt_eval_count": 412,
+    "prompt_eval_duration": 2545551000,
+    "eval_count": 9,
+    "eval_duration": 1141510000
+   }
+  },
+  {
+   "t": 14.56,
+   "hucre": [
+    2,
+    3
+   ],
+   "secenekler": [
+    "D"
+   ],
+   "kaynak": "guvenlik",
+   "yon": "D",
+   "gerekce": "Güvenlik: iki hücre arasında gidip geliyor, en yakın keşfedilmemiş yöne",
+   "sure": 0.0
+  },
+  {
+   "t": 16.8,
+   "hucre": [
+    3,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.69,
+   "istem": "Konum: hücre (3,3), labirent 5x5. Ziyaret edilen hücre: 4/25.\nSeçenekler:\n- KUZEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- BATI: komşu hücreye 3 kez gidildi, bu geçitten 1 kez geçtin (geldiğin yön), koridor 0.8 m açık, dış duvara 3 hücre\nSon hamleler: GUNEY, KUZEY, GUNEY, DOGU\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3693693701,
+    "load_duration": 1672909,
+    "prompt_eval_count": 410,
+    "prompt_eval_duration": 2382035000,
+    "eval_count": 10,
+    "eval_duration": 1305971000
+   }
+  },
+  {
+   "t": 19.04,
+   "hucre": [
+    3,
+    4
+   ],
+   "secenekler": [
+    "D",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "D",
+   "gerekce": "",
+   "sure": 3.29,
+   "istem": "Konum: hücre (3,4), labirent 5x5. Ziyaret edilen hücre: 5/25.\nSeçenekler:\n- DOGU: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin (geldiğin yön), koridor 0.8 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, GUNEY, DOGU, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"DOGU\"}",
+   "sayac": {
+    "total_duration": 3283653604,
+    "load_duration": 1730249,
+    "prompt_eval_count": 410,
+    "prompt_eval_duration": 2310040000,
+    "eval_count": 8,
+    "eval_duration": 966194000
+   }
+  },
+  {
+   "t": 21.28,
+   "hucre": [
+    4,
+    4
+   ],
+   "secenekler": [
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.39,
+   "istem": "Konum: hücre (4,4), labirent 5x5. Ziyaret edilen hücre: 6/25.\nSeçenekler:\n- GUNEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 2.0 m açık, dış duvara 4 hücre\n- BATI: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin (geldiğin yön), koridor 0.8 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, DOGU, KUZEY, DOGU\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3387143945,
+    "load_duration": 1490050,
+    "prompt_eval_count": 408,
+    "prompt_eval_duration": 2294060000,
+    "eval_count": 9,
+    "eval_duration": 1086741000
+   }
+  },
+  {
+   "t": 23.52,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.8,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 7/25.\nSeçenekler:\n- KUZEY: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin (geldiğin yön), koridor 0.8 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: DOGU, KUZEY, DOGU, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3797612990,
+    "load_duration": 1356175,
+    "prompt_eval_count": 410,
+    "prompt_eval_duration": 2636250000,
+    "eval_count": 9,
+    "eval_duration": 1155308000
+   }
+  },
+  {
+   "t": 25.76,
+   "hucre": [
+    4,
+    4
+   ],
+   "secenekler": [
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.42,
+   "istem": "Konum: hücre (4,4), labirent 5x5. Ziyaret edilen hücre: 7/25.\nSeçenekler:\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 4 hücre\n- BATI: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, DOGU, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3421651049,
+    "load_duration": 1898214,
+    "prompt_eval_count": 413,
+    "prompt_eval_duration": 2272072000,
+    "eval_count": 9,
+    "eval_duration": 1141875000
+   }
+  },
+  {
+   "t": 28.0,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.37,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 7/25.\nSeçenekler:\n- KUZEY: komşu hücreye 2 kez gidildi, bu geçitten 3 kez geçtin (geldiğin yön), koridor 0.8 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: DOGU, GUNEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3371369915,
+    "load_duration": 1152957,
+    "prompt_eval_count": 411,
+    "prompt_eval_duration": 2269451000,
+    "eval_count": 9,
+    "eval_duration": 1094848000
+   }
+  },
+  {
+   "t": 30.21,
+   "hucre": [
+    4,
+    4
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "guvenlik",
+   "yon": "G",
+   "gerekce": "Güvenlik: iki hücre arasında gidip geliyor, en yakın keşfedilmemiş yöne",
+   "sure": 0.0
+  },
+  {
+   "t": 32.42,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "guvenlik",
+   "yon": "G",
+   "gerekce": "Güvenlik: iki hücre arasında gidip geliyor, en yakın keşfedilmemiş yöne",
+   "sure": 0.0
+  },
+  {
+   "t": 34.66,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.67,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 8/25.\nSeçenekler:\n- KUZEY: komşu hücreye 3 kez gidildi, bu geçitten 1 kez geçtin (geldiğin yön), koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, KUZEY, GUNEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3664594477,
+    "load_duration": 1067387,
+    "prompt_eval_count": 454,
+    "prompt_eval_duration": 2699804000,
+    "eval_count": 8,
+    "eval_duration": 959036000
+   }
+  },
+  {
+   "t": 36.9,
+   "hucre": [
+    4,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.34,
+   "istem": "Konum: hücre (4,1), labirent 5x5. Ziyaret edilen hücre: 9/25.\nSeçenekler:\n- KUZEY: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\n- GUNEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: KUZEY, GUNEY, GUNEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3335091547,
+    "load_duration": 2012047,
+    "prompt_eval_count": 412,
+    "prompt_eval_duration": 2321054000,
+    "eval_count": 9,
+    "eval_duration": 1006051000
+   }
+  },
+  {
+   "t": 39.1,
+   "hucre": [
+    4,
+    0
+   ],
+   "secenekler": [
+    "K"
+   ],
+   "kaynak": "otomatik",
+   "yon": "K",
+   "gerekce": "Çıkmaz: tek açık yön",
+   "sure": 0.0
+  },
+  {
+   "t": 41.34,
+   "hucre": [
+    4,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.1,
+   "istem": "Konum: hücre (4,1), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin, koridor 2.0 m açık, dış duvara 3 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin (geldiğin yön), koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: GUNEY, GUNEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3091188290,
+    "load_duration": 1186138,
+    "prompt_eval_count": 416,
+    "prompt_eval_duration": 2059833000,
+    "eval_count": 9,
+    "eval_duration": 1024111000
+   }
+  },
+  {
+   "t": 43.58,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.11,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 3 kez gidildi, bu geçitten 1 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 2 kez gidildi, bu geçitten 2 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, GUNEY, KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4108767711,
+    "load_duration": 1687552,
+    "prompt_eval_count": 459,
+    "prompt_eval_duration": 2979456000,
+    "eval_count": 9,
+    "eval_duration": 1121969000
+   }
+  },
+  {
+   "t": 45.82,
+   "hucre": [
+    4,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.23,
+   "istem": "Konum: hücre (4,1), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 2 kez gidildi, bu geçitten 3 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: GUNEY, KUZEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3228556786,
+    "load_duration": 988215,
+    "prompt_eval_count": 417,
+    "prompt_eval_duration": 2213383000,
+    "eval_count": 9,
+    "eval_duration": 1009251000
+   }
+  },
+  {
+   "t": 48.06,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.01,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 3 kez gidildi, bu geçitten 1 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 3 kez gidildi, bu geçitten 4 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, KUZEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4010650417,
+    "load_duration": 1028299,
+    "prompt_eval_count": 460,
+    "prompt_eval_duration": 2827828000,
+    "eval_count": 10,
+    "eval_duration": 1176631000
+   }
+  },
+  {
+   "t": 50.3,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.77,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 3 kez gidildi, bu geçitten 5 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 3 kez gidildi, bu geçitten 2 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: KUZEY, GUNEY, KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3770838153,
+    "load_duration": 1382483,
+    "prompt_eval_count": 418,
+    "prompt_eval_duration": 2473905000,
+    "eval_count": 9,
+    "eval_duration": 1282199000
+   }
+  },
+  {
+   "t": 52.54,
+   "hucre": [
+    4,
+    4
+   ],
+   "secenekler": [
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.79,
+   "istem": "Konum: hücre (4,4), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- GUNEY: komşu hücreye 4 kez gidildi, bu geçitten 6 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 4 hücre\n- BATI: komşu hücreye 1 kez gidildi, bu geçitten 1 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, KUZEY, KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3786521260,
+    "load_duration": 1366876,
+    "prompt_eval_count": 416,
+    "prompt_eval_duration": 2661820000,
+    "eval_count": 9,
+    "eval_duration": 1116597000
+   }
+  },
+  {
+   "t": 54.78,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.71,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 4 kez gidildi, bu geçitten 7 kez geçtin (geldiğin yön), koridor 0.8 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 3 kez gidildi, bu geçitten 2 kez geçtin, koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: KUZEY, KUZEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3707871215,
+    "load_duration": 1615431,
+    "prompt_eval_count": 418,
+    "prompt_eval_duration": 2456031000,
+    "eval_count": 9,
+    "eval_duration": 1245170000
+   }
+  },
+  {
+   "t": 57.02,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.86,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 5 kez gidildi, bu geçitten 3 kez geçtin (geldiğin yön), koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 3 kez gidildi, bu geçitten 4 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, KUZEY, GUNEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4860652902,
+    "load_duration": 2156741,
+    "prompt_eval_count": 459,
+    "prompt_eval_duration": 3439987000,
+    "eval_count": 10,
+    "eval_duration": 1413130000
+   }
+  },
+  {
+   "t": 59.26,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.57,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 4 kez gidildi, bu geçitten 7 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 4 kez gidildi, bu geçitten 4 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: KUZEY, GUNEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3571692664,
+    "load_duration": 1126489,
+    "prompt_eval_count": 417,
+    "prompt_eval_duration": 2539927000,
+    "eval_count": 8,
+    "eval_duration": 1025377000
+   }
+  },
+  {
+   "t": 61.5,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.48,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 6 kez gidildi, bu geçitten 5 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 3 kez gidildi, bu geçitten 4 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, GUNEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4483308093,
+    "load_duration": 1170438,
+    "prompt_eval_count": 458,
+    "prompt_eval_duration": 3279849000,
+    "eval_count": 9,
+    "eval_duration": 1196412000
+   }
+  },
+  {
+   "t": 63.74,
+   "hucre": [
+    4,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.07,
+   "istem": "Konum: hücre (4,1), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 5 kez gidildi, bu geçitten 5 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: GUNEY, KUZEY, GUNEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4068491089,
+    "load_duration": 1331069,
+    "prompt_eval_count": 416,
+    "prompt_eval_duration": 2813294000,
+    "eval_count": 9,
+    "eval_duration": 1248365000
+   }
+  },
+  {
+   "t": 65.98,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.87,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 6 kez gidildi, bu geçitten 5 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 4 kez gidildi, bu geçitten 6 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, GUNEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4871089588,
+    "load_duration": 1463264,
+    "prompt_eval_count": 459,
+    "prompt_eval_duration": 3485783000,
+    "eval_count": 10,
+    "eval_duration": 1372699000
+   }
+  },
+  {
+   "t": 68.22,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.94,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 4 kez gidildi, bu geçitten 7 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 6 kez gidildi, bu geçitten 6 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: GUNEY, GUNEY, KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3934927201,
+    "load_duration": 884798,
+    "prompt_eval_count": 417,
+    "prompt_eval_duration": 2693797000,
+    "eval_count": 9,
+    "eval_duration": 1235338000
+   }
+  },
+  {
+   "t": 70.46,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.42,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 7 kez gidildi, bu geçitten 7 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 4 kez gidildi, bu geçitten 6 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, KUZEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4422434829,
+    "load_duration": 1758551,
+    "prompt_eval_count": 459,
+    "prompt_eval_duration": 3379123000,
+    "eval_count": 8,
+    "eval_duration": 1036529000
+   }
+  },
+  {
+   "t": 72.7,
+   "hucre": [
+    4,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.86,
+   "istem": "Konum: hücre (4,1), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 7 kez gidildi, bu geçitten 7 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: KUZEY, KUZEY, GUNEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3857408231,
+    "load_duration": 1752957,
+    "prompt_eval_count": 417,
+    "prompt_eval_duration": 2681334000,
+    "eval_count": 9,
+    "eval_duration": 1168309000
+   }
+  },
+  {
+   "t": 74.94,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.1,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 7 kez gidildi, bu geçitten 7 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 5 kez gidildi, bu geçitten 8 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, GUNEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4093771479,
+    "load_duration": 1550234,
+    "prompt_eval_count": 459,
+    "prompt_eval_duration": 3039530000,
+    "eval_count": 9,
+    "eval_duration": 1047432000
+   }
+  },
+  {
+   "t": 77.18,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.27,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 4 kez gidildi, bu geçitten 7 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 8 kez gidildi, bu geçitten 8 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: GUNEY, GUNEY, KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3272183651,
+    "load_duration": 1195464,
+    "prompt_eval_count": 417,
+    "prompt_eval_duration": 2269785000,
+    "eval_count": 8,
+    "eval_duration": 994896000
+   }
+  },
+  {
+   "t": 79.42,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.11,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 8 kez gidildi, bu geçitten 9 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 5 kez gidildi, bu geçitten 8 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, KUZEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4109910002,
+    "load_duration": 1110083,
+    "prompt_eval_count": 459,
+    "prompt_eval_duration": 3010810000,
+    "eval_count": 8,
+    "eval_duration": 1093912000
+   }
+  },
+  {
+   "t": 81.66,
+   "hucre": [
+    4,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.59,
+   "istem": "Konum: hücre (4,1), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 9 kez gidildi, bu geçitten 9 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: KUZEY, KUZEY, GUNEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3591950566,
+    "load_duration": 1133501,
+    "prompt_eval_count": 417,
+    "prompt_eval_duration": 2460934000,
+    "eval_count": 10,
+    "eval_duration": 1125170000
+   }
+  },
+  {
+   "t": 83.9,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.23,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 8 kez gidildi, bu geçitten 9 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 6 kez gidildi, bu geçitten 10 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, GUNEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4230803281,
+    "load_duration": 2817242,
+    "prompt_eval_count": 460,
+    "prompt_eval_duration": 2894827000,
+    "eval_count": 10,
+    "eval_duration": 1326957000
+   }
+  },
+  {
+   "t": 86.14,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.8,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 4 kez gidildi, bu geçitten 7 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 10 kez gidildi, bu geçitten 10 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: GUNEY, GUNEY, KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3791720568,
+    "load_duration": 1435648,
+    "prompt_eval_count": 419,
+    "prompt_eval_duration": 2793898000,
+    "eval_count": 8,
+    "eval_duration": 990758000
+   }
+  },
+  {
+   "t": 88.38,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.28,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 9 kez gidildi, bu geçitten 11 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 6 kez gidildi, bu geçitten 10 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, KUZEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4275026608,
+    "load_duration": 1249050,
+    "prompt_eval_count": 461,
+    "prompt_eval_duration": 3102758000,
+    "eval_count": 9,
+    "eval_duration": 1162292000
+   }
+  },
+  {
+   "t": 90.62,
+   "hucre": [
+    4,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.7,
+   "istem": "Konum: hücre (4,1), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 11 kez gidildi, bu geçitten 11 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: KUZEY, KUZEY, GUNEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3697093670,
+    "load_duration": 1597682,
+    "prompt_eval_count": 419,
+    "prompt_eval_duration": 2642189000,
+    "eval_count": 9,
+    "eval_duration": 1048096000
+   }
+  },
+  {
+   "t": 92.86,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.46,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 9 kez gidildi, bu geçitten 11 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 7 kez gidildi, bu geçitten 12 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, GUNEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4461357292,
+    "load_duration": 1600098,
+    "prompt_eval_count": 461,
+    "prompt_eval_duration": 3273025000,
+    "eval_count": 9,
+    "eval_duration": 1175219000
+   }
+  },
+  {
+   "t": 95.1,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.94,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 4 kez gidildi, bu geçitten 7 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 12 kez gidildi, bu geçitten 12 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: GUNEY, GUNEY, KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3937410898,
+    "load_duration": 882757,
+    "prompt_eval_count": 419,
+    "prompt_eval_duration": 2644823000,
+    "eval_count": 9,
+    "eval_duration": 1286739000
+   }
+  },
+  {
+   "t": 97.34,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.48,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 10 kez gidildi, bu geçitten 13 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 7 kez gidildi, bu geçitten 12 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, KUZEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4480902726,
+    "load_duration": 1457220,
+    "prompt_eval_count": 462,
+    "prompt_eval_duration": 3416283000,
+    "eval_count": 8,
+    "eval_duration": 1053750000
+   }
+  },
+  {
+   "t": 99.58,
+   "hucre": [
+    4,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.8,
+   "istem": "Konum: hücre (4,1), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 13 kez gidildi, bu geçitten 13 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: KUZEY, KUZEY, GUNEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3801585308,
+    "load_duration": 3026789,
+    "prompt_eval_count": 419,
+    "prompt_eval_duration": 2446484000,
+    "eval_count": 10,
+    "eval_duration": 1346993000
+   }
+  },
+  {
+   "t": 101.82,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.21,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 10 kez gidildi, bu geçitten 13 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 8 kez gidildi, bu geçitten 14 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, GUNEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4212024942,
+    "load_duration": 874490,
+    "prompt_eval_count": 462,
+    "prompt_eval_duration": 2860626000,
+    "eval_count": 10,
+    "eval_duration": 1344913000
+   }
+  },
+  {
+   "t": 104.06,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.86,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 4 kez gidildi, bu geçitten 7 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 14 kez gidildi, bu geçitten 14 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: GUNEY, GUNEY, KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3860675926,
+    "load_duration": 1290430,
+    "prompt_eval_count": 419,
+    "prompt_eval_duration": 2762471000,
+    "eval_count": 9,
+    "eval_duration": 1092075000
+   }
+  },
+  {
+   "t": 106.3,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.34,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 11 kez gidildi, bu geçitten 15 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 8 kez gidildi, bu geçitten 14 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: GUNEY, KUZEY, KUZEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4334052471,
+    "load_duration": 990166,
+    "prompt_eval_count": 462,
+    "prompt_eval_duration": 3372048000,
+    "eval_count": 8,
+    "eval_duration": 956700000
+   }
+  },
+  {
+   "t": 108.54,
+   "hucre": [
+    4,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.77,
+   "istem": "Konum: hücre (4,1), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 15 kez gidildi, bu geçitten 15 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\n- GUNEY: komşu hücreye 1 kez gidildi, bu geçitten 2 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: KUZEY, KUZEY, GUNEY, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3771911127,
+    "load_duration": 1272742,
+    "prompt_eval_count": 419,
+    "prompt_eval_duration": 2577082000,
+    "eval_count": 10,
+    "eval_duration": 1188204000
+   }
+  },
+  {
+   "t": 110.78,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 4.53,
+   "istem": "Konum: hücre (4,2), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 11 kez gidildi, bu geçitten 15 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye 9 kez gidildi, bu geçitten 16 kez geçtin (geldiğin yön), koridor 1.4 m açık, dış duvara 2 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 4 hücre\nSon hamleler: KUZEY, GUNEY, GUNEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 4528488778,
+    "load_duration": 1127489,
+    "prompt_eval_count": 462,
+    "prompt_eval_duration": 3220840000,
+    "eval_count": 10,
+    "eval_duration": 1299799000
+   }
+  },
+  {
+   "t": 113.02,
+   "hucre": [
+    4,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.03,
+   "istem": "Konum: hücre (4,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: komşu hücreye 4 kez gidildi, bu geçitten 7 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- GUNEY: komşu hücreye 16 kez gidildi, bu geçitten 16 kez geçtin (geldiğin yön), koridor 2.0 m açık, dış duvara 3 hücre\nSon hamleler: GUNEY, GUNEY, KUZEY, KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4030344344,
+    "load_duration": 1100114,
+    "prompt_eval_count": 419,
+    "prompt_eval_duration": 2894809000,
+    "eval_count": 9,
+    "eval_duration": 1129512000
+   }
+  },
+  {
+   "t": 115.23,
+   "hucre": [
+    4,
+    2
+   ],
+   "secenekler": [
+    "B"
+   ],
+   "kaynak": "guvenlik",
+   "yon": "B",
+   "gerekce": "Güvenlik: 50 hamlelik bütçe doldu, en yakın keşfedilmemiş yöne",
+   "sure": 0.0
+  },
+  {
+   "t": 117.44,
+   "hucre": [
+    3,
+    2
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "guvenlik",
+   "yon": "G",
+   "gerekce": "Güvenlik: 50 hamlelik bütçe doldu, en yakın keşfedilmemiş yöne",
+   "sure": 0.0
+  },
+  {
+   "t": 119.65,
+   "hucre": [
+    3,
+    1
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "guvenlik",
+   "yon": "G",
+   "gerekce": "Güvenlik: 50 hamlelik bütçe doldu, en yakın keşfedilmemiş yöne",
+   "sure": 0.0
+  },
+  {
+   "t": 121.86,
+   "hucre": [
+    3,
+    0
+   ],
+   "secenekler": [
+    "B"
+   ],
+   "kaynak": "guvenlik",
+   "yon": "B",
+   "gerekce": "Güvenlik: 50 hamlelik bütçe doldu, en yakın keşfedilmemiş yöne",
+   "sure": 0.0
+  },
+  {
+   "t": 124.06,
+   "hucre": [
+    2,
+    0
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "guvenlik",
+   "yon": "G",
+   "gerekce": "Güvenlik: 50 hamlelik bütçe doldu, en yakın keşfedilmemiş yöne",
+   "sure": 0.0
+  }
+ ],
+ "gecisler": [
+  [
+   3.264,
+   "ALGILA"
+  ],
+  [
+   3.392,
+   "HAREKET"
+  ],
+  [
+   5.472,
+   "ALGILA"
+  ],
+  [
+   5.6,
+   "DUSUN"
+  ],
+  [
+   5.632,
+   "HAREKET"
+  ],
+  [
+   7.712,
+   "ALGILA"
+  ],
+  [
+   7.84,
+   "DUSUN"
+  ],
+  [
+   7.872,
+   "HAREKET"
+  ],
+  [
+   9.952,
+   "ALGILA"
+  ],
+  [
+   10.08,
+   "DUSUN"
+  ],
+  [
+   10.112,
+   "HAREKET"
+  ],
+  [
+   12.192,
+   "ALGILA"
+  ],
+  [
+   12.32,
+   "DUSUN"
+  ],
+  [
+   12.352,
+   "HAREKET"
+  ],
+  [
+   14.432,
+   "ALGILA"
+  ],
+  [
+   14.56,
+   "HAREKET"
+  ],
+  [
+   16.64,
+   "ALGILA"
+  ],
+  [
+   16.768,
+   "DUSUN"
+  ],
+  [
+   16.8,
+   "HAREKET"
+  ],
+  [
+   18.88,
+   "ALGILA"
+  ],
+  [
+   19.008,
+   "DUSUN"
+  ],
+  [
+   19.04,
+   "HAREKET"
+  ],
+  [
+   21.12,
+   "ALGILA"
+  ],
+  [
+   21.248,
+   "DUSUN"
+  ],
+  [
+   21.28,
+   "HAREKET"
+  ],
+  [
+   23.36,
+   "ALGILA"
+  ],
+  [
+   23.488,
+   "DUSUN"
+  ],
+  [
+   23.52,
+   "HAREKET"
+  ],
+  [
+   25.6,
+   "ALGILA"
+  ],
+  [
+   25.728,
+   "DUSUN"
+  ],
+  [
+   25.76,
+   "HAREKET"
+  ],
+  [
+   27.84,
+   "ALGILA"
+  ],
+  [
+   27.968,
+   "DUSUN"
+  ],
+  [
+   28.0,
+   "HAREKET"
+  ],
+  [
+   30.08,
+   "ALGILA"
+  ],
+  [
+   30.208,
+   "HAREKET"
+  ],
+  [
+   32.288,
+   "ALGILA"
+  ],
+  [
+   32.416,
+   "HAREKET"
+  ],
+  [
+   34.496,
+   "ALGILA"
+  ],
+  [
+   34.624,
+   "DUSUN"
+  ],
+  [
+   34.656,
+   "HAREKET"
+  ],
+  [
+   36.736,
+   "ALGILA"
+  ],
+  [
+   36.864,
+   "DUSUN"
+  ],
+  [
+   36.896,
+   "HAREKET"
+  ],
+  [
+   38.976,
+   "ALGILA"
+  ],
+  [
+   39.104,
+   "HAREKET"
+  ],
+  [
+   41.184,
+   "ALGILA"
+  ],
+  [
+   41.312,
+   "DUSUN"
+  ],
+  [
+   41.344,
+   "HAREKET"
+  ],
+  [
+   43.424,
+   "ALGILA"
+  ],
+  [
+   43.552,
+   "DUSUN"
+  ],
+  [
+   43.584,
+   "HAREKET"
+  ],
+  [
+   45.664,
+   "ALGILA"
+  ],
+  [
+   45.792,
+   "DUSUN"
+  ],
+  [
+   45.824,
+   "HAREKET"
+  ],
+  [
+   47.904,
+   "ALGILA"
+  ],
+  [
+   48.032,
+   "DUSUN"
+  ],
+  [
+   48.064,
+   "HAREKET"
+  ],
+  [
+   50.144,
+   "ALGILA"
+  ],
+  [
+   50.272,
+   "DUSUN"
+  ],
+  [
+   50.304,
+   "HAREKET"
+  ],
+  [
+   52.384,
+   "ALGILA"
+  ],
+  [
+   52.512,
+   "DUSUN"
+  ],
+  [
+   52.544,
+   "HAREKET"
+  ],
+  [
+   54.624,
+   "ALGILA"
+  ],
+  [
+   54.752,
+   "DUSUN"
+  ],
+  [
+   54.784,
+   "HAREKET"
+  ],
+  [
+   56.864,
+   "ALGILA"
+  ],
+  [
+   56.992,
+   "DUSUN"
+  ],
+  [
+   57.024,
+   "HAREKET"
+  ],
+  [
+   59.104,
+   "ALGILA"
+  ],
+  [
+   59.232,
+   "DUSUN"
+  ],
+  [
+   59.264,
+   "HAREKET"
+  ],
+  [
+   61.344,
+   "ALGILA"
+  ],
+  [
+   61.472,
+   "DUSUN"
+  ],
+  [
+   61.504,
+   "HAREKET"
+  ],
+  [
+   63.584,
+   "ALGILA"
+  ],
+  [
+   63.712,
+   "DUSUN"
+  ],
+  [
+   63.744,
+   "HAREKET"
+  ],
+  [
+   65.824,
+   "ALGILA"
+  ],
+  [
+   65.952,
+   "DUSUN"
+  ],
+  [
+   65.984,
+   "HAREKET"
+  ],
+  [
+   68.064,
+   "ALGILA"
+  ],
+  [
+   68.192,
+   "DUSUN"
+  ],
+  [
+   68.224,
+   "HAREKET"
+  ],
+  [
+   70.304,
+   "ALGILA"
+  ],
+  [
+   70.432,
+   "DUSUN"
+  ],
+  [
+   70.464,
+   "HAREKET"
+  ],
+  [
+   72.544,
+   "ALGILA"
+  ],
+  [
+   72.672,
+   "DUSUN"
+  ],
+  [
+   72.704,
+   "HAREKET"
+  ],
+  [
+   74.784,
+   "ALGILA"
+  ],
+  [
+   74.912,
+   "DUSUN"
+  ],
+  [
+   74.944,
+   "HAREKET"
+  ],
+  [
+   77.024,
+   "ALGILA"
+  ],
+  [
+   77.152,
+   "DUSUN"
+  ],
+  [
+   77.184,
+   "HAREKET"
+  ],
+  [
+   79.264,
+   "ALGILA"
+  ],
+  [
+   79.392,
+   "DUSUN"
+  ],
+  [
+   79.424,
+   "HAREKET"
+  ],
+  [
+   81.504,
+   "ALGILA"
+  ],
+  [
+   81.632,
+   "DUSUN"
+  ],
+  [
+   81.664,
+   "HAREKET"
+  ],
+  [
+   83.744,
+   "ALGILA"
+  ],
+  [
+   83.872,
+   "DUSUN"
+  ],
+  [
+   83.904,
+   "HAREKET"
+  ],
+  [
+   85.984,
+   "ALGILA"
+  ],
+  [
+   86.112,
+   "DUSUN"
+  ],
+  [
+   86.144,
+   "HAREKET"
+  ],
+  [
+   88.224,
+   "ALGILA"
+  ],
+  [
+   88.352,
+   "DUSUN"
+  ],
+  [
+   88.384,
+   "HAREKET"
+  ],
+  [
+   90.464,
+   "ALGILA"
+  ],
+  [
+   90.592,
+   "DUSUN"
+  ],
+  [
+   90.624,
+   "HAREKET"
+  ],
+  [
+   92.704,
+   "ALGILA"
+  ],
+  [
+   92.832,
+   "DUSUN"
+  ],
+  [
+   92.864,
+   "HAREKET"
+  ],
+  [
+   94.944,
+   "ALGILA"
+  ],
+  [
+   95.072,
+   "DUSUN"
+  ],
+  [
+   95.104,
+   "HAREKET"
+  ],
+  [
+   97.184,
+   "ALGILA"
+  ],
+  [
+   97.312,
+   "DUSUN"
+  ],
+  [
+   97.344,
+   "HAREKET"
+  ],
+  [
+   99.424,
+   "ALGILA"
+  ],
+  [
+   99.552,
+   "DUSUN"
+  ],
+  [
+   99.584,
+   "HAREKET"
+  ],
+  [
+   101.664,
+   "ALGILA"
+  ],
+  [
+   101.792,
+   "DUSUN"
+  ],
+  [
+   101.824,
+   "HAREKET"
+  ],
+  [
+   103.904,
+   "ALGILA"
+  ],
+  [
+   104.032,
+   "DUSUN"
+  ],
+  [
+   104.064,
+   "HAREKET"
+  ],
+  [
+   106.144,
+   "ALGILA"
+  ],
+  [
+   106.272,
+   "DUSUN"
+  ],
+  [
+   106.304,
+   "HAREKET"
+  ],
+  [
+   108.384,
+   "ALGILA"
+  ],
+  [
+   108.512,
+   "DUSUN"
+  ],
+  [
+   108.544,
+   "HAREKET"
+  ],
+  [
+   110.624,
+   "ALGILA"
+  ],
+  [
+   110.752,
+   "DUSUN"
+  ],
+  [
+   110.784,
+   "HAREKET"
+  ],
+  [
+   112.864,
+   "ALGILA"
+  ],
+  [
+   112.992,
+   "DUSUN"
+  ],
+  [
+   113.024,
+   "HAREKET"
+  ],
+  [
+   115.104,
+   "ALGILA"
+  ],
+  [
+   115.232,
+   "HAREKET"
+  ],
+  [
+   117.312,
+   "ALGILA"
+  ],
+  [
+   117.44,
+   "HAREKET"
+  ],
+  [
+   119.52,
+   "ALGILA"
+  ],
+  [
+   119.648,
+   "HAREKET"
+  ],
+  [
+   121.728,
+   "ALGILA"
+  ],
+  [
+   121.856,
+   "HAREKET"
+  ],
+  [
+   123.936,
+   "ALGILA"
+  ],
+  [
+   124.064,
+   "HAREKET"
+  ],
+  [
+   126.144,
+   "INIS"
+  ],
+  [
+   127.36,
+   "BITTI"
+  ]
+ ]
+}

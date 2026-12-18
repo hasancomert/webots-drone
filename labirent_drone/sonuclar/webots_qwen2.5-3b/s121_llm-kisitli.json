@@ -1,0 +1,323 @@
+{
+ "basari": true,
+ "neden": "çıkış bulundu",
+ "mod": "llm-kisitli",
+ "istenen_mod": "llm-kisitli",
+ "model": "qwen2.5:3b",
+ "sure_siniri_sn": 10.0,
+ "butce": 50,
+ "sure_sn": 28.86,
+ "dusunme_sn": 0.1,
+ "ucus_sn": 28.77,
+ "hamle": 11,
+ "hamleler": "KKBGGBGDGDG",
+ "ziyaret": 11,
+ "karar": {
+  "llm": 3,
+  "yedek": 0,
+  "guvenlik": 0,
+  "tremaux": 0,
+  "otomatik": 8
+ },
+ "isinma": "hazir",
+ "isinma_hatasi": "",
+ "kararlar": [
+  {
+   "t": 3.39,
+   "hucre": [
+    2,
+    2
+   ],
+   "secenekler": [
+    "K"
+   ],
+   "kaynak": "otomatik",
+   "yon": "K",
+   "gerekce": "Tek yol",
+   "sure": 0.0
+  },
+  {
+   "t": 5.63,
+   "hucre": [
+    2,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "D"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.4,
+   "istem": "Konum: hücre (2,3), labirent 5x5. Ziyaret edilen hücre: 2/25.\nSeçenekler:\n- KUZEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\n- DOGU: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 2 hücre\nSon hamleler: KUZEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3400697406,
+    "load_duration": 1156999,
+    "prompt_eval_count": 389,
+    "prompt_eval_duration": 2172461000,
+    "eval_count": 10,
+    "eval_duration": 1217198000
+   }
+  },
+  {
+   "t": 7.84,
+   "hucre": [
+    2,
+    4
+   ],
+   "secenekler": [
+    "B"
+   ],
+   "kaynak": "otomatik",
+   "yon": "B",
+   "gerekce": "Tek yol",
+   "sure": 0.0
+  },
+  {
+   "t": 10.05,
+   "hucre": [
+    1,
+    4
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "otomatik",
+   "yon": "G",
+   "gerekce": "Tek yol",
+   "sure": 0.0
+  },
+  {
+   "t": 12.26,
+   "hucre": [
+    1,
+    3
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "otomatik",
+   "yon": "G",
+   "gerekce": "Tek yol",
+   "sure": 0.0
+  },
+  {
+   "t": 14.46,
+   "hucre": [
+    1,
+    2
+   ],
+   "secenekler": [
+    "B"
+   ],
+   "kaynak": "otomatik",
+   "yon": "B",
+   "gerekce": "Tek yol",
+   "sure": 0.0
+  },
+  {
+   "t": 16.7,
+   "hucre": [
+    0,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.46,
+   "istem": "Konum: hücre (0,2), labirent 5x5. Ziyaret edilen hücre: 7/25.\nSeçenekler:\n- KUZEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 1.5 m açık, dış duvara 2 hücre\n- GUNEY: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 2 hücre\nSon hamleler: BATI, GUNEY, GUNEY, BATI\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\":\"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3456339135,
+    "load_duration": 1138195,
+    "prompt_eval_count": 399,
+    "prompt_eval_duration": 2390348000,
+    "eval_count": 8,
+    "eval_duration": 1059337000
+   }
+  },
+  {
+   "t": 18.91,
+   "hucre": [
+    0,
+    1
+   ],
+   "secenekler": [
+    "D"
+   ],
+   "kaynak": "otomatik",
+   "yon": "D",
+   "gerekce": "Tek yol",
+   "sure": 0.0
+  },
+  {
+   "t": 21.12,
+   "hucre": [
+    1,
+    1
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "otomatik",
+   "yon": "G",
+   "gerekce": "Tek yol",
+   "sure": 0.0
+  },
+  {
+   "t": 23.36,
+   "hucre": [
+    1,
+    0
+   ],
+   "secenekler": [
+    "D",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "D",
+   "gerekce": "",
+   "sure": 3.27,
+   "istem": "Konum: hücre (1,0), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- DOGU: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 1.5 m açık, dış duvara 3 hücre\n- BATI: komşu hücreye hiç gidilmedi, bu geçitten 0 kez geçtin, koridor 0.9 m açık, dış duvara 1 hücre\nSon hamleler: BATI, GUNEY, DOGU, GUNEY\nHangi yönü seçiyorsun?",
+   "ham": "{\"yon\": \"DOGU\"}",
+   "sayac": {
+    "total_duration": 3272325956,
+    "load_duration": 1671985,
+    "prompt_eval_count": 397,
+    "prompt_eval_duration": 2195536000,
+    "eval_count": 8,
+    "eval_duration": 1064707000
+   }
+  },
+  {
+   "t": 25.57,
+   "hucre": [
+    2,
+    0
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "otomatik",
+   "yon": "G",
+   "gerekce": "Çıkış görünüyor",
+   "sure": 0.0
+  }
+ ],
+ "gecisler": [
+  [
+   3.264,
+   "ALGILA"
+  ],
+  [
+   3.392,
+   "HAREKET"
+  ],
+  [
+   5.472,
+   "ALGILA"
+  ],
+  [
+   5.6,
+   "DUSUN"
+  ],
+  [
+   5.632,
+   "HAREKET"
+  ],
+  [
+   7.712,
+   "ALGILA"
+  ],
+  [
+   7.84,
+   "HAREKET"
+  ],
+  [
+   9.92,
+   "ALGILA"
+  ],
+  [
+   10.048,
+   "HAREKET"
+  ],
+  [
+   12.128,
+   "ALGILA"
+  ],
+  [
+   12.256,
+   "HAREKET"
+  ],
+  [
+   14.336,
+   "ALGILA"
+  ],
+  [
+   14.464,
+   "HAREKET"
+  ],
+  [
+   16.544,
+   "ALGILA"
+  ],
+  [
+   16.672,
+   "DUSUN"
+  ],
+  [
+   16.704,
+   "HAREKET"
+  ],
+  [
+   18.784,
+   "ALGILA"
+  ],
+  [
+   18.912,
+   "HAREKET"
+  ],
+  [
+   20.992,
+   "ALGILA"
+  ],
+  [
+   21.12,
+   "HAREKET"
+  ],
+  [
+   23.2,
+   "ALGILA"
+  ],
+  [
+   23.328,
+   "DUSUN"
+  ],
+  [
+   23.36,
+   "HAREKET"
+  ],
+  [
+   25.44,
+   "ALGILA"
+  ],
+  [
+   25.568,
+   "HAREKET"
+  ],
+  [
+   27.648,
+   "INIS"
+  ],
+  [
+   28.864,
+   "BITTI"
+  ]
+ ]
+}
