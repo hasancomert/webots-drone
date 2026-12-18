@@ -6,7 +6,7 @@
 .DESCRIPTION
     1. Webots'un controller için kullandığı Python'u ve numpy'yi denetler.
     2. Ollama'nın çalıştığını denetler (kapalıysa 'ollama serve' ile açmayı dener),
-       model yoksa indirir ve modeli belleğe yükler. Böylece ilk kavşak kararı yavaş gelmez.
+       model yoksa indirir ve modeli belleğe yükler. Böylece ilk hücre kararı yavaş gelmez.
     3. Ayarları ortam değişkenleriyle controller'a geçirir ve Webots'u demo dünyasıyla
        gerçek zamanlı açar.
     Ollama'ya ulaşılamazsa demo yine açılır: kararları Trémaux verir ve ekranın sol
@@ -27,13 +27,23 @@ param(
     [ValidateSet('demo', 'yedek')]
     [string]$Dunya = 'demo',
 
-    # llm: kavşak kararlarını model verir; klasik: yalnız Trémaux; sahte: test modu (gerçek model değil)
-    [ValidateSet('llm', 'klasik', 'sahte')]
+    # llm: her hücrede kararı model verir (kurallar yalnız güvenlik için)
+    # llm-kisitli: eski sürüm, model yalnız Trémaux'nun bıraktığı yönlerden seçer
+    # klasik: yalnız Trémaux; sahte: test modu (elle yazılmış kural, gerçek model değil)
+    [ValidateSet('llm', 'llm-kisitli', 'klasik', 'sahte')]
     [string]$Mod = 'llm',
 
-    # LLM cevabı için süre sınırı (sn); aşılırsa Trémaux seçer ve ekranda "YEDEK" yazar
+    # LLM cevabı için süre sınırı (sn); aşılırsa güvenlik katmanı seçer ve ekranda "YEDEK" yazar
     [ValidateRange(0.5, 60.0)]
-    [double]$Sure = 3,
+    [double]$Sure = 10,
+
+    # Ollama'nın kullanacağı CPU iş parçacığı sayısı. 0: fiziksel çekirdek sayısının bir eksiği
+    # (Webots'a bir çekirdek kalsın; model bütün çekirdekleri isterse karar çok yavaşlıyordu)
+    [ValidateRange(0, 256)]
+    [int]$Cekirdek = 0,
+
+    # Modelden yönün yanında kısa bir Türkçe gerekçe de iste (kararı yavaşlatır)
+    [switch]$Gerekce,
 
     # Webots'un controller'ı çalıştırdığı Python (Webots > Tools > Preferences > Python command)
     [string]$Python = 'C:\webots-ws\venv\Scripts\python.exe',
@@ -96,7 +106,17 @@ function Oku-OllamaListesi {
     }
 }
 
-function Hazirla-Ollama {
+function Bul-Cekirdek {
+    if ($Cekirdek -gt 0) { return $Cekirdek }
+    $fiziksel = $null
+    try {
+        $fiziksel = (Get-CimInstance -ClassName Win32_Processor | Measure-Object -Property NumberOfCores -Sum).Sum
+    } catch { }
+    if (-not $fiziksel) { $fiziksel = [Environment]::ProcessorCount }  # mantıksal işlemci sayısı
+    return [Math]::Max(1, [int]$fiziksel - 1)
+}
+
+function Hazirla-Ollama([int]$IsParcacigi) {
     $ollamaExe = Get-Command -Name ollama -CommandType Application -ErrorAction SilentlyContinue |
         Select-Object -First 1
     $liste = Oku-OllamaListesi
@@ -129,7 +149,9 @@ function Hazirla-Ollama {
     }
 
     Yaz "Model belleğe yükleniyor: $Model" Gray
-    $govde = '{"model": "' + $Model + '", "messages": [], "stream": false, "keep_alive": "30m"}'
+    # controller aynı num_thread ile soracak; farklı olsaydı Ollama modeli yeniden yüklerdi
+    $govde = '{"model": "' + $Model + '", "messages": [], "stream": false, "keep_alive": "30m", ' +
+        '"options": {"num_thread": ' + $IsParcacigi + '}}'
     $t0 = Get-Date
     try {
         Invoke-RestMethod -Uri "$Ollama/api/chat" -Method Post -UseBasicParsing -TimeoutSec 180 `
@@ -153,8 +175,10 @@ $py = Denetle-Python
 # Python command ayarı yalnız "python" ise Webots bu klasördeki python'u bulsun
 $env:Path = (Split-Path -Parent $py) + [System.IO.Path]::PathSeparator + $env:Path
 
-if ($Mod -eq 'llm') {
-    Hazirla-Ollama
+$isParcacigi = Bul-Cekirdek
+if ($Mod -in 'llm', 'llm-kisitli') {
+    Yaz "Ollama iş parçacığı: $isParcacigi (değiştirmek için -Cekirdek N)" Gray
+    Hazirla-Ollama $isParcacigi
 } else {
     Yaz "Mod: $Mod (Ollama kullanılmıyor)" Yellow
 }
@@ -164,7 +188,9 @@ $env:LABIRENT_MOD = $Mod
 $env:LABIRENT_MODEL = $Model
 $env:LABIRENT_SURE = $Sure.ToString([System.Globalization.CultureInfo]::InvariantCulture)
 $env:LABIRENT_OLLAMA = $Ollama
-foreach ($ad in 'LABIRENT_CIK', 'LABIRENT_EKRAN', 'LABIRENT_SONUC', 'LABIRENT_ZAMAN') {
+$env:LABIRENT_CEKIRDEK = "$isParcacigi"
+if ($Gerekce) { $env:LABIRENT_GEREKCE = '1' } else { Remove-Item -Path Env:\LABIRENT_GEREKCE -ErrorAction SilentlyContinue }
+foreach ($ad in 'LABIRENT_CIK', 'LABIRENT_EKRAN', 'LABIRENT_SONUC', 'LABIRENT_ZAMAN', 'LABIRENT_DURAKLAT') {
     Remove-Item -Path "Env:\$ad" -ErrorAction SilentlyContinue
 }
 
