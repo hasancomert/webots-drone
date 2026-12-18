@@ -104,6 +104,28 @@ class TestTremauxKurallari(unittest.TestCase):
         self.assertEqual(nav.ziyaret[(2, 2)], 2)
 
 
+class TestSerbestHareket(unittest.TestCase):
+    """LLM tam yetkiliyken yönü Trémaux değil model seçer; Trémaux yalnız hafıza tutar."""
+
+    def test_tremauxnun_izin_vermedigi_acik_yone_gidilir(self):
+        nav = Tremaux(5, (2, 2))
+        nav.gozlem(acik('K', 'D'))
+        nav.ilerle('K', serbest=True)
+        nav.gozlem(acik('G', 'D'))
+        self.assertEqual(nav.secenekler().izinli, ['D'])  # Trémaux yalnız doğuya izin verir
+        nav.ilerle('G', serbest=True)                      # model geri dönmeyi seçti
+        self.assertEqual(nav.hucre, (2, 2))
+        self.assertEqual(nav.hamleler, ['K', 'G'])
+        self.assertEqual(nav.gecis_sayisi((2, 2), 'K'), 2)
+        self.assertEqual(nav.gelinen, 'K')
+
+    def test_serbest_hareket_de_duvara_gidemez(self):
+        nav = Tremaux(5, (2, 2))
+        nav.gozlem(acik('K'))
+        with self.assertRaises(ValueError):
+            nav.ilerle('D', serbest=True)
+
+
 class TestTremauxGaranti(unittest.TestCase):
     def test_her_seciciyle_her_labirentten_cikar(self):
         rng = random.Random(1)

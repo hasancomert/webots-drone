@@ -20,6 +20,7 @@ class SahteOllama:
         self.icerik = '{"gerekce": "tamam", "yon": "KUZEY"}'
         self.durum = 200
         self.bekleme = 0.0
+        self.ek = {}
         self.istekler = []
         sahte = self
 
@@ -28,8 +29,8 @@ class SahteOllama:
                 uzunluk = int(self.headers.get('Content-Length', 0))
                 sahte.istekler.append((self.path, json.loads(self.rfile.read(uzunluk).decode('utf-8'))))
                 time.sleep(sahte.bekleme)
-                govde = json.dumps({'message': {'role': 'assistant', 'content': sahte.icerik},
-                                    'done': True}).encode('utf-8')
+                govde = json.dumps(dict({'message': {'role': 'assistant', 'content': sahte.icerik},
+                                         'done': True}, **sahte.ek)).encode('utf-8')
                 self.send_response(sahte.durum)
                 self.send_header('Content-Type', 'application/json')
                 self.send_header('Content-Length', str(len(govde)))
@@ -59,8 +60,10 @@ def bos_port():
 DURUM = {
     'hucre': (2, 3), 'n': 5, 'ziyaret_sayisi': 7,
     'secenekler': [
-        {'yon': 'D', 'komsu_ziyaret': 0, 'koridor_m': 1.2, 'dis_duvar': 2},
-        {'yon': 'G', 'komsu_ziyaret': 1, 'koridor_m': 0.6, 'dis_duvar': 3},
+        {'yon': 'D', 'komsu_ziyaret': 0, 'koridor_m': 1.2, 'dis_duvar': 2,
+         'cikis': False, 'gecis': 0, 'geldigi': False},
+        {'yon': 'G', 'komsu_ziyaret': 1, 'koridor_m': 0.6, 'dis_duvar': 3,
+         'cikis': False, 'gecis': 1, 'geldigi': True},
     ],
     'son_hamleler': ['K', 'K', 'D'],
 }
@@ -71,6 +74,8 @@ class TestIstem(unittest.TestCase):
         m = K.sistem_mesaji(5)
         self.assertIn('5x5', m)
         self.assertIn('JSON', m)
+        self.assertIn('ÇIKIŞ', m)
+        self.assertNotIn('Trémaux', m)  # istem algoritma kuralı vermez, kararı model verir
 
     def test_kullanici_mesaji_yalniz_izinli_yonler(self):
         m = K.kullanici_mesaji(DURUM)
@@ -80,9 +85,63 @@ class TestIstem(unittest.TestCase):
         self.assertNotIn('- BATI', m)
         self.assertIn('hiç gidilmedi', m)
         self.assertIn('1 kez gidildi', m)
+        self.assertIn('bu geçitten 0 kez geçtin', m)
+        self.assertIn('bu geçitten 1 kez geçtin (geldiğin yön)', m)
         self.assertIn('(2,3)', m)
         self.assertIn('7/25', m)
         self.assertIn('KUZEY, KUZEY, DOGU', m)
+
+    def test_kullanici_mesaji_cikisi_belirtir(self):
+        d = dict(DURUM, secenekler=[dict(DURUM['secenekler'][0], cikis=True)])
+        self.assertIn('- DOGU: ÇIKIŞ', K.kullanici_mesaji(d))
+
+
+class TestCevapBicimi(unittest.TestCase):
+    """Varsayılan: model yalnız yönü yazar (hızlı). Gerekçe isteğe bağlı (LABIRENT_GEREKCE=1)."""
+
+    def test_varsayilan_istem_yalniz_yon_ister(self):
+        m = K.sistem_mesaji(5)
+        self.assertIn('{"yon": "..."}', m)
+        self.assertNotIn('gerekce', m)
+
+    def test_gerekceli_istem_kopyalanacak_talimat_icermez(self):
+        m = K.sistem_mesaji(5, gerekce=True)
+        self.assertIn('{"yon": "...", "gerekce": "..."}', m)
+        self.assertIn('Türkçe', m)
+        self.assertNotIn('12 kelimelik', m)  # küçük model bu talimatı gerekçe diye kopyalıyordu
+
+    def test_varsayilan_sema_yalniz_yon(self):
+        f = K.OllamaIstemcisi('m').istek_govdesi('s', 'k', ['K', 'G'])['format']
+        self.assertEqual(list(f['properties']), ['yon'])
+        self.assertEqual(f['required'], ['yon'])
+
+    def test_gerekceli_semada_once_yon_ve_uzunluk_siniri(self):
+        f = K.OllamaIstemcisi('m', gerekce=True).istek_govdesi('s', 'k', ['K'])['format']
+        self.assertEqual(list(f['properties']), ['yon', 'gerekce'])
+        self.assertEqual(f['properties']['gerekce']['maxLength'], 100)  # JSON yarıda kesilmesin
+        self.assertEqual(f['required'], ['yon', 'gerekce'])
+
+    def test_istemci_ve_sahte_gerekce_bayragi(self):
+        self.assertFalse(K.OllamaIstemcisi('m').gerekce)
+        self.assertTrue(K.OllamaIstemcisi('m', gerekce=True).gerekce)
+        self.assertTrue(K.SahteLLM().gerekce)
+
+    def test_yalniz_yon_cevabi_gecerli(self):
+        c = K.cevabi_coz('{"yon": "GUNEY"}', ['K', 'G'], 1.0)
+        self.assertEqual((c.yon, c.gerekce), ('G', ''))
+
+    def test_secenek_ozeti_ekrana_sigar(self):
+        # ekranda 52 karakterlik iki satır var: modelin gördüğü bilgi kısa biçimde gösterilir
+        self.assertEqual(K.secenek_ozeti(DURUM['secenekler'][0]),
+                         'komşu hiç gidilmedi · geçit 0 kez · koridor 1.2 m · dış duvara 2')
+        self.assertEqual(K.secenek_ozeti(DURUM['secenekler'][1]),
+                         'komşu 1 kez gidildi · geçit 1 kez (geldiği yön) · koridor 0.6 m · dış duvara 3')
+        self.assertEqual(K.secenek_ozeti(dict(DURUM['secenekler'][0], cikis=True)), 'bu yön ÇIKIŞ')
+
+    def test_secenek_bilgisi_istemle_ayni(self):
+        s = DURUM['secenekler'][0]
+        self.assertIn(f"- DOGU: {K.secenek_bilgisi(s)}", K.kullanici_mesaji(DURUM))
+        self.assertTrue(K.secenek_bilgisi(dict(s, cikis=True)).startswith('ÇIKIŞ!'))
 
 
 class TestOllamaIstemcisi(unittest.TestCase):
@@ -102,6 +161,7 @@ class TestOllamaIstemcisi(unittest.TestCase):
         self.assertEqual(govde['format']['properties']['yon']['enum'], ['KUZEY', 'DOGU'])
         self.assertEqual([m['role'] for m in govde['messages']], ['system', 'user'])
         self.assertEqual(govde['messages'][1]['content'], 'kullanıcı')
+        self.assertEqual(govde['options']['seed'], 0)  # aynı durumda aynı karar: tekrar üretilebilir
 
     def test_gecerli_cevap_ve_turkce_gerekce(self):
         self.sahte.icerik = '{"gerekce": "Doğu koridoru hiç gezilmedi, şimdi oraya.", "yon": "DOGU"}'
@@ -109,6 +169,11 @@ class TestOllamaIstemcisi(unittest.TestCase):
         self.assertEqual(c.yon, 'D')
         self.assertEqual(c.gerekce, 'Doğu koridoru hiç gezilmedi, şimdi oraya.')
         self.assertGreaterEqual(c.sure, 0)
+
+    def test_cevap_sayaclari_kaydedilir(self):
+        self.sahte.ek = {'eval_count': 31, 'prompt_eval_count': 412, 'eval_duration': 2_000_000_000}
+        c = self.istemci.karar_ver('s', 'k', ['K', 'D'])
+        self.assertEqual(c.sayac, {'eval_count': 31, 'prompt_eval_count': 412, 'eval_duration': 2_000_000_000})
 
     def test_dusunce_etiketi_temizlenir(self):
         self.sahte.icerik = '<think>uzun uzun düşündüm {"yon": "DOGU"}</think>\n{"gerekce": "kısa", "yon": "KUZEY"}'
@@ -140,6 +205,33 @@ class TestOllamaIstemcisi(unittest.TestCase):
     def test_isit(self):
         self.assertGreaterEqual(self.istemci.isit(), 0.0)
         self.assertEqual(self.sahte.istekler[0][1]['model'], 'deneme-model')
+
+    def test_isit_kisa_karar_sinirina_takilmaz(self):
+        # model ilk yüklemede uzun sürebilir; ısınma karar sınırıyla değil kendi sınırıyla bekler
+        self.sahte.bekleme = 0.6
+        istemci = K.OllamaIstemcisi('m', url=self.sahte.url, zaman_asimi=0.2)
+        self.assertGreaterEqual(istemci.isit(), 0.5)
+        with self.assertRaises(K.LLMHatasi):
+            istemci.karar_ver('s', 'k', ['K'])
+
+    def test_cekirdek_sayisi_istekte_ve_isinmada(self):
+        # Webots aynı CPU'da bir çekirdeği meşgul ederken Ollama'nın hepsini istemesi kararı
+        # ~30 kat yavaşlatıyordu; ısınma da aynı sayıyı göndermeli, yoksa Ollama modeli yeniden yükler
+        istemci = K.OllamaIstemcisi('m', url=self.sahte.url, zaman_asimi=2.0, cekirdek=3)
+        istemci.isit()
+        istemci.karar_ver('s', 'k', ['K'])
+        self.assertEqual([g['options']['num_thread'] for _, g in self.sahte.istekler], [3, 3])
+
+    def test_cekirdek_verilmezse_ollama_secer(self):
+        self.istemci.isit()
+        self.istemci.karar_ver('s', 'k', ['K'])
+        self.assertTrue(all('num_thread' not in g['options'] for _, g in self.sahte.istekler))
+
+    def test_istemci_olustur_http_siniri_karar_sinirina_bagli(self):
+        # süre sınırı aşılıp yedeğe geçilince bırakılan istek 1 sn sonra kapanır; Ollama onu
+        # bitirmeye uğraşıp sonraki kararları kuyrukta bekletmez
+        i = K.istemci_olustur('m', 'http://x', sure=10.0, gerekce=True, cekirdek=3)
+        self.assertEqual((i.model, i.url, i.zaman_asimi, i.gerekce, i.cekirdek), ('m', 'http://x', 11.0, True, 3))
 
     def test_kapali_porta_hizli_hata(self):
         istemci = K.OllamaIstemcisi('m', url=f'http://127.0.0.1:{bos_port()}', zaman_asimi=5.0)
@@ -190,6 +282,21 @@ class TestArkaPlanKarar(unittest.TestCase):
         self.assertEqual((tur, cevap), ('yedek', None))
         self.assertIn('bağlantı yok', sebep)
 
+    def test_bekle_cevap_gelince_hemen_doner(self):
+        arka = K.ArkaPlanKarar(SabitVerici('D', bekleme=0.05), 's', 'kullanıcı', ['K', 'D'], None, 2.0)
+        t0 = time.monotonic()
+        arka.bekle()
+        self.assertLess(time.monotonic() - t0, 1.0)
+        self.assertEqual(arka.sonuc()[0], 'llm')
+        self.assertEqual(arka.kullanici, 'kullanıcı')
+
+    def test_bekle_sure_sinirinda_doner_ve_yedege_duser(self):
+        arka = K.ArkaPlanKarar(SabitVerici('D', bekleme=1.0), 's', 'k', ['K', 'D'], None, 0.2)
+        t0 = time.monotonic()
+        arka.bekle()
+        self.assertLess(time.monotonic() - t0, 0.6)
+        self.assertEqual(arka.sonuc()[0], 'yedek')
+
     def test_izinsiz_yon_yedek(self):
         tur, _, _ = bekle(K.ArkaPlanKarar(SabitVerici('B'), 's', 'k', ['K', 'D'], None, 1.0))
         self.assertEqual(tur, 'yedek')
@@ -200,6 +307,21 @@ class TestSahteLLM(unittest.TestCase):
         c = K.SahteLLM(gecikme=0).karar_ver('s', 'k', ['D', 'G'], DURUM)
         self.assertEqual(c.yon, 'D')
         self.assertTrue(c.gerekce)
+
+    def test_cikis_varsa_cikar(self):
+        d = {'secenekler': [dict(DURUM['secenekler'][0], yon='K'), dict(DURUM['secenekler'][1], yon='B', cikis=True)]}
+        self.assertEqual(K.SahteLLM(gecikme=0).karar_ver('s', 'k', ['K', 'B'], d).yon, 'B')
+
+    def test_esitlikte_geldigi_yone_donmez(self):
+        ortak = {'komsu_ziyaret': 1, 'gecis': 1, 'koridor_m': 0.9, 'dis_duvar': 2, 'cikis': False}
+        d = {'secenekler': [dict(ortak, yon='K', geldigi=True), dict(ortak, yon='D', geldigi=False)]}
+        for seed in range(10):
+            self.assertEqual(K.SahteLLM(gecikme=0, seed=seed).karar_ver('s', 'k', ['K', 'D'], d).yon, 'D')
+
+    def test_gerekcede_turkce_kucuk_harf(self):
+        d = {'secenekler': [{'yon': 'B', 'komsu_ziyaret': 2, 'gecis': 1, 'koridor_m': 0.9, 'dis_duvar': 1,
+                             'cikis': False, 'geldigi': False}]}
+        self.assertEqual(K.SahteLLM(gecikme=0).karar_ver('s', 'k', ['B'], d).gerekce, 'En az gezilen yön batı.')
 
     def test_hep_izinli_doner(self):
         for seed in range(20):

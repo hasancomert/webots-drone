@@ -14,11 +14,24 @@ class AyarlarTest(unittest.TestCase):
         self.assertEqual((a.n, a.boy, a.irtifa), (5, 0.6, 0.3))
         self.assertEqual(a.mod, 'llm')
         self.assertEqual(a.ollama, 'http://127.0.0.1:11434')
-        self.assertEqual(a.sure, 3.0)
+        self.assertEqual(a.sure, 10.0)
+        self.assertFalse(a.gerekce)
+        self.assertIsNone(a.cekirdek)  # Ollama kendi seçer
         self.assertIsNone(a.sonuc)
         self.assertIsNone(a.ekran)
         self.assertFalse(a.cik)
         self.assertEqual(a.zaman_siniri, 240.0)
+        self.assertFalse(a.duraklat)
+
+    def test_dort_mod(self):
+        for mod in ('llm', 'llm-kisitli', 'sahte', 'klasik'):
+            self.assertEqual(A.ayarlar([f'--mod={mod}'], {}).mod, mod)
+
+    def test_duraklat(self):
+        self.assertTrue(A.ayarlar([], {'LABIRENT_DURAKLAT': '1'}).duraklat)
+
+    def test_gerekce(self):
+        self.assertTrue(A.ayarlar([], {'LABIRENT_GEREKCE': '1'}).gerekce)
 
     def test_controller_argumanlari(self):
         a = A.ayarlar(['--n=4', '--boy=0.5', '--irtifa=0.25', '--mod=sahte', '--model=gemma3:4b'], {})
@@ -54,6 +67,12 @@ class AyarlarTest(unittest.TestCase):
         for deger in ('abc', '0', '-1'):
             with self.assertRaises(ValueError):
                 A.ayarlar([], {'LABIRENT_SURE': deger})
+
+    def test_cekirdek(self):
+        self.assertEqual(A.ayarlar([], {'LABIRENT_CEKIRDEK': '3'}).cekirdek, 3)
+        for deger in ('abc', '0', '2.5'):
+            with self.assertRaises(ValueError):
+                A.ayarlar([], {'LABIRENT_CEKIRDEK': deger})
 
     def test_bilinmeyen_arguman_yok_sayilir(self):
         self.assertEqual(A.ayarlar(['--bilinmeyen=1', '--n=6'], {}).n, 6)

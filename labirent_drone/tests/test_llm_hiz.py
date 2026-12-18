@@ -32,6 +32,17 @@ class SiraliVerici:
         raise LLMHatasi('bozuk cevap')
 
 
+class KaydedenVerici:
+    """İlk seçeneği seçer, aldığı sistem istemini saklar."""
+
+    def __init__(self, gerekce):
+        self.gerekce, self.sistemler = gerekce, []
+
+    def karar_ver(self, sistem, kullanici, izinli, durum=None):
+        self.sistemler.append(sistem)
+        return LLMCevabi(izinli[0], '', 0.0, '{}')
+
+
 class OrnekDurumlarTest(unittest.TestCase):
     def test_gercek_labirentten_kavsak_durumlari(self):
         durumlar = H.ornek_durumlar(seed=121, adet=3)
@@ -42,6 +53,11 @@ class OrnekDurumlarTest(unittest.TestCase):
                 self.assertGreater(s['koridor_m'], 0.5)
                 self.assertLessEqual(s['koridor_m'], 2.0)
             self.assertIn('Hangi yönü seçiyorsun?', kullanici_mesaji(d))
+
+    def test_llm_modundaki_gibi_butun_acik_yonler(self):
+        durumlar = H.ornek_durumlar(seed=121, adet=5)
+        # llm modunda koridorda da sorulur, bu yüzden geldiği yön de seçeneklerde olur
+        self.assertTrue(any(s['geldigi'] for d in durumlar for s in d['secenekler']))
 
 
 class OlcTest(unittest.TestCase):
@@ -56,6 +72,14 @@ class OlcTest(unittest.TestCase):
         self.assertEqual(len(sonuc['hatalar']), 1)
         # Türkçe gerekçenin kalitesi model seçiminde önemli: örnek cevaplar saklanır
         self.assertEqual(sonuc['ornekler'], [(durumlar[0]['secenekler'][0]['yon'], 'deneme')])
+
+
+    def test_istem_modelin_gerekce_bayragina_uyar(self):
+        durumlar = H.ornek_durumlar(seed=121, adet=1)
+        for gerekce in (False, True):
+            v = KaydedenVerici(gerekce)
+            H.olc(v, durumlar)
+            self.assertEqual('"gerekce"' in v.sistemler[0], gerekce)
 
 
 class OnerTest(unittest.TestCase):

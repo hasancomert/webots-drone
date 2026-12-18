@@ -45,11 +45,26 @@ class DurumOlusturTest(unittest.TestCase):
         d = G.durum_olustur(t, sec.izinli, {'K': 1.48, 'D': 0.88, 'G': 0.28, 'B': 0.28}, 5)
         self.assertEqual((d['hucre'], d['n'], d['ziyaret_sayisi']), ((2, 2), 5, 1))
         self.assertEqual(d['secenekler'], [
-            {'yon': 'K', 'komsu_ziyaret': 0, 'koridor_m': 1.48, 'dis_duvar': 2},
-            {'yon': 'D', 'komsu_ziyaret': 0, 'koridor_m': 0.88, 'dis_duvar': 2},
+            {'yon': 'K', 'komsu_ziyaret': 0, 'koridor_m': 1.48, 'dis_duvar': 2,
+             'cikis': False, 'gecis': 0, 'geldigi': False},
+            {'yon': 'D', 'komsu_ziyaret': 0, 'koridor_m': 0.88, 'dis_duvar': 2,
+             'cikis': False, 'gecis': 0, 'geldigi': False},
         ])
         self.assertEqual(d['son_hamleler'], [])
         self.assertIn('KUZEY', kullanici_mesaji(d))
+
+    def test_cikis_gecis_ve_geldigi_yon(self):
+        t = Tremaux(5, (3, 2))
+        t.gozlem({'K': False, 'D': True, 'G': False, 'B': False})
+        t.ilerle('D', serbest=True)
+        t.gozlem({'K': False, 'D': True, 'G': False, 'B': True})  # (4,2): doğusu labirentin dışı
+        d = G.durum_olustur(t, ['D', 'B'], {'D': 2.0, 'B': 0.88, 'K': 0.28, 'G': 0.28}, 5)
+        self.assertEqual(d['secenekler'], [
+            {'yon': 'D', 'komsu_ziyaret': 0, 'koridor_m': 2.0, 'dis_duvar': 0,
+             'cikis': True, 'gecis': 0, 'geldigi': False},
+            {'yon': 'B', 'komsu_ziyaret': 1, 'koridor_m': 0.88, 'dis_duvar': 4,
+             'cikis': False, 'gecis': 1, 'geldigi': True},
+        ])
 
     def test_son_hamleler_en_fazla_dort(self):
         # 2x2'lik kapalı döngü: (2,2) -> (2,3) -> (3,3) -> (3,2) -> (2,2) ...

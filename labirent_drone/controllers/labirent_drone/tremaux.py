@@ -86,8 +86,16 @@ class Tremaux:
         tur = 'secim' if len(izinli) > 1 else 'zorunlu'
         return self._sonuc(tur, izinli, 'En az geçilen yol')
 
-    def ilerle(self, yon):
-        if self._son is None or yon not in self._son.izinli:
+    def ilerle(self, yon, serbest=False):
+        """Seçilen yöne bir hücre ilerler, işaretleri ve sayaçları günceller.
+
+        serbest=True: yönü Trémaux değil LLM seçti. Yalnız o tarafın açık olması
+        (duvar olmaması) aranır; Trémaux bu durumda yalnız hafıza tutar.
+        """
+        if serbest:
+            if not self.acik.get(self.hucre, {}).get(yon):
+                raise ValueError(f'{yon} yönünde duvar var')
+        elif self._son is None or yon not in self._son.izinli:
             raise ValueError(f'{yon} yönü şu an izinli değil')
         eski = self.hucre
         self.isaret[(eski, yon)] = self._isaret(eski, yon) + 1

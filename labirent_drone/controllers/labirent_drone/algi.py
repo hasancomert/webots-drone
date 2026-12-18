@@ -3,7 +3,7 @@
 Drone hep doğuya baktığı için sensörler pusula yönlerine sabit karşılık gelir
 (Webots'ta ölçüldü): front=doğu, left=kuzey, back=batı, right=güney.
 """
-from labirent import YONLER, hucre_merkezi, komsu
+from labirent import YONLER, hucre_merkezi, icinde_mi, komsu
 
 SENSOR_YON = {'front': 'D', 'left': 'K', 'back': 'B', 'right': 'G'}
 
@@ -45,6 +45,9 @@ def durum_olustur(tremaux, izinli, okuma_m, n):
         'secenekler': [{'yon': y,
                         'komsu_ziyaret': tremaux.ziyaret.get(komsu(hucre, y), 0),
                         'koridor_m': okuma_m[y],
-                        'dis_duvar': dis_duvara(hucre, y, n)} for y in izinli],
+                        'dis_duvar': dis_duvara(hucre, y, n),
+                        'cikis': not icinde_mi(komsu(hucre, y), n),
+                        'gecis': tremaux.gecis_sayisi(hucre, y),
+                        'geldigi': y == tremaux.gelinen} for y in izinli],
         'son_hamleler': tremaux.hamleler[-4:],
     }
