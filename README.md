@@ -19,17 +19,18 @@ Kurallar yalnız güvenlik için var:
 
 - Duvarlar modele sunulmaz.
 - Cevap geçersizse ya da 10 sn içinde gelmezse o hamleyi güvenlik katmanı seçer.
-- Drone iki hücre arasında gidip geliyorsa bir sonraki hamleyi güvenlik katmanı seçer.
+- Drone aynı kapalı yolu üst üste iki kez gidiyorsa (2, 4 ya da 6 hamlelik döngü) bir sonraki hamleyi güvenlik katmanı seçer.
 - 50 hamlelik bütçe dolarsa çıkışa kadar güvenlik katmanı sürer.
 
 Karşılaştırma için iki mod daha var. `llm-kisitli` modunda model yalnız Trémaux algoritmasının izin verdiği yönlerden seçer; geri bildirimden önceki sürüm buydu. `klasik` modunda kararları yalnız Trémaux verir.
 
 **Sonuçların özeti** (ayrıntılar ve ölçüm ortamı [labirent_drone/README.md](labirent_drone/README.md#sonuçlar-gerçek-model) içinde):
 
-- **Tam yetkili model Trémaux'dan kötü.** 2B değerlendirmede (10 labirent) Trémaux ortalama 23 hamlede çıktı. `qwen2.5:3b` her hücrede karar verince hiçbir labirentte 50 hamlelik bütçe içinde çıkışa varamadı; hepsinde çıkışa güvenlik katmanı götürdü (ortalama 64,6 hamle). Model, geldiği yön seçenekteyken kararların %59'unda geri döndü ve sık sık birkaç hücrelik döngülere girdi.
-- **Webots'ta gerçek modelle iki dünyadan da çıktı.** Demo dünyasında 55 hamle (en kısa yol 11; bütçe doldu, çıkışa güvenlik katmanı götürdü), yedek dünyada 44 hamle (en kısa yol 12). 82 kararın hepsi geçerliydi ve 10 sn içinde geldi.
+- **İlk istemle tam yetkili model Trémaux'dan çok kötüydü.** 2B değerlendirmede (10 labirent) Trémaux ortalama 23 hamlede çıktı. `qwen2.5:3b` her hücrede karar verince hiçbir labirentte 50 hamlelik bütçe içinde çıkışa varamadı (ortalama 64,6 hamle). Model, geldiği yön seçenekteyken kararların %59'unda geri döndü ve çoğunlukla listedeki ilk yönü aldı.
+- **Etiketli istemle model 10 labirentin 9'unda kendisi çıktı.** Her yön haritadan çıkan bir etiketle sunuluyor (ÇIKIŞ, YENİ, GEZİLDİ, GEREKSİZ) ve model önce gitmek istediği yerin etiketini, sonra yönü yazıyor. Ortalama 29,2 hamle; Trémaux'dan hâlâ kötü ama 10 labirentin 5'inde Trémaux kadar ya da ondan iyi. Etiketleri kod hesaplıyor; zekânın bir kısmının orada olduğu README'de açıkça yazıyor.
+- **Webots'ta etiketli istemle iki dünyadan da bütçe dolmadan çıktı.** Demo dünyasında 17 hamle (en kısa yol 11; eski istemle 55), yedek dünyada 22 hamle (en kısa yol 12; eski istemle 44). Hamle dizileri 2B değerlendirmedekiyle aynı.
 - **Eski sürüm (`llm-kisitli`) neredeyse Trémaux kadar iyi, çünkü işi Trémaux yapıyor.** 2B'de ortalama 24,8 hamle; Webots'ta iki dünyada da en kısa yol.
-- **Daha büyük model düzeltmedi.** `qwen2.5:7b`, denenen üç labirentin hiçbirinde 50 hamlede çıkışa varamadı.
+- **Eski istemle daha büyük model düzeltmedi.** `qwen2.5:7b`, denenen üç labirentin hiçbirinde 50 hamlede çıkışa varamadı. Etiketli istem 7B ile denenmedi.
 
 **Hızlı başlangıç (Windows, Webots R2023b kurulu):**
 

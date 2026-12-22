@@ -2,6 +2,18 @@
 
 Tarih: 2026-12-14. Kullanıcının onayladığı tasarımın yazılı hâli. "Benim kararım" diye işaretli satırları uygulamada ben belirledim; değiştirilebilir.
 
+## Güncelleme (2026-12-22): etiketli istem, döngü koruması, görünüm
+
+Gerçek modelle ölçümde tam yetkili 3B model 10 labirentin hiçbirinde 50 hamlede çıkamadı (ortalama 64,6 hamle). Model istemdeki sayıları karşılaştıramıyor, çoğunlukla listedeki ilk yönü alıyordu. Değişenler:
+
+- **İstem etiketli.** Her yön haritadan çıkan bir etiketle yazılır: ÇIKIŞ, YENİ, GEZİLDİ, GEREKSİZ. Etiketleri `guvenlik.yon_bilgisi` bulur (bilinen geçitler üzerinde, bulunulan hücreye dönmeden BFS). Koridor uzunluğu, geçit sayısı, dış duvara uzaklık ve son hamleler istemden çıktı. Seçenek elenmez.
+- **Cevap önce hedef etiketi, sonra yön:** `{"hedef": "...", "yon": "..."}`.
+- **İstemde bir ipucu cümlesi var:** "Çıkış yalnız keşfedilmemiş yerlerde olabilir; GEREKSİZ bir yola girmek hamle kaybettirir." Önceki güncellemedeki "istem algoritma kuralı vermez" ilkesinden bir adım geri; README'de açıkça yazıldı.
+- **Döngü koruması 2, 4 ve 6 hamlelik kapalı tekrarları yakalar.**
+- **Görünüm:** ana ışık tepeden, gölge kameradan uzağa; labirent tabanı ve hücre çizgileri; duvar başlıkları; drone'a bağlı turuncu halka (yalnız görsel).
+
+Sonuç (2B, 10 labirent): ortalama 29,2 hamle, 9 labirentte bütçe dolmadan çıktı. Trémaux 23,0. Ayrıntılar `../README.md` içinde.
+
 ## Güncelleme (2026-12-18): geri bildirimden sonra
 
 Not geri bildiriminde iki ana eleştiri vardı:

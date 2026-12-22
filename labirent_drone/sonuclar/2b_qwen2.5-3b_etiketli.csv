@@ -1,0 +1,11 @@
+seed,mod,model,basari,neden,hamle,en_kisa,ziyaret,llm,yedek,guvenlik,tremaux,otomatik,llm_orani,cikis_sunuldu,cikis_secilmedi,dusunme_sn,medyan_karar_sn,hamleler
+1,llm,qwen2.5:3b,True,çıkış bulundu,27,19,21,25,0,0,0,2,0.926,1,0,84.14,2.692,DGDGBBBBKKKDKDDGDKBGBDKDGGD
+2,llm,qwen2.5:3b,True,çıkış bulundu,16,8,15,15,0,0,0,1,0.938,1,0,33.63,2.232,KKDGDKGGBGBGDDKD
+3,llm,qwen2.5:3b,True,çıkış bulundu,60,10,25,41,0,13,0,6,0.683,0,0,102.28,2.446,DKDKBBBGGGBKGGDDKDKKBDGGKGKKBDGGKGKKBDBDDGGGBDKGKGKKKKBBBBGB
+4,llm,qwen2.5:3b,True,çıkış bulundu,21,11,19,20,0,0,0,1,0.952,1,0,48.91,2.438,KKDDBBBBGDGBGDDGDKDGD
+5,llm,qwen2.5:3b,True,çıkış bulundu,45,17,25,33,0,4,0,8,0.733,1,0,84.77,2.581,GBGDDKKKKDGGGGKGKKGGKGKKKKBBBGGBKKGKGDDBBGGGG
+6,llm,qwen2.5:3b,True,çıkış bulundu,39,19,25,33,0,3,0,3,0.846,1,0,75.78,2.267,KDKDGKBBBBGDGBGGDKDDGDKKBDGKBDGGKGKGBBG
+7,llm,qwen2.5:3b,True,çıkış bulundu,15,13,15,15,0,0,0,0,1.0,1,0,35.0,2.308,KKBBGDGBGDGDDDG
+8,llm,qwen2.5:3b,True,çıkış bulundu,10,10,10,9,0,0,0,1,0.9,1,0,20.65,2.351,DKDKBBBBGB
+9,llm,qwen2.5:3b,True,çıkış bulundu,36,18,25,34,0,0,0,2,0.944,2,1,81.95,2.394,BBGGDKDGDKKKBBBKDDDDGGGGKKKKGGKKBBBK
+10,llm,qwen2.5:3b,True,çıkış bulundu,23,17,20,21,0,0,0,2,0.913,2,1,49.66,2.35,KDKDGKBBBBGDGGGDDKDKBDD

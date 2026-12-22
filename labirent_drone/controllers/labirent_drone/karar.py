@@ -36,7 +36,7 @@ class LLMCevabi:
     sayac: dict = None  # Ollama'nın token ve süre sayaçları (varsa)
 
 
-ETIKETLER = ('ÇIKIŞ', 'YENİ', 'GEZİLDİ', 'ÇIKMAZ')
+ETIKETLER = ('ÇIKIŞ', 'YENİ', 'GEZİLDİ', 'GEREKSİZ')
 
 
 def sistem_mesaji(n, gerekce=False):
@@ -44,18 +44,19 @@ def sistem_mesaji(n, gerekce=False):
 
     Model önce gitmek istediği yerin etiketini ("hedef"), sonra yönü yazar. qwen2.5:3b ile
     kayıtlı 30 durumda denendi: yalnız yön istenince model çoğunlukla listedeki ilk yönü aldı
-    (30'da 11 doğru tür); önce etiket istenince 27 doğru. Etiket adı da önemliydi: "BOŞ"
-    (Türkçede "boş yol" olumlu da okunur) ile 22, "ÇIKMAZ" ile 27.
+    (30'da 11 doğru tür); önce etiket istenince 22-27 doğru. Etiket adı önemliydi: "BOŞ"
+    (Türkçede "boş yol" olumlu da okunur) ile 22, "ÇIKMAZ" ile 27; ama "ÇIKMAZ"ı model "ÇIKIŞ"la
+    karıştırdı (hedefe ÇIKIŞ yazıp ÇIKMAZ yönüne gitti). Zor 40 durumda "ÇIKMAZ" 27, "GEREKSİZ" 32.
     gerekce=True: yönden sonra kısa bir Türkçe sebep de istenir (ekranda gösterilir).
     """
     if gerekce:
         bicim = ('Cevabını yalnız JSON olarak ver: {"hedef": "...", "yon": "...", "gerekce": "..."}. Önce '
-                 '"hedef"e gitmek istediğin yerin etiketini (ÇIKIŞ, YENİ, GEZİLDİ ya da ÇIKMAZ), sonra "yon"a '
+                 '"hedef"e gitmek istediğin yerin etiketini (ÇIKIŞ, YENİ, GEZİLDİ ya da GEREKSİZ), sonra "yon"a '
                  'o etiketli seçeneğin yönünü, en son "gerekce"ye bu yönü neden seçtiğini anlatan kısa bir '
                  'cümle yaz. Yalnız Türkçe yaz.')
     else:
         bicim = ('Cevabını yalnız JSON olarak ver: {"hedef": "...", "yon": "..."}. Önce "hedef"e gitmek '
-                 'istediğin yerin etiketini (ÇIKIŞ, YENİ, GEZİLDİ ya da ÇIKMAZ), sonra "yon"a o etiketli '
+                 'istediğin yerin etiketini (ÇIKIŞ, YENİ, GEZİLDİ ya da GEREKSİZ), sonra "yon"a o etiketli '
                  'seçeneğin yönünü yaz.')
     return (
         f"Sen bir keşif drone'unun karar birimisin. {n}x{n} hücrelik bir labirentin içindesin ve dış "
@@ -64,9 +65,9 @@ def sistem_mesaji(n, gerekce=False):
         "yoktur); hangisine gideceğine sen karar verirsin. Amacın çıkışa olabildiğince az hamleyle "
         "ulaşmak.\n"
         "Etiketler: ÇIKIŞ = o taraf labirentin dışı. YENİ = hiç gidilmemiş hücre. GEZİLDİ = daha önce "
-        "gidildi ama o yolun ötesinde keşfedilmemiş yer var. ÇIKMAZ = o taraf tamamen gezildi, orada "
-        "keşfedilecek yer kalmadı.\n"
-        "Çıkış yalnız keşfedilmemiş yerlerde olabilir; ÇIKMAZ bir yola girmek hamle kaybettirir.\n" + bicim
+        "gidildi ama o yolun ötesinde keşfedilmemiş yer ya da bilinen çıkış var. GEREKSİZ = o taraf "
+        "tamamen gezildi, orada keşfedilecek yer kalmadı.\n"
+        "Çıkış yalnız keşfedilmemiş yerlerde olabilir; GEREKSİZ bir yola girmek hamle kaybettirir.\n" + bicim
     )
 
 
@@ -76,7 +77,9 @@ def etiket(s):
         return 'ÇIKIŞ'
     if s['komsu_ziyaret'] == 0:
         return 'YENİ'
-    return 'ÇIKMAZ' if s.get('kesif') is None else 'GEZİLDİ'
+    if s.get('kesif') is None and s.get('bilinen_cikis') is None:
+        return 'GEREKSİZ'
+    return 'GEZİLDİ'
 
 
 def secenek_bilgisi(s):
@@ -87,14 +90,14 @@ def secenek_bilgisi(s):
     if e == 'YENİ':
         return 'YENİ: hiç gidilmemiş hücre'
     geldigi = ' (geldiğin yön)' if s.get('geldigi') else ''
-    metin = f"{e}{geldigi}: {s['komsu_ziyaret']} kez gidildi, "
-    if e == 'ÇIKMAZ':
-        metin += 'o tarafta keşfedilmemiş yer kalmadı'
-    else:
-        metin += f"o yoldan {s['kesif']} hamlede keşfedilmemiş bir yere varılır"
+    parca = [f"{e}{geldigi}: {s['komsu_ziyaret']} kez gidildi"]
+    if e == 'GEREKSİZ':
+        parca.append('o tarafta keşfedilmemiş yer kalmadı')
+    elif s.get('kesif') is not None:
+        parca.append(f"o yoldan {s['kesif']} hamlede keşfedilmemiş bir yere varılır")
     if s.get('bilinen_cikis') is not None:
-        metin += f", o yoldan bilinen çıkışa {s['bilinen_cikis']} hamle"
-    return metin
+        parca.append(f"o yoldan bilinen çıkışa {s['bilinen_cikis']} hamle")
+    return ', '.join(parca)
 
 
 def secenek_ozeti(s):
@@ -105,7 +108,10 @@ def secenek_ozeti(s):
     if e == 'YENİ':
         return 'YENİ · hiç gidilmedi'
     parca = [e, f"{s['komsu_ziyaret']} kez gidildi" + (' (geldiği yön)' if s.get('geldigi') else '')]
-    parca.append('keşfedilecek yer yok' if e == 'ÇIKMAZ' else f"yeni yere {s['kesif']} hamle")
+    if e == 'GEREKSİZ':
+        parca.append('keşfedilecek yer yok')
+    elif s.get('kesif') is not None:
+        parca.append(f"yeni yere {s['kesif']} hamle")
     if s.get('bilinen_cikis') is not None:
         parca.append(f"çıkışa {s['bilinen_cikis']} hamle")
     return ' · '.join(parca)

@@ -1,0 +1,16 @@
+### sonuclar/2b_qwen2.5-3b_kararlar.jsonl seed 1,2
+30 durum, model qwen2.5:3b, etiket GEREKSİZ
+yon      doğru tür 26/30 · GEREKSİZ seçti 4 · ilk seçenek 15 · 50 sn
+hedef    doğru tür 23/30 · GEREKSİZ seçti 7 · ilk seçenek 14 · 75 sn
+30 durum, model qwen2.5:3b, etiket BOŞ
+hedef    doğru tür 24/30 · BOŞ seçti 5 · ilk seçenek 11 · 71 sn
+30 durum, model qwen2.5:3b, etiket ÇIKMAZ
+hedef    doğru tür 28/30 · ÇIKMAZ seçti 2 · ilk seçenek 11 · 72 sn
+### sonuclar/istem_gelistirme/2b_cikmaz_kararlar.jsonl seed 3,5,6,9
+40 durum, model qwen2.5:3b, etiket GEREKSİZ
+yon      doğru tür 27/40 · GEREKSİZ seçti 10 · ilk seçenek 12 · 66 sn
+hedef    doğru tür 32/40 · GEREKSİZ seçti 6 · ilk seçenek 15 · 98 sn
+40 durum, model qwen2.5:3b, etiket BOŞ
+hedef    doğru tür 29/40 · BOŞ seçti 10 · ilk seçenek 12 · 102 sn
+40 durum, model qwen2.5:3b, etiket ÇIKMAZ
+hedef    doğru tür 27/40 · ÇIKMAZ seçti 11 · ilk seçenek 11 · 102 sn

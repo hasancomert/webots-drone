@@ -79,7 +79,7 @@ class TestIstem(unittest.TestCase):
         self.assertIn('JSON', m)
         self.assertIn('ÇIKIŞ', m)
         self.assertIn('keşfedilmemiş', m)  # haritadan gelen bilgi anlatılır
-        for etiket in ('ÇIKIŞ =', 'YENİ =', 'GEZİLDİ =', 'ÇIKMAZ ='):  # etiketler tanımlanır
+        for etiket in ('ÇIKIŞ =', 'YENİ =', 'GEZİLDİ =', 'GEREKSİZ ='):  # etiketler tanımlanır
             self.assertIn(etiket, m)
         self.assertNotIn('Trémaux', m)  # istem algoritma kuralı vermez, kararı model verir
         self.assertNotIn('koridor', m)  # koridor uzunluğu artık istemde yok (sensör gürültüsü)
@@ -91,7 +91,7 @@ class TestIstem(unittest.TestCase):
         self.assertNotIn('- KUZEY', m)
         self.assertNotIn('- BATI', m)
         self.assertIn('- DOGU: YENİ: hiç gidilmemiş hücre', m)
-        self.assertIn('- GUNEY: ÇIKMAZ (geldiğin yön): 1 kez gidildi, '
+        self.assertIn('- GUNEY: GEREKSİZ (geldiğin yön): 1 kez gidildi, '
                       'o tarafta keşfedilmemiş yer kalmadı', m)
         # 3B modelle denendi: bu bilgiler kararı iyileştirmedi, istemden çıkarıldı
         for gurultu in ('koridor', 'geçitten', 'dış duvar', 'Son hamleler'):
@@ -122,7 +122,7 @@ class TestCevapBicimi(unittest.TestCase):
         # model önce gitmek istediği yerin türünü yazınca ilk seçeneği alma alışkanlığı azaldı
         f = K.OllamaIstemcisi('m').istek_govdesi('s', 'k', ['K', 'G'])['format']
         self.assertEqual(list(f['properties']), ['hedef', 'yon'])
-        self.assertEqual(f['properties']['hedef']['enum'], ['ÇIKIŞ', 'YENİ', 'GEZİLDİ', 'ÇIKMAZ'])
+        self.assertEqual(f['properties']['hedef']['enum'], ['ÇIKIŞ', 'YENİ', 'GEZİLDİ', 'GEREKSİZ'])
         self.assertEqual(f['properties']['yon']['enum'], ['KUZEY', 'GUNEY'])
         self.assertEqual(f['required'], ['hedef', 'yon'])
 
@@ -139,9 +139,20 @@ class TestCevapBicimi(unittest.TestCase):
     def test_etiket(self):
         s = DURUM['secenekler']
         self.assertEqual(K.etiket(s[0]), 'YENİ')
-        self.assertEqual(K.etiket(s[1]), 'ÇIKMAZ')
+        self.assertEqual(K.etiket(s[1]), 'GEREKSİZ')
         self.assertEqual(K.etiket(dict(s[1], kesif=3)), 'GEZİLDİ')
         self.assertEqual(K.etiket(dict(s[0], cikis=True)), 'ÇIKIŞ')
+        # keşfedilecek yer kalmasa da o yoldan bilinen bir çıkışa gidiliyorsa gereksiz değildir
+        bilinen = dict(s[1], bilinen_cikis=3)
+        self.assertEqual(K.etiket(bilinen), 'GEZİLDİ')
+        self.assertEqual(K.secenek_bilgisi(bilinen),
+                         'GEZİLDİ (geldiğin yön): 1 kez gidildi, o yoldan bilinen çıkışa 3 hamle')
+        self.assertEqual(K.secenek_ozeti(bilinen), 'GEZİLDİ · 1 kez gidildi (geldiği yön) · çıkışa 3 hamle')
+
+    def test_etiket_cikis_kelimesine_benzemez(self):
+        # qwen2.5:3b "ÇIKMAZ"ı "ÇIKIŞ"la karıştırdı: hedefe ÇIKIŞ yazıp ÇIKMAZ yönüne gitti
+        for e in K.ETIKETLER[1:]:
+            self.assertFalse(e.startswith('ÇIK'), e)
 
     def test_istemci_ve_sahte_gerekce_bayragi(self):
         self.assertFalse(K.OllamaIstemcisi('m').gerekce)
@@ -164,7 +175,7 @@ class TestCevapBicimi(unittest.TestCase):
         # ekranda 52 karakterlik iki satır var: modelin gördüğü bilgi kısa biçimde gösterilir
         self.assertEqual(K.secenek_ozeti(DURUM['secenekler'][0]), 'YENİ · hiç gidilmedi')
         self.assertEqual(K.secenek_ozeti(DURUM['secenekler'][1]),
-                         'ÇIKMAZ · 1 kez gidildi (geldiği yön) · keşfedilecek yer yok')
+                         'GEREKSİZ · 1 kez gidildi (geldiği yön) · keşfedilecek yer yok')
         self.assertEqual(K.secenek_ozeti(dict(DURUM['secenekler'][0], cikis=True)), 'bu yön ÇIKIŞ')
 
     def test_secenek_bilgisi_istemle_ayni(self):
