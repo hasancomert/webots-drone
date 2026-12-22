@@ -82,6 +82,14 @@ def etiket(s):
     return 'GEZİLDİ'
 
 
+def hucre_etiketleri(durum):
+    """Hücredeki seçeneklerin etiketleri, ETIKETLER sırasıyla; durum yoksa None (bütün etiketler)."""
+    if not durum:
+        return None
+    var = {etiket(s) for s in durum['secenekler']}
+    return [e for e in ETIKETLER if e in var]
+
+
 def secenek_bilgisi(s):
     """Bir seçenek için modele yazılan satır."""
     e = etiket(s)
@@ -157,7 +165,7 @@ def cevabi_coz(metin, izinli, sure):
 
 
 class OllamaIstemcisi:
-    def __init__(self, model, url='http://127.0.0.1:11434', zaman_asimi=10.0, sicaklik=0.2, tahmin=80,
+    def __init__(self, model, url='http://127.0.0.1:11434', zaman_asimi=10.0, sicaklik=0.0, tahmin=80,
                  gerekce=False, cekirdek=None):
         self.model = model
         self.gerekce = gerekce  # True: modelden yönün yanında kısa bir sebep de istenir
@@ -169,10 +177,12 @@ class OllamaIstemcisi:
         # Sistem proxy'leri yerel Ollama'ya giden isteği bozmasın diye proxy'siz açıcı.
         self._acici = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
-    def istek_govdesi(self, sistem, kullanici, izinli):
+    def istek_govdesi(self, sistem, kullanici, izinli, etiketler=None):
         # Ollama JSON şemasından dilbilgisi kurar: yön yalnız seçeneklerden biri olabilir,
         # gerekçe 100 karakterde kapanır (num_predict dolup JSON yarıda kesilmesin).
-        ozellik = {'hedef': {'type': 'string', 'enum': list(ETIKETLER)},
+        # Hedef yalnız bu hücrede bulunan etiketlerden biri olabilir: bütün etiketler açıkken
+        # model, YENİ yön yokken hedefe "YENİ" yazıp gezilmiş bir çıkmaza dönüyordu.
+        ozellik = {'hedef': {'type': 'string', 'enum': list(etiketler or ETIKETLER)},
                    'yon': {'type': 'string', 'enum': [YON_JSON[y] for y in izinli]}}
         if self.gerekce:
             ozellik['gerekce'] = {'type': 'string', 'maxLength': 100}
@@ -181,7 +191,7 @@ class OllamaIstemcisi:
             'messages': [{'role': 'system', 'content': sistem}, {'role': 'user', 'content': kullanici}],
             'stream': False,
             'format': {'type': 'object', 'properties': ozellik, 'required': list(ozellik)},
-            # seed sabit: aynı durumda aynı cevap, koşular tekrar üretilebilir
+            # sıcaklık 0 ve seed sabit: aynı durumda aynı cevap; farklı makinelerde de en olası cevap
             'options': self._secenekler({'temperature': self.sicaklik, 'num_predict': self.tahmin, 'seed': 0}),
             'keep_alive': '30m',
         }
@@ -207,7 +217,7 @@ class OllamaIstemcisi:
 
     def karar_ver(self, sistem, kullanici, izinli, durum=None):
         t0 = time.monotonic()
-        cevap = self._gonder(self.istek_govdesi(sistem, kullanici, izinli))
+        cevap = self._gonder(self.istek_govdesi(sistem, kullanici, izinli, hucre_etiketleri(durum)))
         try:
             metin = cevap['message']['content']
         except (KeyError, TypeError) as e:

@@ -14,3 +14,7 @@ hedef    doğru tür 32/40 · GEREKSİZ seçti 6 · ilk seçenek 15 · 98 sn
 hedef    doğru tür 29/40 · BOŞ seçti 10 · ilk seçenek 12 · 102 sn
 40 durum, model qwen2.5:3b, etiket ÇIKMAZ
 hedef    doğru tür 27/40 · ÇIKMAZ seçti 11 · ilk seçenek 11 · 102 sn
+### sonuclar/2b_qwen2.5-3b_etiketli_kararlar.jsonl seed 1-10, --geri-donus (araç 2026-12-22'de düzeltildi: istem karar.py'den)
+46 durum, model qwen2.5:3b, etiket GEREKSİZ
+hedef    doğru tür 21/46 · GEREKSİZ seçti 10 · ilk seçenek 14 · 259 sn
+hedef-s  doğru tür 36/46 · GEREKSİZ seçti 1 · ilk seçenek 37 · 256 sn

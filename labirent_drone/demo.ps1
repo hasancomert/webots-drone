@@ -27,7 +27,7 @@ param(
     [ValidateSet('demo', 'yedek')]
     [string]$Dunya = 'demo',
 
-    # llm: her hücrede kararı model verir (kurallar yalnız güvenlik için)
+    # llm: kararları model verir; çıkmazdan dönüş, çıkışa çıkma ve modelin seçtiği yere giden yol otomatik
     # llm-kisitli: eski sürüm, model yalnız Trémaux'nun bıraktığı yönlerden seçer
     # klasik: yalnız Trémaux; sahte: test modu (elle yazılmış kural, gerçek model değil)
     [ValidateSet('llm', 'llm-kisitli', 'klasik', 'sahte')]

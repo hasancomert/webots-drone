@@ -5,7 +5,13 @@ Webots'tan bağımsızdır; Webots controller'ı ve 2B değerlendirme aracı
 
 Modlar:
   llm          Kararı LLM verir: bulunulan hücrenin BÜTÜN açık yönleri sorulur
-               (geldiği yön dahil). Tek açık yön varsa (çıkmaz) sorulmadan oraya gidilir.
+               (geldiği yön dahil). Sorulmadan gidilen hamleler (otomatik):
+               - tek açık yön varsa (çıkmaz) oraya gidilir;
+               - çıkış görülürse dışarı çıkılır (görev tamam);
+               - model bilinen bir yönü seçerse, o yoldaki en yakın keşif noktasına kadar
+                 sormadan gidilir (guvenlik.yon_rotasi). Bilinen hücrelerden geçerken yeni
+                 bilgi yoktur; yolda tekrar sormak modelin fikir değiştirip gidip gelmesine
+                 yol açıyordu.
   sahte        llm ile aynı akış; soruyu elle yazılmış sezgisel kural cevaplar
                (karar.SahteLLM). Ollama olmadan deneme ve test içindir.
   llm-kisitli  Önceki sürüm, karşılaştırma için: Trémaux yönleri eler, LLM yalnız
@@ -24,8 +30,8 @@ Güvenlik katmanı (llm ve sahte), kararı yalnız şu durumlarda modelden alır
 from dataclasses import dataclass
 
 from algi import durum_olustur
-from guvenlik import kesif_yonu
-from labirent import YONLER
+from guvenlik import kesif_yonu, yon_rotasi
+from labirent import YONLER, icinde_mi, komsu
 from tremaux import Tremaux
 
 MODLAR = ('llm', 'llm-kisitli', 'sahte', 'klasik')
@@ -42,14 +48,18 @@ class Adim:
 
 
 class Pilot:
-    def __init__(self, n, baslangic, mod, butce=None):
+    def __init__(self, n, baslangic, mod, butce=None, yol_takibi=True):
+        """yol_takibi=False: çıkışa ve seçilen hedefe otomatik gitme kapalı (eski davranış; kayıtlı
+        eski koşuları tekrar oynatmak için)."""
         if mod not in MODLAR:
             raise ValueError(f'mod {MODLAR} içinden olmalı: {mod!r}')
         self.n = n
         self.mod = mod
         self.hafiza = Tremaux(n, baslangic)  # konum, ziyaret ve geçiş sayıları, Trémaux işaretleri
         self.butce = 2 * n * n if butce is None else butce
+        self.yol_takibi = yol_takibi
         self.guvenlik_modu = False
+        self.rota = []  # modelin seçtiği keşif noktasına kalan hamleler
         self.son = None
 
     @property
@@ -70,10 +80,18 @@ class Pilot:
             yonler = [y for y in YONLER if acik.get(y)]
             if not yonler:
                 raise RuntimeError('hücrenin hiç açık tarafı yok')
-            if self.guvenlik_modu or len(h.hamleler) >= self.butce:
+            if self.rota and not acik.get(self.rota[0]):
+                self.rota = []  # ölçüm haritayla uyuşmadı: yol bırakılır, karar yeniden verilir
+            cikis = [y for y in yonler if not icinde_mi(komsu(h.hucre, y), self.n)]
+            if cikis and self.yol_takibi:
+                self.rota = []
+                self.son = Adim(False, cikis[:1], 'otomatik', 'Çıkış görüldü: dışarı çıkıyor')
+            elif self.guvenlik_modu or len(h.hamleler) >= self.butce:
                 self.guvenlik_modu = True
                 self.son = Adim(False, [kesif_yonu(h.acik, h.hucre, self.n)], 'guvenlik',
                                 f'Güvenlik: {self.butce} hamlelik bütçe doldu, en yakın keşfedilmemiş yöne')
+            elif self.rota:
+                self.son = Adim(False, [self.rota.pop(0)], 'otomatik', 'Seçilen keşfedilmemiş yere gidiyor')
             elif len(yonler) == 1:
                 self.son = Adim(False, yonler, 'otomatik', 'Çıkmaz: tek açık yön')
             elif boy := self._dongu():
@@ -119,5 +137,8 @@ class Pilot:
         return durum_olustur(self.hafiza, self.son.yonler, okuma, self.n)
 
     def ilerle(self, yon):
+        if self.yol_takibi and self.tam_yetki and self.son is not None and self.son.sor:
+            # modelin (ya da yedeğin) seçtiği bilinen yön: o yoldaki keşif noktasına sormadan gidilir
+            self.rota = yon_rotasi(self.hafiza.acik, self.hafiza.hucre, yon, self.n)[1:]
         self.hafiza.ilerle(yon, serbest=self.tam_yetki)
         self.son = None

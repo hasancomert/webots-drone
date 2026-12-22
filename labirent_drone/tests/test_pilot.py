@@ -30,6 +30,23 @@ def surdur(pilot, lab, secici, sinir=3000):
     raise AssertionError('çıkış bulunamadı')
 
 
+def yuru(test, p, harita, hamleler):
+    """Pilotu verilen hamlelerle yürütür: sorulan adımda model o hamleyi seçer, sorulmayan
+    adımda (otomatik yol) pilotun hamlesi beklenen hamle olmalı."""
+    for yon in hamleler:
+        adim = p.adim(harita[p.hafiza.hucre])
+        if adim.sor:
+            test.assertIn(yon, adim.yonler)
+        else:
+            test.assertEqual(adim.yonler, [yon])
+        p.ilerle(yon)
+
+
+def ic(hucre, n=5):
+    """Hücrenin labirent içine bakan bütün tarafları açık (dışarı açılan taraf yok)."""
+    return {y: L.icinde_mi(L.komsu(hucre, y), n) for y in 'KDGB'}
+
+
 def ilk_secenek(pilot, adim):
     return adim.yonler[0]
 
@@ -104,11 +121,10 @@ class TamYetkiTest(unittest.TestCase):
 
     def test_dort_hamlelik_donguyu_guvenlik_katmani_keser(self):
         # gerçek 3B model 2B değerlendirmede 4 ve 6 hamlelik kapalı dizileri üst üste tekrarladı
+        # ikinci turda model (2,3)'te doğuyu seçince kalan yol (G, B) otomatik gidilir
         harita = {(2, 2): a('K', 'D', 'B'), (2, 3): a('D', 'G'), (3, 3): a('G', 'B'), (3, 2): a('B', 'K')}
         p = Pilot(5, (2, 2), 'llm')
-        for yon in 'KDGB' * 2:   # 2x2'lik kareyi iki kez döner
-            self.assertTrue(p.adim(harita[p.hafiza.hucre]).sor)
-            p.ilerle(yon)
+        yuru(self, p, harita, 'KDGB' * 2)   # 2x2'lik kareyi iki kez döner
         adim = p.adim(harita[(2, 2)])
         self.assertEqual((adim.sor, adim.yonler, adim.kaynak), (False, ['B'], 'guvenlik'))
         self.assertTrue(adim.aciklama.startswith('Güvenlik: aynı 4 hamlelik döngüyü tekrarlıyor'))
@@ -118,9 +134,7 @@ class TamYetkiTest(unittest.TestCase):
         harita = {(2, 2): a('K', 'D', 'B'), (2, 3): a('G', 'K'), (2, 4): a('G', 'D'),
                   (3, 4): a('B', 'G'), (3, 3): a('K', 'G'), (3, 2): a('K', 'B')}
         p = Pilot(5, (2, 2), 'llm')
-        for yon in 'KKDGGB' * 2:
-            self.assertTrue(p.adim(harita[p.hafiza.hucre]).sor)
-            p.ilerle(yon)
+        yuru(self, p, harita, 'KKDGGB' * 2)
         adim = p.adim(harita[(2, 2)])
         self.assertEqual((adim.sor, adim.yonler, adim.kaynak), (False, ['B'], 'guvenlik'))
         self.assertTrue(adim.aciklama.startswith('Güvenlik: aynı 6 hamlelik döngüyü tekrarlıyor'))
@@ -129,9 +143,9 @@ class TamYetkiTest(unittest.TestCase):
         # merdiven: D, K, D, K, ... tekrar ediyor ama hep yeni hücrelere gidiyor
         p = Pilot(5, (0, 0), 'llm')
         for yon in 'DK' * 4:
-            self.assertTrue(p.adim(a('K', 'D', 'G', 'B')).sor)
+            self.assertTrue(p.adim(ic(p.hafiza.hucre)).sor)
             p.ilerle(yon)
-        self.assertTrue(p.adim(a('K', 'D', 'G', 'B')).sor)
+        self.assertTrue(p.adim(ic(p.hafiza.hucre)).sor)
 
     def test_cikmazdan_donus_dongu_sayilmaz(self):
         p = Pilot(5, (2, 2), 'llm')
@@ -144,6 +158,63 @@ class TamYetkiTest(unittest.TestCase):
         for seed in range(1, 41):
             lab = L.Labirent(5, seed)
             self.assertIn('llm', surdur(Pilot(5, lab.baslangic, 'sahte'), lab, sahte_llm))
+
+
+class YolTakibiTest(unittest.TestCase):
+    """Çıkış görülünce çıkılır; model bilinen bir yönü seçince keşif noktasına sormadan gidilir."""
+
+    # (2,1)'in doğusu gidilmedi; kuzeyde (2,4)'te biten bir koridor
+    KORIDOR = {(2, 1): a('K', 'D'), (2, 2): a('K', 'G'), (2, 3): a('K', 'G'), (2, 4): a('G')}
+
+    def _cikmazdan_don(self, **kw):
+        p = Pilot(5, (2, 1), 'llm', **kw)
+        for yon in 'KKK':                      # model üç kez kuzeyi seçer
+            self.assertTrue(p.adim(self.KORIDOR[p.hafiza.hucre]).sor)
+            p.ilerle(yon)
+        adim = p.adim(self.KORIDOR[(2, 4)])    # çıkmaz
+        self.assertEqual((adim.sor, adim.kaynak), (False, 'otomatik'))
+        p.ilerle('G')
+        return p
+
+    def test_cikis_gorulunce_sormadan_cikar(self):
+        p = Pilot(5, (0, 2), 'llm')
+        adim = p.adim(a('B', 'K', 'D'))        # batı dışarı açılıyor
+        self.assertEqual((adim.sor, adim.yonler, adim.kaynak), (False, ['B'], 'otomatik'))
+        self.assertTrue(adim.aciklama.startswith('Çıkış görüldü'))
+
+    def test_bilinen_yon_secilince_kesif_noktasina_sormadan_gider(self):
+        p = self._cikmazdan_don()
+        self.assertTrue(p.adim(self.KORIDOR[(2, 3)]).sor)   # kuzey GEREKSİZ, güney GEZİLDİ
+        p.ilerle('G')                                        # model güneyi seçer
+        adim = p.adim(self.KORIDOR[(2, 2)])
+        self.assertEqual((adim.sor, adim.yonler, adim.kaynak), (False, ['G'], 'otomatik'))
+        self.assertTrue(adim.aciklama.startswith('Seçilen'))
+        p.ilerle('G')
+        adim = p.adim(self.KORIDOR[(2, 1)])                  # keşif noktası: yeniden model seçer
+        self.assertTrue(adim.sor)
+        self.assertEqual(adim.yonler, ['K', 'D'])
+
+    def test_yeni_yon_secilince_yol_tutulmaz(self):
+        p = Pilot(5, (2, 2), 'llm')
+        p.adim(a('K', 'D'))
+        p.ilerle('K')
+        self.assertEqual(p.rota, [])
+
+    def test_olcum_yolla_uyusmazsa_yol_birakilir(self):
+        p = self._cikmazdan_don()
+        p.adim(self.KORIDOR[(2, 3)])
+        p.ilerle('G')
+        adim = p.adim(a('K', 'D'))             # (2,2)'de güney kapalı ölçüldü
+        self.assertTrue(adim.sor)
+        self.assertEqual(p.rota, [])
+
+    def test_kapaliyken_eski_davranis(self):
+        p = Pilot(5, (0, 2), 'llm', yol_takibi=False)
+        self.assertTrue(p.adim(a('B', 'K', 'D')).sor)   # çıkışta da sorulur
+        p = self._cikmazdan_don(yol_takibi=False)
+        p.adim(self.KORIDOR[(2, 3)])
+        p.ilerle('G')
+        self.assertTrue(p.adim(self.KORIDOR[(2, 2)]).sor)
 
 
 class KisitliVeKlasikTest(unittest.TestCase):

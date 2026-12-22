@@ -318,7 +318,7 @@ class Drone:
     # --- ekran ---------------------------------------------------------------
     def _baslik(self):
         if self.mod == 'llm':
-            return f'LLM her hücrede karar veriyor · model: {self.a.model}'
+            return f'Kararları LLM veriyor · model: {self.a.model}'
         if self.mod == 'llm-kisitli':
             return f"LLM yalnız Trémaux'nun bıraktığı yönlerden seçiyor · model: {self.a.model}"
         if self.mod == 'sahte':
@@ -344,7 +344,8 @@ class Drone:
             eski, yeni, yon = self.hareket
             if hafiza.bitti:
                 return f'Çıkış görünüyor: {YON_TR[yon]} yönünden dışarı'
-            return f'Hücre {hucre_metni(eski)} → {hucre_metni(yeni)} · {YON_TR[yon]}'
+            yol = ' · seçilen yere gidiyor' if self.secim and self.secim.aciklama.startswith('Seçilen') else ''
+            return f'Hücre {hucre_metni(eski)} → {hucre_metni(yeni)} · {YON_TR[yon]}{yol}'
         if d == 'INIS':
             return 'Labirentten çıktı · iniş'
         ozet = bitis_ozeti(self.mod, self.t_bitis, len(hafiza.hamleler), self.sayac)

@@ -5,7 +5,9 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / 'controllers' / 'labirent_drone'))
 
-from guvenlik import kesif_yonu, yon_bilgisi  # noqa: E402
+import labirent as L  # noqa: E402
+from guvenlik import kesif_yonu, yon_bilgisi, yon_rotasi  # noqa: E402
+from pilot import Pilot  # noqa: E402
 
 
 def a(*yonler):
@@ -59,6 +61,45 @@ class YonBilgisiTest(unittest.TestCase):
         harita = {(2, 2): a('K', 'D'), (3, 2): a('B', 'D'), (4, 2): a('B', 'D')}
         self.assertEqual(yon_bilgisi(harita, (2, 2), 'D', 5), {'kesif': None, 'cikis': 3})
         self.assertEqual(yon_bilgisi(harita, (4, 2), 'D', 5), {'kesif': None, 'cikis': 1})
+
+
+class YonRotasiTest(unittest.TestCase):
+    """Model bilinen bir yönü seçince sormadan gidilecek yol: o yoldaki en yakın keşif noktasına."""
+
+    KORIDOR = {(2, 1): a('K', 'D'), (2, 2): a('K', 'G'), (2, 3): a('K', 'G'), (2, 4): a('G')}
+
+    def test_gidilmemis_komsu_ve_disari_tek_hamle(self):
+        self.assertEqual(yon_rotasi({(2, 2): a('K', 'D')}, (2, 2), 'K', 5), ['K'])
+        self.assertEqual(yon_rotasi({(0, 2): a('B', 'D')}, (0, 2), 'B', 5), ['B'])
+
+    def test_bilinen_koridordan_kesif_noktasina(self):
+        # (2,3)'ten güneye: (2,2) gezildi, (2,1)'in doğusu gidilmedi; keşif noktası (2,1)
+        self.assertEqual(yon_rotasi(self.KORIDOR, (2, 3), 'G', 5), ['G', 'G'])
+
+    def test_gezilmis_kol_tek_hamle(self):
+        # kuzeydeki (2,4) çıkmaz: o yolda gidilecek yer yok
+        self.assertEqual(yon_rotasi(self.KORIDOR, (2, 3), 'K', 5), ['K'])
+
+    def test_bulunulan_hucreden_gecmez(self):
+        # (2,2)'den kuzeye: tek keşif noktası (2,1), ama oraya ancak (2,2)'den geçilerek gidilir
+        self.assertEqual(yon_rotasi(self.KORIDOR, (2, 2), 'K', 5), ['K'])
+
+    def test_uzunluk_istemdeki_kesif_bilgisiyle_tutarli(self):
+        # istemde "o yoldan k hamlede keşfedilmemiş bir yere varılır" yazan yönün yolu k-1 hamle sürer
+        for seed in range(1, 31):
+            lab = L.Labirent(5, seed)
+            p = Pilot(5, lab.baslangic, 'llm', yol_takibi=False)
+            for _ in range(200):
+                adim = p.adim({y: lab.acik_mi(p.hafiza.hucre, y) for y in L.YONLER})
+                h = p.hafiza
+                for y in adim.yonler if adim.sor else []:
+                    b = yon_bilgisi(h.acik, h.hucre, y, 5)
+                    if b['kesif'] and b['cikis'] is None and L.komsu(h.hucre, y) in h.acik:
+                        self.assertEqual(len(yon_rotasi(h.acik, h.hucre, y, 5)), b['kesif'] - 1)
+                p.ilerle(adim.yonler[-1])
+                if h.bitti:
+                    break
+
 
 if __name__ == '__main__':
     unittest.main()

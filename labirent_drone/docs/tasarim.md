@@ -2,6 +2,18 @@
 
 Tarih: 2026-12-14. Kullanıcının onayladığı tasarımın yazılı hâli. "Benim kararım" diye işaretli satırları uygulamada ben belirledim; değiştirilebilir.
 
+## Güncelleme (2026-12-22, ikinci): otomatik çıkış, yol takibi, sınırlı hedef
+
+Etiketli istemle laptopta demo dünyası 23 hamle sürdü. Ekran görüntüsünden çıkarılan hamle dizisinde model görünen çıkışı seçmedi ve iki kez bilinen bir çıkmaza (GEREKSİZ) yeniden girdi. 2B kayıtlarında da hatalar geri dönüşte toplanıyordu. YENİ bir yön varken 179 kararın hepsi doğruydu. YENİ ve ÇIKIŞ yokken 56 kararın 12'sinde model GEREKSİZ yönü seçti; bu 12 kararın hepsinde `hedef`e hücrede olmayan "YENİ"yi yazdı. Değişenler:
+
+- **Çıkış görününce sormadan çıkılır** (`pilot.py`). `klasik` ve `llm-kisitli` bunu zaten yapıyordu.
+- **Yol takibi.** Model GEZİLDİ bir yönü seçerse drone o yoldan en yakın keşfedilmemiş yere kadar sormadan gider (`guvenlik.yon_rotasi`); orada model yeniden sorulur. `Pilot(..., yol_takibi=False)` eski davranışı verir; eski kayıtları tekrar oynatmak için.
+- **`hedef` şeması hücredeki etiketlerle sınırlı** (`karar.hucre_etiketleri`). Yön seçenekleri değişmedi; GEREKSİZ yön hâlâ seçilebilir. Kayıtlı 46 geri dönüş durumunda doğru tür 21'den 36'ya çıktı (`tools/istem_deneyi.py --geri-donus`).
+- **`temperature` 0** (önceden 0,2).
+- **Ekran:** başlık "Kararları LLM veriyor · model: …"; yol takibinde hareket satırına "seçilen yere gidiyor" eklenir.
+
+Sonuç (2B): seed 1–10'da ortalama 20,2 hamle (Trémaux 23,0), seed 11–30'da 24,6 (Trémaux 25,4); 30 labirentin hepsinde bütçe dolmadan. Aynı otomatik hamlelerle LLM'siz basit bir kural 30 labirentte 22,4 hamle yaptı (model 23,2). Modelin kararı bununla daralıyor: esasen hangi YENİ yöne gidileceği ve geri dönerken hangi GEZİLDİ yolun seçileceği. Ayrıntılar `../README.md` içinde.
+
 ## Güncelleme (2026-12-22): etiketli istem, döngü koruması, görünüm
 
 Gerçek modelle ölçümde tam yetkili 3B model 10 labirentin hiçbirinde 50 hamlede çıkamadı (ortalama 64,6 hamle). Model istemdeki sayıları karşılaştıramıyor, çoğunlukla listedeki ilk yönü alıyordu. Değişenler:

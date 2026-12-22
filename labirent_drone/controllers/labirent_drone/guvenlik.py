@@ -43,6 +43,37 @@ def kesif_yonu(acik, hucre, n):
     raise RuntimeError('keşfedilecek kapı kalmadı: çıkışa yol yok')
 
 
+def yon_rotasi(acik, hucre, yon, n):
+    """Model bilinen bir yönü seçince sormadan gidilecek yol: hamle listesi, ilki hep `yon`.
+
+    Bulunulan hücreye geri dönmeden, bilinen geçitler üzerinden en yakın keşif noktasına gider:
+    keşfedilmemiş bir hücreye ya da dışarıya açılan bilinen hücre. Orada yeni bir şey görülür ya da
+    model yeniden seçer. Komşu gezilmemişse, dışarıdaysa ya da o yolda gidilecek yer yoksa
+    yalnız [yon] döner. Bilinen hücrelerden geçerken yeni bilgi olmadığı için yolda sorulmaz.
+    """
+    ilk = komsu(hucre, yon)
+    if not icinde_mi(ilk, n) or ilk not in acik:
+        return [yon]
+    onceki = {ilk: None}  # hücre -> (önceki hücre, oradan gelinen yön)
+    kuyruk = deque([ilk])
+    while kuyruk:
+        c = kuyruk.popleft()
+        kapi = any(acik[c].get(y) and (not icinde_mi(komsu(c, y), n) or komsu(c, y) not in acik)
+                   for y in YONLER)
+        if kapi:
+            yol = []
+            while onceki[c] is not None:
+                c, y = onceki[c]
+                yol.append(y)
+            return [yon] + yol[::-1]
+        for y in YONLER:
+            nb = komsu(c, y)
+            if acik[c].get(y) and nb != hucre and nb not in onceki:
+                onceki[nb] = (c, y)
+                kuyruk.append(nb)
+    return [yon]
+
+
 def yon_bilgisi(acik, hucre, yon, n):
     """Bulunulan hücreden `yon`a çıkınca, bu hücreye geri dönmeden, bilinen geçitler üzerinden:
     keşfedilmemiş bir hücreye ve bilinen bir çıkışa en az kaç hamle var (yoksa None).

@@ -126,6 +126,19 @@ class TestCevapBicimi(unittest.TestCase):
         self.assertEqual(f['properties']['yon']['enum'], ['KUZEY', 'GUNEY'])
         self.assertEqual(f['required'], ['hedef', 'yon'])
 
+    def test_hedef_yalniz_hucredeki_etiketlerden(self):
+        # bütün etiketler açıkken model, YENİ yön yokken hedefe "YENİ" yazıp çıkmaza dönüyordu
+        f = K.OllamaIstemcisi('m').istek_govdesi('s', 'k', ['K', 'G'], ['GEZİLDİ', 'GEREKSİZ'])['format']
+        self.assertEqual(f['properties']['hedef']['enum'], ['GEZİLDİ', 'GEREKSİZ'])
+
+    def test_hucre_etiketleri(self):
+        self.assertIsNone(K.hucre_etiketleri(None))
+        durum = {'secenekler': [
+            {'yon': 'K', 'cikis': False, 'komsu_ziyaret': 1, 'kesif': None, 'bilinen_cikis': None},
+            {'yon': 'D', 'cikis': False, 'komsu_ziyaret': 0, 'kesif': 1, 'bilinen_cikis': None},
+            {'yon': 'G', 'cikis': False, 'komsu_ziyaret': 2, 'kesif': 3, 'bilinen_cikis': None}]}
+        self.assertEqual(K.hucre_etiketleri(durum), ['YENİ', 'GEZİLDİ', 'GEREKSİZ'])
+
     def test_gerekceli_semada_gerekce_sonda_ve_uzunluk_siniri(self):
         f = K.OllamaIstemcisi('m', gerekce=True).istek_govdesi('s', 'k', ['K'])['format']
         self.assertEqual(list(f['properties']), ['hedef', 'yon', 'gerekce'])
@@ -202,6 +215,15 @@ class TestOllamaIstemcisi(unittest.TestCase):
         self.assertEqual([m['role'] for m in govde['messages']], ['system', 'user'])
         self.assertEqual(govde['messages'][1]['content'], 'kullanıcı')
         self.assertEqual(govde['options']['seed'], 0)  # aynı durumda aynı karar: tekrar üretilebilir
+        self.assertEqual(govde['options']['temperature'], 0.0)  # farklı makinelerde de en olası cevap
+
+    def test_durumdan_hedef_etiketleri_gonderilir(self):
+        durum = {'secenekler': [
+            {'yon': 'K', 'cikis': False, 'komsu_ziyaret': 1, 'kesif': None, 'bilinen_cikis': None},
+            {'yon': 'D', 'cikis': False, 'komsu_ziyaret': 1, 'kesif': 4, 'bilinen_cikis': None}]}
+        self.istemci.karar_ver('sistem', 'kullanıcı', ['K', 'D'], durum)
+        govde = self.sahte.istekler[0][1]
+        self.assertEqual(govde['format']['properties']['hedef']['enum'], ['GEZİLDİ', 'GEREKSİZ'])
 
     def test_gecerli_cevap_ve_turkce_gerekce(self):
         self.sahte.icerik = '{"gerekce": "Doğu koridoru hiç gezilmedi, şimdi oraya.", "yon": "DOGU"}'

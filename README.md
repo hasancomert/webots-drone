@@ -8,14 +8,14 @@ Repoda iki proje var. Ödevin konusu labirent drone'u. Güreş projesi yarım ka
 
 | Klasör | Proje | Durum |
 | --- | --- | --- |
-| [`labirent_drone/`](labirent_drone/README.md) | Drone, bilmediği bir labirentte çıkışı arar. Her hücrede yönü yerel bir LLM seçer. | Çalışıyor. Gerçek modelle (Ollama, `qwen2.5:3b`) ölçüldü. |
+| [`labirent_drone/`](labirent_drone/README.md) | Drone, bilmediği bir labirentte çıkışı arar. Yol ayrımlarında yönü yerel bir LLM seçer. | Çalışıyor. Gerçek modelle (Ollama, `qwen2.5:3b`) ölçüldü. |
 | `controllers/`, `worlds/`, `protos/`, `local_test/` | IROS 2023 insansı robot güreşi (NAO) | Kurulum ve yerel test altyapısı hazır. Robot controller'ı yazılmadı. |
 
 ## Labirent drone
 
-Webots R2023b'de bir Crazyflie drone'u, iç duvarlarını bilmediği 5×5'lik bir labirente bırakılır. Her hücrede dört mesafe sensörüyle açık tarafları ölçer. İki ya da daha çok açık yön varsa hangisine gideceğine bilgisayarda Ollama ile çalışan dil modeli (LLM) karar verir. Seçeneklere geldiği yön de dahildir.
+Webots R2023b'de bir Crazyflie drone'u, iç duvarlarını bilmediği 5×5'lik bir labirente bırakılır. Her hücrede dört mesafe sensörüyle açık tarafları ölçer. Yol ayrımlarında hangi yöne gideceğine bilgisayarda Ollama ile çalışan dil modeli (LLM) karar verir. Seçeneklere geldiği yön de dahildir.
 
-Kurallar yalnız güvenlik için var:
+Kod üç durumda modele sormadan hareket eder: çıkmaz sokaktan geri döner, çıkış görününce dışarı çıkar, model daha önce gidilmiş bir yolu seçtiyse o yoldan en yakın keşfedilmemiş yere kadar gider. Güvenlik katmanı yalnız şu durumlarda devreye girer:
 
 - Duvarlar modele sunulmaz.
 - Cevap geçersizse ya da 10 sn içinde gelmezse o hamleyi güvenlik katmanı seçer.
@@ -27,10 +27,10 @@ Karşılaştırma için iki mod daha var. `llm-kisitli` modunda model yalnız Tr
 **Sonuçların özeti** (ayrıntılar ve ölçüm ortamı [labirent_drone/README.md](labirent_drone/README.md#sonuçlar-gerçek-model) içinde):
 
 - **İlk istemle tam yetkili model Trémaux'dan çok kötüydü.** 2B değerlendirmede (10 labirent) Trémaux ortalama 23 hamlede çıktı. `qwen2.5:3b` her hücrede karar verince hiçbir labirentte 50 hamlelik bütçe içinde çıkışa varamadı (ortalama 64,6 hamle). Model, geldiği yön seçenekteyken kararların %59'unda geri döndü ve çoğunlukla listedeki ilk yönü aldı.
-- **Etiketli istemle model 10 labirentin 9'unda kendisi çıktı.** Her yön haritadan çıkan bir etiketle sunuluyor (ÇIKIŞ, YENİ, GEZİLDİ, GEREKSİZ) ve model önce gitmek istediği yerin etiketini, sonra yönü yazıyor. Ortalama 29,2 hamle; Trémaux'dan hâlâ kötü ama 10 labirentin 5'inde Trémaux kadar ya da ondan iyi. Etiketleri kod hesaplıyor; zekânın bir kısmının orada olduğu README'de açıkça yazıyor.
-- **Webots'ta etiketli istemle iki dünyadan da bütçe dolmadan çıktı.** Demo dünyasında 17 hamle (en kısa yol 11; eski istemle 55), yedek dünyada 22 hamle (en kısa yol 12; eski istemle 44). Hamle dizileri 2B değerlendirmedekiyle aynı.
+- **Etiketli istemle model 10 labirentin 9'unda kendisi çıktı.** Her yön haritadan çıkan bir etiketle sunuluyor (ÇIKIŞ, YENİ, GEZİLDİ, GEREKSİZ) ve model önce gitmek istediği yerin etiketini, sonra yönü yazıyor. Ortalama 29,2 hamle; Trémaux'dan kötüydü ama 10 labirentin 5'inde Trémaux kadar ya da ondan iyiydi.
+- **Son sürümle model 30 labirentin hepsinde bütçe dolmadan çıktı; ortalamada Trémaux'dan biraz iyi, basit bir kuraldan biraz kötü.** Çıkış görününce drone sormadan çıkıyor; model bilinen bir yolu seçince drone o yolu sonuna kadar sürüyor; modelin `hedef` alanı hücredeki etiketlerle sınırlı. 2B'de seed 1–10'da ortalama 20,2 hamle (Trémaux 23,0), seed 11–30'da 24,6 (Trémaux 25,4). Aynı otomatik hamlelerle "önce YENİ, yoksa en yakın GEZİLDİ" diyen LLM'siz bir kural 30 labirentte 22,4 hamle yaptı, model 23,2. Webots'ta demo dünyası 15 hamle (en kısa yol 11; eski istemle 55), yedek dünya 16 hamle (en kısa yol 12; eski istemle 44) sürdü; güvenlik katmanı hiç devreye girmedi. Etiketleri, çıkışa çıkmayı ve yol takibini kod yapıyor; README'de bu açıkça yazıyor.
 - **Eski sürüm (`llm-kisitli`) neredeyse Trémaux kadar iyi, çünkü işi Trémaux yapıyor.** 2B'de ortalama 24,8 hamle; Webots'ta iki dünyada da en kısa yol.
-- **Eski istemle daha büyük model düzeltmedi.** `qwen2.5:7b`, denenen üç labirentin hiçbirinde 50 hamlede çıkışa varamadı. Etiketli istem 7B ile denenmedi.
+- **Eski istemle daha büyük model düzeltmedi.** `qwen2.5:7b`, denenen üç labirentin hiçbirinde 50 hamlede çıkışa varamadı. Etiketli istem ve son sürüm 7B ile denenmedi.
 
 **Hızlı başlangıç (Windows, Webots R2023b kurulu):**
 

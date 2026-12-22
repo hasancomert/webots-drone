@@ -2,16 +2,26 @@
 
 degerlendir_2b.py'nin kararlar JSONL dosyasındaki hamleler tekrar oynatılır; seçenekleri farklı
 etiketli (ör. YENİ ve GEREKSİZ birlikte) durumlar toplanır ve her biçimle modele bir kez sorulur.
-"Doğru tür" sayılan cevap: ÇIKIŞ varsa ÇIKIŞ, yoksa YENİ, o da yoksa en yakın GEZİLDİ.
+--geri-donus ile yalnız geri dönülmesi gereken durumlar alınır: YENİ, ÇIKIŞ ve bilinen çıkış yok,
+en az bir GEZİLDİ var. "Doğru tür" sayılan cevap: ÇIKIŞ varsa ÇIKIŞ; bilinen çıkışa giden yol varsa
+onun en kısası; yoksa YENİ; o da yoksa en yakın GEZİLDİ.
+Kayıtlar eski pilotla (yol_takibi=False) oynatılır: kayıttaki her hamle o zamanki kararlardır.
+
+İstem metni karar.py'den alınır (yalnız kötü etiketin adı değişir). 2026-12-22'ye kadar araç metnin
+kendi kopyasını kullanıyordu: o kopyada GEZİLDİ tanımında "ya da bilinen çıkış" yoktu ve bilinen
+çıkışa giden yol "o yoldan None hamlede" diye yazılıyordu. sonuclar/istem_gelistirme/istem_deneyi.txt
+o sürümle üretildi.
 
 Kullanım (labirent_drone klasöründen):
     python tools/istem_deneyi.py sonuclar/2b_qwen2.5-3b_kararlar.jsonl --seedler 1,2 --durum 30 \\
         --bicimler yon,hedef --etiket GEREKSİZ
+    python tools/istem_deneyi.py sonuclar/2b_qwen2.5-3b_etiketli_kararlar.jsonl --seedler 1-10 \\
+        --durum 100 --bicimler hedef,hedef-s --geri-donus
 
 Biçimler:
     yon     cevap yalnız {"yon"}
     hedef   önce gidilecek yerin etiketi, sonra yön: {"hedef", "yon"} (karar.py'deki biçim)
-    hedef-s hedef, ama şemada yalnız o hücredeki etiketler
+    hedef-s hedef, ama şemada yalnız o hücredeki etiketler (karar.py'de 2026-12-22'den beri)
 """
 import argparse
 import json
@@ -23,10 +33,13 @@ from pathlib import Path
 
 PROJE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJE / 'controllers' / 'labirent_drone'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import karar  # noqa: E402
 import labirent as L  # noqa: E402
 from karar import YON_JSON  # noqa: E402
 from pilot import Pilot  # noqa: E402
+from toplu_kosu import seed_listesi  # noqa: E402
 
 JSON_YON = {v: k for k, v in YON_JSON.items()}
 
@@ -40,48 +53,34 @@ def tur(s, kotu):
 
 
 def puan(s, kotu):
-    t = tur(s, kotu)
-    if t == 'GEZİLDİ':
-        return 2 + (s['kesif'] or 0) / 100
-    return {'ÇIKIŞ': 0, 'YENİ': 1}.get(t, 9)
+    """Küçük olan daha iyi: ÇIKIŞ, bilinen çıkışa giden yol (kısası önce), YENİ, en yakın GEZİLDİ, kötü etiket.
 
-
-def satir(s, kotu):
+    Çıkış tek olduğu için bilinen çıkışa gitmek keşfetmekten iyidir.
+    """
     t = tur(s, kotu)
-    g = ' (geldiğin yön)' if s['geldigi'] else ''
     if t == 'ÇIKIŞ':
-        return 'ÇIKIŞ: bu taraf labirentin dışına açılıyor'
+        return 0
+    if s.get('bilinen_cikis') is not None:
+        return 0.5 + s['bilinen_cikis'] / 1000
     if t == 'YENİ':
-        return 'YENİ: hiç gidilmemiş hücre'
-    if t == kotu:
-        return f"{kotu}{g}: {s['komsu_ziyaret']} kez gidildi, o tarafta keşfedilmemiş yer kalmadı"
-    return (f"GEZİLDİ{g}: {s['komsu_ziyaret']} kez gidildi, o yoldan {s['kesif']} hamlede "
-            "keşfedilmemiş bir yere varılır")
+        return 1
+    if t == 'GEZİLDİ':
+        return 2 + s['kesif'] / 100
+    return 9
 
 
 def sistem(n, kotu, bicim):
-    metin = (f"Sen bir keşif drone'unun karar birimisin. {n}x{n} hücrelik bir labirentin içindesin ve dış "
-             "duvardaki tek ÇIKIŞI arıyorsun. İç duvarların yerini bilmiyorsun; gezdiğin hücrelerden bir "
-             "harita çıkarıyorsun. Her hücrede gidebileceğin yönler etiketli verilir (duvarlar listede "
-             "yoktur); hangisine gideceğine sen karar verirsin. Amacın çıkışa olabildiğince az hamleyle "
-             "ulaşmak.\n"
-             "Etiketler: ÇIKIŞ = o taraf labirentin dışı. YENİ = hiç gidilmemiş hücre. GEZİLDİ = daha önce "
-             f"gidildi ama o yolun ötesinde keşfedilmemiş yer var. {kotu} = o taraf tamamen gezildi, orada "
-             "keşfedilecek yer kalmadı.\n"
-             f"Çıkış yalnız keşfedilmemiş yerlerde olabilir; {kotu} bir yola girmek hamle kaybettirir.\n")
+    """karar.py'deki sistem mesajı; yalnız kötü etiketin adı ve 'yon' biçiminde cevap talimatı değişir."""
+    metin = karar.sistem_mesaji(n).replace('GEREKSİZ', kotu)
     if bicim == 'yon':
-        return metin + 'Cevabını yalnız JSON olarak ver: {"yon": "..."} ("yon" seçeneklerden biri).'
-    return metin + ('Cevabını yalnız JSON olarak ver: {"hedef": "...", "yon": "..."}. Önce "hedef"e gitmek '
-                    f'istediğin yerin etiketini (ÇIKIŞ, YENİ, GEZİLDİ ya da {kotu}), sonra "yon"a o '
-                    'etiketli seçeneğin yönünü yaz.')
+        metin = metin[:metin.index('Cevabını yalnız JSON')] + \
+            'Cevabını yalnız JSON olarak ver: {"yon": "..."} ("yon" seçeneklerden biri).'
+    return metin
 
 
 def kullanici(d, kotu):
-    sat = [f"Konum: hücre ({d['hucre'][0]},{d['hucre'][1]}), labirent {d['n']}x{d['n']}. "
-           f"Ziyaret edilen hücre: {d['ziyaret_sayisi']}/{d['n'] ** 2}.", 'Seçenekler:']
-    sat += [f"- {YON_JSON[s['yon']]}: {satir(s, kotu)}" for s in d['secenekler']]
-    sat.append('Hangi yönü seçiyorsun?')
-    return '\n'.join(sat)
+    """karar.py'deki kullanıcı mesajı; yalnız kötü etiketin adı değişir."""
+    return karar.kullanici_mesaji(d).replace('GEREKSİZ', kotu)
 
 
 def sor(a, d, bicim):
@@ -105,18 +104,23 @@ def sor(a, d, bicim):
     return JSON_YON[cevap['yon']], cevap.get('hedef')
 
 
-def durumlar(kayit_yolu, seedler, n, dongu, etiket, mod='llm'):
+def durumlar(kayit_yolu, seedler, n, dongu, etiket, mod='llm', geri_donus=False):
     kayit = [json.loads(s) for s in Path(kayit_yolu).read_text(encoding='utf-8').splitlines() if s.strip()]
     kayit = [r for r in kayit if r.get('mod', mod) == mod]
     bulunan = []
     for seed in seedler:
         lab = L.Labirent(n, seed, dongu)
-        p = Pilot(n, lab.baslangic, 'llm')
+        p = Pilot(n, lab.baslangic, 'llm', yol_takibi=False)
         for r in [r for r in kayit if r['seed'] == seed]:
             adim = p.adim({y: lab.acik_mi(p.hafiza.hucre, y) for y in L.YONLER})
             if adim.sor:
                 d = p.durum({y: 0.9 for y in L.YONLER})
-                if len({tur(s, etiket) for s in d['secenekler']}) > 1:
+                turler = {tur(s, etiket) for s in d['secenekler']}
+                if geri_donus:
+                    cikis_biliniyor = any(s.get('bilinen_cikis') is not None for s in d['secenekler'])
+                    if 'GEZİLDİ' in turler and not turler & {'YENİ', 'ÇIKIŞ'} and not cikis_biliniyor:
+                        bulunan.append(d)
+                elif len(turler) > 1:
                     bulunan.append(d)
             p.ilerle(r['yon'])
             if p.hafiza.bitti:
@@ -127,7 +131,9 @@ def durumlar(kayit_yolu, seedler, n, dongu, etiket, mod='llm'):
 def main(argv=None):
     ap = argparse.ArgumentParser(description='İstem biçimlerini kayıtlı durumlarda karşılaştırır.')
     ap.add_argument('kararlar', type=Path, help='degerlendir_2b.py --ham çıktısı (JSONL)')
-    ap.add_argument('--seedler', default='1,2')
+    ap.add_argument('--seedler', default='1,2', help="'1,2' ya da '1-10'")
+    ap.add_argument('--geri-donus', action='store_true',
+                    help='yalnız YENİ, ÇIKIŞ ve bilinen çıkış olmayan, en az bir GEZİLDİ olan durumlar')
     ap.add_argument('--mod', default='llm', help='JSONL içinde hangi modun hamleleri oynatılsın')
     ap.add_argument('--n', type=int, default=5)
     ap.add_argument('--dongu', type=int, default=2)
@@ -145,7 +151,7 @@ def main(argv=None):
 
 def _karsilastir(a):
     # durum seçimi etiket adından bağımsız: türler aynı, yalnız kötü etiketin adı değişir
-    ds = durumlar(a.kararlar, [int(s) for s in a.seedler.split(',')], a.n, a.dongu, a.etiket, a.mod)
+    ds = durumlar(a.kararlar, seed_listesi(a.seedler), a.n, a.dongu, a.etiket, a.mod, a.geri_donus)
     random.Random(0).shuffle(ds)
     ds = ds[:a.durum]
     print(f'{len(ds)} durum, model {a.model}, etiket {a.etiket}')
