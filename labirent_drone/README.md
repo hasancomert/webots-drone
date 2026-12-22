@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\demo.ps1 -Model qwen2.5:3b
 | Turuncu "GÜVENLİK KATMANI · iki hücre arasında gidip geliyor" | Model geldiği yere geri dönmeyi seçti ve drone iki hücre arasında iki kez gidip geldi. Bir hamleyi güvenlik katmanı verdi, sonraki karar yine modelin. 3B modelde sık görülüyor ([Sonuçlar](#sonuçlar-gerçek-model)). |
 | Drone aynı birkaç hücre arasında uzun süre dolaşıyor | Model dört ya da altı hamlelik bir döngüye girdi. Gidip gelme koruması bunu yakalamıyor. 50 hamle dolunca güvenlik katmanı çıkışa götürür. Demo dünyasında bütün koşu, GPU'suz makinedeki karar süreleriyle canlı demoda yaklaşık 5 dakika sürer ([Sonuçlar](#sonuçlar-gerçek-model)). |
 | "Bu Python'da numpy yok" | `C:\webots-ws\venv\Scripts\python.exe -m pip install numpy` |
-| "Webots bulunamadı" | Webots, Windows'ta kurulduğu klasörün altında `msys64\mingw64\bin` içindedir [8]. Yolu `-Webots "C:\...\Webots\msys64\mingw64\bin\webotsw.exe"` ile ver. |
+| "Webots bulunamadı" | Betik Webots'u iki varsayılan kurulum klasöründe (`C:\Program Files\Webots`, `%LOCALAPPDATA%\Programs\Webots`), kurulum programının kayıt defterine yazdığı klasörde ve PATH'te arar. `webotsw.exe`, kurulum klasörünün altında `msys64\mingw64\bin` içindedir [8]. Bulunamazsa yolu ver, ör. `-Webots "C:\Webots\msys64\mingw64\bin\webotsw.exe"`. |
 | Drone kalkmıyor, Webots konsolunda Python hatası var | Webots > Tools > Preferences > Python command, venv'deki `python.exe` olmalı (Proje 1'deki ayar). |
 
 ## Ekranda ne var
@@ -232,7 +232,9 @@ GPU'suz bir makinede model ve Webots aynı CPU çekirdeklerini paylaşır. Geli�
 
 ## Sonuçlar (gerçek model)
 
-**Ölçüm ortamı:** geliştirme ortamı (Linux, 4 CPU çekirdeği, GPU yok), Ollama 0.40.24, `qwen2.5:3b` (3,1 milyar parametre, Q4_K_M nicemleme; `ollama show` çıktısı). Ayarlar: `temperature` 0,2, `seed` 0, süre sınırı 10 sn, cevap yalnız yön. Laptopta ölçmedik.
+**Ölçüm ortamı:** geliştirme ortamı (Linux, 4 CPU çekirdeği, GPU yok), Ollama 0.40.24, `qwen2.5:3b` (3,1 milyar parametre, Q4_K_M nicemleme; `ollama show` çıktısı). Ayarlar: `temperature` 0,2, `seed` 0, süre sınırı 10 sn, cevap yalnız yön.
+
+**Laptopta hız testi** (Windows, RTX 4060, `tools/llm_hiz_testi.py`, 5 karar): modelin ilk yüklenmesi 9,7 sn, karar medyanı 0,20 sn, en kötü 0,50 sn; 5 cevabın 5'i geçerli. Bu, yukarıdaki CPU ölçümünden (medyan 3,0 sn) yaklaşık 15 kat hızlı; model büyük olasılıkla GPU'da çalıştı. Aşağıdaki 2B ve Webots koşuları laptopta tekrarlanmadı.
 
 ### 2B değerlendirme: 10 labirent, dört mod
 
@@ -268,7 +270,7 @@ Koşular `tools/toplu_kosu.py` ile görüntüsüz Webots'ta yapıldı, `LABIRENT
 - **Demo dünyasında model 50 hamlede çıkışa varamadı.** Bütçenin son 25 hamlesinde üç hücrelik bir koridorda gidip geldi (G, G, K, K tekrarı). Gidip gelme koruması yalnız iki hücre arasındaki gidip gelmeyi (K, G, K, G) yakalıyor, bu dört hamlelik tekrarı yakalamadı. Bütçe dolunca çıkışa güvenlik katmanı götürdü.
 - Yedek dünyada model 44 hamlede çıktı. 7 hamleyi gidip gelme koruması verdi. Son hamlede çıkış seçenekler arasındaydı ve model onu seçti.
 - `llm-kisitli` iki dünyada da en kısa yoldan çıktı. Modelin üç kararı da Trémaux'nun eşit bıraktığı yönler arasındaydı.
-- Canlı demoda drone düşünürken havada bekler, yani izleyicinin gördüğü süre uçuş ile düşünmenin toplamıdır. Bu makinedeki karar süreleriyle demo dünyasındaki `llm` koşusu yaklaşık 5 dakika sürer: 125,9 sn uçuş ve 178,2 sn düşünme. GPU'lu laptopta düşünme süresi daha kısa olmalı ama ölçmedik.
+- Canlı demoda drone düşünürken havada bekler, yani izleyicinin gördüğü süre uçuş ile düşünmenin toplamıdır. Bu makinedeki karar süreleriyle demo dünyasındaki `llm` koşusu yaklaşık 5 dakika sürer: 125,9 sn uçuş ve 178,2 sn düşünme. Laptoptaki hız testinde karar medyanı 0,20 sn çıktı; bu hızla düşünmenin toplamı yarım dakikanın altında kalmalı. Bu bir tahmin, laptopta tam koşu henüz yapılmadı.
 
 Dosyalar: `sonuclar/webots_qwen2.5-3b/` (özet CSV ve her koşunun bütün kararlarını içeren JSON).
 
@@ -325,8 +327,8 @@ Dosyalar: `sonuclar/model_kiyas/`. Tablodaki `klasik` ve 3B'nin seed 1 değerler
 
 - **Drone neyi biliyor?** Labirentin dış boyutunu (5×5), hücre boyunu (0,6 m), GPS konumunu ve kendi yönünü. İç duvarları bilmez, sensörleriyle bulur. Harita çıkarma (SLAM) ya da kamerayla görme yok.
 - **LLM ne iddia ediyor?** Drone'u Trémaux'dan hızlı yapmak iddiasında değil. Kararları model veriyor ve sonucu ölçülüyor. Ölçümlerde 3B model Trémaux'dan belirgin biçimde kötü çıktı ([Sonuçlar](#sonuçlar-gerçek-model)).
-- **Ölçüm ortamı laptop değil.** Gerçek model ölçümleri geliştirme ortamında yapıldı: Linux, 4 CPU çekirdeği, GPU yok. Laptopta (RTX 4060) kararların daha hızlı olması beklenir ama ölçülmedi. Aynı `seed` ile bile GPU'daki sayısal farklar bazı cevapları değiştirebilir.
-- **`demo.ps1` çalıştırılarak test edilmedi.** Geliştirme ortamında PowerShell yoktu, betik yalnızca statik olarak denetlendi. İlk çalıştırmada hata verirse betiğin yazdığı mesaja bakılmalı.
+- **Ölçüm ortamı laptop değil.** Gerçek model ölçümleri geliştirme ortamında yapıldı: Linux, 4 CPU çekirdeği, GPU yok. Laptopta (RTX 4060) yalnız hız testi koşuldu: karar medyanı 0,20 sn ([Sonuçlar](#sonuçlar-gerçek-model)). 2B değerlendirme ve Webots koşuları laptopta tekrarlanmadı. Aynı `seed` ile bile GPU'daki sayısal farklar bazı cevapları değiştirebilir.
+- **`demo.ps1` yalnız kısmen denendi.** Geliştirme ortamında PowerShell yok, betik orada yalnız statik olarak denetlendi. Laptoptaki ilk çalıştırmada Webots'u bulamadı, çünkü Webots `C:\Webots` klasörüne kurulmuştu. Kayıt defterinden arama bu yüzden eklendi. Webots'un açıldığı ve demonun sonuna kadar gittiği bir laptop koşusu henüz yok. Hata çıkarsa betiğin yazdığı mesaja bakılmalı.
 - **Kamera açısı:** Kamera, zemin görüntünün tamamını kaplayacak şekilde ayarlı. Görüntüyü fareyle döndürürsen arka plan görünür ve yazılar okunması zor bir zemine düşebilir. Reload World kamerayı da geri getirir.
 
 ## Testler

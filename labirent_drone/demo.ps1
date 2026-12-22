@@ -65,12 +65,25 @@ function Bul-Webots {
         if (Test-Path -LiteralPath $Webots) { return $Webots }
         throw "Webots bulunamadı: $Webots"
     }
-    $kokler = @()
-    if ($env:ProgramFiles) { $kokler += $env:ProgramFiles }
-    if ($env:LOCALAPPDATA) { $kokler += (Join-Path $env:LOCALAPPDATA 'Programs') }
-    foreach ($kok in $kokler) {
+    # Aday Webots klasörleri: iki varsayılan kurulum yeri, sonra kurulum programının
+    # kayıt defterine yazdığı klasör (Webots başka bir klasöre kurulduysa, ör. C:\Webots).
+    $klasorler = @()
+    if ($env:ProgramFiles) { $klasorler += (Join-Path $env:ProgramFiles 'Webots') }
+    if ($env:LOCALAPPDATA) { $klasorler += (Join-Path $env:LOCALAPPDATA 'Programs\Webots') }
+    $kayitlar = @('HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+                  'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+                  'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*')
+    # Birden çok sürüm kuruluysa önce R2023b (dünyalar bu sürüm için)
+    try {
+        $klasorler += @(Get-ItemProperty -Path $kayitlar -ErrorAction SilentlyContinue |
+            Where-Object { $_.DisplayName -like 'Webots*' -and $_.InstallLocation } |
+            Sort-Object { $_.DisplayName -ne 'Webots R2023b' } |
+            ForEach-Object { "$($_.InstallLocation)".Trim().Trim('"') })
+    } catch { }
+    foreach ($klasor in $klasorler) {
         foreach ($ad in 'webotsw.exe', 'webots.exe') {
-            $yol = Join-Path $kok (Join-Path 'Webots\msys64\mingw64\bin' $ad)
+            # Join-Path yerine Combine: kayıttaki klasör artık olmayan bir sürücüdeyse hata vermez
+            try { $yol = [System.IO.Path]::Combine($klasor, 'msys64\mingw64\bin', $ad) } catch { continue }
             if (Test-Path -LiteralPath $yol) { return $yol }
         }
     }
