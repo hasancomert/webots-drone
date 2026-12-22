@@ -3,6 +3,7 @@
 Drone hep doğuya baktığı için sensörler pusula yönlerine sabit karşılık gelir
 (Webots'ta ölçüldü): front=doğu, left=kuzey, back=batı, right=güney.
 """
+from guvenlik import yon_bilgisi
 from labirent import YONLER, hucre_merkezi, icinde_mi, komsu
 
 SENSOR_YON = {'front': 'D', 'left': 'K', 'back': 'B', 'right': 'G'}
@@ -38,6 +39,7 @@ def dis_duvara(hucre, yon, n):
 def durum_olustur(tremaux, izinli, okuma_m, n):
     """karar.kullanici_mesaji için durum sözlüğü."""
     hucre = tremaux.hucre
+    harita = {y: yon_bilgisi(tremaux.acik, hucre, y, n) for y in izinli}
     return {
         'n': n,
         'hucre': hucre,
@@ -48,6 +50,8 @@ def durum_olustur(tremaux, izinli, okuma_m, n):
                         'dis_duvar': dis_duvara(hucre, y, n),
                         'cikis': not icinde_mi(komsu(hucre, y), n),
                         'gecis': tremaux.gecis_sayisi(hucre, y),
-                        'geldigi': y == tremaux.gelinen} for y in izinli],
+                        'geldigi': y == tremaux.gelinen,
+                        'kesif': harita[y]['kesif'],
+                        'bilinen_cikis': harita[y]['cikis']} for y in izinli],
         'son_hamleler': tremaux.hamleler[-4:],
     }

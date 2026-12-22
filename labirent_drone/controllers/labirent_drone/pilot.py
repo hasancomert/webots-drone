@@ -15,8 +15,9 @@ Modlar:
 Güvenlik katmanı (llm ve sahte), kararı yalnız şu durumlarda modelden alır:
   - duvar yönleri modele hiç sunulmaz;
   - cevap geçersizse ya da süre sınırında gelmezse o adımda guvenlik.kesif_yonu seçer;
-  - drone iki hücre arasında gidip geliyorsa (son dört hamle K, G, K, G gibi) bir
-    sonraki hamleyi kesif_yonu verir, sonra karar yine modelindir;
+  - drone aynı kapalı yolu üst üste iki kez gidiyorsa (2, 4 ya da 6 hamlelik: K, G, K, G
+    ya da bir kareyi iki kez dönmek gibi) bir sonraki hamleyi kesif_yonu verir, sonra
+    karar yine modelindir;
   - hamle sayısı bütçeyi (varsayılan 2·n²) doldurursa modele artık sorulmaz ve
     çıkışa kadar güvenlik katmanı sürer; böylece model döngüye girse de drone çıkar.
 """
@@ -24,10 +25,11 @@ from dataclasses import dataclass
 
 from algi import durum_olustur
 from guvenlik import kesif_yonu
-from labirent import TERS, YONLER
+from labirent import YONLER
 from tremaux import Tremaux
 
 MODLAR = ('llm', 'llm-kisitli', 'sahte', 'klasik')
+DONGU_BOYLARI = (2, 4, 6)  # döngü korumasının yakaladığı kapalı yol uzunlukları (hamle)
 TAM_YETKI = ('llm', 'sahte')
 
 
@@ -74,9 +76,11 @@ class Pilot:
                                 f'Güvenlik: {self.butce} hamlelik bütçe doldu, en yakın keşfedilmemiş yöne')
             elif len(yonler) == 1:
                 self.son = Adim(False, yonler, 'otomatik', 'Çıkmaz: tek açık yön')
-            elif self._gidip_geliyor():
+            elif boy := self._dongu():
+                neden = ('iki hücre arasında gidip geliyor' if boy == 2
+                         else f'aynı {boy} hamlelik döngüyü tekrarlıyor')
                 self.son = Adim(False, [kesif_yonu(h.acik, h.hucre, self.n)], 'guvenlik',
-                                'Güvenlik: iki hücre arasında gidip geliyor, en yakın keşfedilmemiş yöne')
+                                f'Güvenlik: {neden}, en yakın keşfedilmemiş yöne')
             else:
                 self.son = Adim(True, yonler, '', 'bütün açık yönler')
             return self.son
@@ -89,10 +93,20 @@ class Pilot:
             self.son = Adim(False, s.izinli[:1], 'tremaux', 'Trémaux: ilk izinli yön (K, D, G, B sırası)')
         return self.son
 
-    def _gidip_geliyor(self):
-        """Son dört hamlenin her biri bir öncekinin tersi mi (K, G, K, G gibi)?"""
-        son = self.hafiza.hamleler[-4:]
-        return len(son) == 4 and all(TERS[son[i]] == son[i + 1] for i in range(3))
+    def _dongu(self):
+        """Son hamleler aynı kapalı yolu üst üste iki kez mi tekrarlıyor? Yolun boyu ya da None.
+
+        Kapalı yol: başladığı hücreye döner (K sayısı = G sayısı, D sayısı = B sayısı). Böyle bir
+        yolu ikinci kez giden drone yeni hücre görmez. Kapalı olmayan tekrar (D, K, D, K
+        merdiveni) yeni hücrelere gittiği için döngü sayılmaz.
+        """
+        h = self.hafiza.hamleler
+        for boy in DONGU_BOYLARI:
+            son = h[-boy:]
+            if (len(h) >= 2 * boy and h[-2 * boy:-boy] == son
+                    and son.count('K') == son.count('G') and son.count('D') == son.count('B')):
+                return boy
+        return None
 
     def yedek(self):
         """LLM'in cevabı kullanılamadığında (geçersiz ya da geç) gidilecek yön ve açıklaması."""

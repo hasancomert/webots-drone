@@ -46,9 +46,9 @@ class DurumOlusturTest(unittest.TestCase):
         self.assertEqual((d['hucre'], d['n'], d['ziyaret_sayisi']), ((2, 2), 5, 1))
         self.assertEqual(d['secenekler'], [
             {'yon': 'K', 'komsu_ziyaret': 0, 'koridor_m': 1.48, 'dis_duvar': 2,
-             'cikis': False, 'gecis': 0, 'geldigi': False},
+             'cikis': False, 'gecis': 0, 'geldigi': False, 'kesif': 1, 'bilinen_cikis': None},
             {'yon': 'D', 'komsu_ziyaret': 0, 'koridor_m': 0.88, 'dis_duvar': 2,
-             'cikis': False, 'gecis': 0, 'geldigi': False},
+             'cikis': False, 'gecis': 0, 'geldigi': False, 'kesif': 1, 'bilinen_cikis': None},
         ])
         self.assertEqual(d['son_hamleler'], [])
         self.assertIn('KUZEY', kullanici_mesaji(d))
@@ -61,9 +61,9 @@ class DurumOlusturTest(unittest.TestCase):
         d = G.durum_olustur(t, ['D', 'B'], {'D': 2.0, 'B': 0.88, 'K': 0.28, 'G': 0.28}, 5)
         self.assertEqual(d['secenekler'], [
             {'yon': 'D', 'komsu_ziyaret': 0, 'koridor_m': 2.0, 'dis_duvar': 0,
-             'cikis': True, 'gecis': 0, 'geldigi': False},
+             'cikis': True, 'gecis': 0, 'geldigi': False, 'kesif': None, 'bilinen_cikis': 1},
             {'yon': 'B', 'komsu_ziyaret': 1, 'koridor_m': 0.88, 'dis_duvar': 4,
-             'cikis': False, 'gecis': 1, 'geldigi': True},
+             'cikis': False, 'gecis': 1, 'geldigi': True, 'kesif': None, 'bilinen_cikis': None},
         ])
 
     def test_son_hamleler_en_fazla_dort(self):

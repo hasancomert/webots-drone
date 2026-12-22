@@ -152,6 +152,36 @@ class DunyaMetniTest(unittest.TestCase):
         self.assertAlmostEqual(float(m.group(2)), by, places=4)
         self.assertLess(float(m.group(3)), 0.02)
 
+    def test_golgeler_kisa_ve_kameradan_uzaga(self):
+        # arka plan ışığı gölge düşürmez; gölgeyi neredeyse tepeden gelen, kuzeye (kameradan
+        # uzağa) vuran ana ışık düşürür: duvarların kameraya bakan yüzü aydınlık kalır
+        self.assertRegex(self.metin, r'TexturedBackgroundLight \{[^}]*castShadows FALSE')
+        m = re.search(r'DEF ANA_ISIK DirectionalLight \{[^}]*direction ' + ' '.join([SAYI] * 3)
+                      + r'[^}]*castShadows TRUE', self.metin)
+        self.assertIsNotNone(m)
+        x, y, z = map(float, m.groups())
+        self.assertGreater(y, 0)                                       # kuzeye
+        self.assertGreater(math.degrees(math.atan2(-z, math.hypot(x, y))), 60)  # dik
+
+    def test_labirent_tabani_ve_hucre_izgarasi(self):
+        m = re.search(r'DEF TABAN Pose \{(.*?)\n\}', self.metin, re.S)
+        self.assertIsNotNone(m)
+        cizgiler = re.findall(r'Box \{ size ' + ' '.join([SAYI] * 3), m.group(1))
+        self.assertEqual(len(cizgiler), 1 + 2 * (5 - 1))  # taban + iç hücre çizgileri
+        self.assertNotIn('boundingObject', m.group(1))      # yalnız görsel
+
+    def test_drone_halkasi_yalniz_gorsel(self):
+        blok = drone_blogu(self.metin)
+        m = re.search(r'extensionSlot \[(.*)\]', blok, re.S)
+        self.assertIsNotNone(m)
+        self.assertIn('DEF HALKA', m.group(1))
+        self.assertNotIn('boundingObject', m.group(1))      # sensörler ve fizik görmez
+        self.assertNotIn('Physics', m.group(1))
+
+    def test_duvarin_ustunde_acik_renk_baslik(self):
+        govde = DUVAR.search(self.metin).group(4)
+        self.assertIn('DEF DUVAR_UST', govde)
+
     def test_farkli_olculer(self):
         lab = L.Labirent(4, seed=3, dongu=0)
         metin = D.dunya_metni(lab, boy=0.5, duvar_h=0.4, irtifa=0.25)

@@ -64,9 +64,9 @@ DURUM = {
     'hucre': (2, 3), 'n': 5, 'ziyaret_sayisi': 7,
     'secenekler': [
         {'yon': 'D', 'komsu_ziyaret': 0, 'koridor_m': 1.2, 'dis_duvar': 2,
-         'cikis': False, 'gecis': 0, 'geldigi': False},
+         'cikis': False, 'gecis': 0, 'geldigi': False, 'kesif': 1, 'bilinen_cikis': None},
         {'yon': 'G', 'komsu_ziyaret': 1, 'koridor_m': 0.6, 'dis_duvar': 3,
-         'cikis': False, 'gecis': 1, 'geldigi': True},
+         'cikis': False, 'gecis': 1, 'geldigi': True, 'kesif': None, 'bilinen_cikis': None},
     ],
     'son_hamleler': ['K', 'K', 'D'],
 }
@@ -78,7 +78,11 @@ class TestIstem(unittest.TestCase):
         self.assertIn('5x5', m)
         self.assertIn('JSON', m)
         self.assertIn('ÇIKIŞ', m)
+        self.assertIn('keşfedilmemiş', m)  # haritadan gelen bilgi anlatılır
+        for etiket in ('ÇIKIŞ =', 'YENİ =', 'GEZİLDİ =', 'ÇIKMAZ ='):  # etiketler tanımlanır
+            self.assertIn(etiket, m)
         self.assertNotIn('Trémaux', m)  # istem algoritma kuralı vermez, kararı model verir
+        self.assertNotIn('koridor', m)  # koridor uzunluğu artık istemde yok (sensör gürültüsü)
 
     def test_kullanici_mesaji_yalniz_izinli_yonler(self):
         m = K.kullanici_mesaji(DURUM)
@@ -86,13 +90,14 @@ class TestIstem(unittest.TestCase):
         self.assertIn('GUNEY', m)
         self.assertNotIn('- KUZEY', m)
         self.assertNotIn('- BATI', m)
-        self.assertIn('hiç gidilmedi', m)
-        self.assertIn('1 kez gidildi', m)
-        self.assertIn('bu geçitten 0 kez geçtin', m)
-        self.assertIn('bu geçitten 1 kez geçtin (geldiğin yön)', m)
+        self.assertIn('- DOGU: YENİ: hiç gidilmemiş hücre', m)
+        self.assertIn('- GUNEY: ÇIKMAZ (geldiğin yön): 1 kez gidildi, '
+                      'o tarafta keşfedilmemiş yer kalmadı', m)
+        # 3B modelle denendi: bu bilgiler kararı iyileştirmedi, istemden çıkarıldı
+        for gurultu in ('koridor', 'geçitten', 'dış duvar', 'Son hamleler'):
+            self.assertNotIn(gurultu, m)
         self.assertIn('(2,3)', m)
         self.assertIn('7/25', m)
-        self.assertIn('KUZEY, KUZEY, DOGU', m)
 
     def test_kullanici_mesaji_cikisi_belirtir(self):
         d = dict(DURUM, secenekler=[dict(DURUM['secenekler'][0], cikis=True)])
@@ -102,27 +107,41 @@ class TestIstem(unittest.TestCase):
 class TestCevapBicimi(unittest.TestCase):
     """Varsayılan: model yalnız yönü yazar (hızlı). Gerekçe isteğe bağlı (LABIRENT_GEREKCE=1)."""
 
-    def test_varsayilan_istem_yalniz_yon_ister(self):
+    def test_varsayilan_istem_once_hedef_sonra_yon_ister(self):
         m = K.sistem_mesaji(5)
-        self.assertIn('{"yon": "..."}', m)
+        self.assertIn('{"hedef": "...", "yon": "..."}', m)
         self.assertNotIn('gerekce', m)
 
     def test_gerekceli_istem_kopyalanacak_talimat_icermez(self):
         m = K.sistem_mesaji(5, gerekce=True)
-        self.assertIn('{"yon": "...", "gerekce": "..."}', m)
+        self.assertIn('{"hedef": "...", "yon": "...", "gerekce": "..."}', m)
         self.assertIn('Türkçe', m)
         self.assertNotIn('12 kelimelik', m)  # küçük model bu talimatı gerekçe diye kopyalıyordu
 
-    def test_varsayilan_sema_yalniz_yon(self):
+    def test_varsayilan_semada_once_hedef_etiketi_sonra_yon(self):
+        # model önce gitmek istediği yerin türünü yazınca ilk seçeneği alma alışkanlığı azaldı
         f = K.OllamaIstemcisi('m').istek_govdesi('s', 'k', ['K', 'G'])['format']
-        self.assertEqual(list(f['properties']), ['yon'])
-        self.assertEqual(f['required'], ['yon'])
+        self.assertEqual(list(f['properties']), ['hedef', 'yon'])
+        self.assertEqual(f['properties']['hedef']['enum'], ['ÇIKIŞ', 'YENİ', 'GEZİLDİ', 'ÇIKMAZ'])
+        self.assertEqual(f['properties']['yon']['enum'], ['KUZEY', 'GUNEY'])
+        self.assertEqual(f['required'], ['hedef', 'yon'])
 
-    def test_gerekceli_semada_once_yon_ve_uzunluk_siniri(self):
+    def test_gerekceli_semada_gerekce_sonda_ve_uzunluk_siniri(self):
         f = K.OllamaIstemcisi('m', gerekce=True).istek_govdesi('s', 'k', ['K'])['format']
-        self.assertEqual(list(f['properties']), ['yon', 'gerekce'])
+        self.assertEqual(list(f['properties']), ['hedef', 'yon', 'gerekce'])
         self.assertEqual(f['properties']['gerekce']['maxLength'], 100)  # JSON yarıda kesilmesin
-        self.assertEqual(f['required'], ['yon', 'gerekce'])
+        self.assertEqual(f['required'], ['hedef', 'yon', 'gerekce'])
+
+    def test_hedefli_cevap_gecerli(self):
+        c = K.cevabi_coz('{"hedef": "YENİ", "yon": "GUNEY"}', ['K', 'G'], 1.0)
+        self.assertEqual((c.yon, c.gerekce), ('G', ''))
+
+    def test_etiket(self):
+        s = DURUM['secenekler']
+        self.assertEqual(K.etiket(s[0]), 'YENİ')
+        self.assertEqual(K.etiket(s[1]), 'ÇIKMAZ')
+        self.assertEqual(K.etiket(dict(s[1], kesif=3)), 'GEZİLDİ')
+        self.assertEqual(K.etiket(dict(s[0], cikis=True)), 'ÇIKIŞ')
 
     def test_istemci_ve_sahte_gerekce_bayragi(self):
         self.assertFalse(K.OllamaIstemcisi('m').gerekce)
@@ -133,18 +152,25 @@ class TestCevapBicimi(unittest.TestCase):
         c = K.cevabi_coz('{"yon": "GUNEY"}', ['K', 'G'], 1.0)
         self.assertEqual((c.yon, c.gerekce), ('G', ''))
 
+    def test_kesif_ve_bilinen_cikis_bilgisi(self):
+        s = {'yon': 'B', 'komsu_ziyaret': 2, 'kesif': 3, 'bilinen_cikis': 4, 'dis_duvar': 1,
+             'cikis': False, 'geldigi': False, 'gecis': 2, 'koridor_m': 0.9}
+        self.assertEqual(K.secenek_bilgisi(s),
+                         'GEZİLDİ: 2 kez gidildi, o yoldan 3 hamlede keşfedilmemiş bir yere varılır, '
+                         'o yoldan bilinen çıkışa 4 hamle')
+        self.assertEqual(K.secenek_ozeti(s), 'GEZİLDİ · 2 kez gidildi · yeni yere 3 hamle · çıkışa 4 hamle')
+
     def test_secenek_ozeti_ekrana_sigar(self):
         # ekranda 52 karakterlik iki satır var: modelin gördüğü bilgi kısa biçimde gösterilir
-        self.assertEqual(K.secenek_ozeti(DURUM['secenekler'][0]),
-                         'komşu hiç gidilmedi · geçit 0 kez · koridor 1.2 m · dış duvara 2')
+        self.assertEqual(K.secenek_ozeti(DURUM['secenekler'][0]), 'YENİ · hiç gidilmedi')
         self.assertEqual(K.secenek_ozeti(DURUM['secenekler'][1]),
-                         'komşu 1 kez gidildi · geçit 1 kez (geldiği yön) · koridor 0.6 m · dış duvara 3')
+                         'ÇIKMAZ · 1 kez gidildi (geldiği yön) · keşfedilecek yer yok')
         self.assertEqual(K.secenek_ozeti(dict(DURUM['secenekler'][0], cikis=True)), 'bu yön ÇIKIŞ')
 
     def test_secenek_bilgisi_istemle_ayni(self):
         s = DURUM['secenekler'][0]
         self.assertIn(f"- DOGU: {K.secenek_bilgisi(s)}", K.kullanici_mesaji(DURUM))
-        self.assertTrue(K.secenek_bilgisi(dict(s, cikis=True)).startswith('ÇIKIŞ!'))
+        self.assertEqual(K.secenek_bilgisi(dict(s, cikis=True)), 'ÇIKIŞ: bu taraf labirentin dışına açılıyor')
 
 
 class TestOllamaIstemcisi(unittest.TestCase):

@@ -102,6 +102,37 @@ class TamYetkiTest(unittest.TestCase):
         p.ilerle('D')
         self.assertTrue(p.adim(a('B', 'K')).sor)  # sonraki kararı yine model verir
 
+    def test_dort_hamlelik_donguyu_guvenlik_katmani_keser(self):
+        # gerçek 3B model 2B değerlendirmede 4 ve 6 hamlelik kapalı dizileri üst üste tekrarladı
+        harita = {(2, 2): a('K', 'D', 'B'), (2, 3): a('D', 'G'), (3, 3): a('G', 'B'), (3, 2): a('B', 'K')}
+        p = Pilot(5, (2, 2), 'llm')
+        for yon in 'KDGB' * 2:   # 2x2'lik kareyi iki kez döner
+            self.assertTrue(p.adim(harita[p.hafiza.hucre]).sor)
+            p.ilerle(yon)
+        adim = p.adim(harita[(2, 2)])
+        self.assertEqual((adim.sor, adim.yonler, adim.kaynak), (False, ['B'], 'guvenlik'))
+        self.assertTrue(adim.aciklama.startswith('Güvenlik: aynı 4 hamlelik döngüyü tekrarlıyor'))
+
+    def test_alti_hamlelik_dongu(self):
+        # 2x3'lük halka: K, K, D, G, G, B ile başladığı hücreye döner
+        harita = {(2, 2): a('K', 'D', 'B'), (2, 3): a('G', 'K'), (2, 4): a('G', 'D'),
+                  (3, 4): a('B', 'G'), (3, 3): a('K', 'G'), (3, 2): a('K', 'B')}
+        p = Pilot(5, (2, 2), 'llm')
+        for yon in 'KKDGGB' * 2:
+            self.assertTrue(p.adim(harita[p.hafiza.hucre]).sor)
+            p.ilerle(yon)
+        adim = p.adim(harita[(2, 2)])
+        self.assertEqual((adim.sor, adim.yonler, adim.kaynak), (False, ['B'], 'guvenlik'))
+        self.assertTrue(adim.aciklama.startswith('Güvenlik: aynı 6 hamlelik döngüyü tekrarlıyor'))
+
+    def test_kapali_olmayan_tekrar_dongu_sayilmaz(self):
+        # merdiven: D, K, D, K, ... tekrar ediyor ama hep yeni hücrelere gidiyor
+        p = Pilot(5, (0, 0), 'llm')
+        for yon in 'DK' * 4:
+            self.assertTrue(p.adim(a('K', 'D', 'G', 'B')).sor)
+            p.ilerle(yon)
+        self.assertTrue(p.adim(a('K', 'D', 'G', 'B')).sor)
+
     def test_cikmazdan_donus_dongu_sayilmaz(self):
         p = Pilot(5, (2, 2), 'llm')
         for yon, acik in (('K', a('K', 'D')), ('G', a('G')), ('K', a('K', 'D'))):

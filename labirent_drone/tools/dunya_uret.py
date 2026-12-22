@@ -3,9 +3,11 @@
 Kullanım (labirent_drone klasöründen):
     python tools/dunya_uret.py --n 5 --seed 7 [--dongu 2] [--cikti worlds/x.wbt] [--mod llm] [--model M]
 
-Dünyada zemin, her kapalı kenar için bir duvar (Solid), köşe direkleri,
-başlangıç pedi, çıkış işareti (yeşil kapı ve zemin), Crazyflie ve kamera açısı
-bulunur. Drone'a controllerArgs ile yalnız N, hücre boyu ve irtifa verilir;
+Dünyada zemin, labirent tabanı ve hücre çizgileri, her kapalı kenar için bir duvar
+(Solid, üstünde açık renk başlık), köşe direkleri, başlangıç pedi, çıkış işareti
+(yeşil kapı ve zemin), Crazyflie (altında turuncu halka), ışıklar ve kamera açısı
+bulunur. Taban, çizgiler, başlıklar ve halka yalnız görseldir (boundingObject yok):
+sensörler ve fizik onları görmez. Drone'a controllerArgs ile yalnız N, hücre boyu ve irtifa verilir;
 duvarların yeri verilmez, drone onları sensörleriyle bulur.
 
 Dosya her zaman UTF-8 ve '\\n' satır sonuyla yazılır. (PowerShell'de '>' ile
@@ -41,11 +43,20 @@ PROTOLAR = (
     f'{R2023B}/robots/bitcraze/crazyflie/protos/Crazyflie.proto',
 )
 
-RENK_ZEMIN = (0.93, 0.93, 0.9)
-RENK_DUVAR = (0.22, 0.27, 0.36)
-RENK_DIREK = (0.13, 0.16, 0.22)
+RENK_ZEMIN = (0.86, 0.88, 0.91)      # labirentin dışı (yazılar bunun üstüne düşer)
+RENK_TABAN = (0.985, 0.98, 0.965)    # labirentin tabanı
+RENK_IZGARA = (0.8, 0.83, 0.88)      # hücre çizgileri
+RENK_DUVAR = (0.33, 0.49, 0.78)
+RENK_DUVAR_UST = (0.8, 0.87, 0.97)
+RENK_DIREK = (0.17, 0.25, 0.42)
 RENK_CIKIS = (0.1, 0.72, 0.3)
 RENK_BASLANGIC = (0.96, 0.76, 0.15)
+RENK_HALKA = (1.0, 0.5, 0.05)
+IZGARA_GENISLIK = 0.012
+BASLIK_YUKSEKLIK = 0.012
+# Ana ışık neredeyse tepeden ve güneyden gelir: gölgeler kısa ve kuzeye (kameradan uzağa)
+# düşer, duvarların kameraya bakan yüzü aydınlık kalır. Arka plan ışığı yalnız dolgu.
+ANA_ISIK_YONU = (0.12, 0.35, -1)
 
 
 def _s(v):
@@ -77,10 +88,14 @@ def _duvar(hucre, yon, n, boy, h, ilk):
     sx, sy = (uzun, DUVAR_KALINLIK) if dy else (DUVAR_KALINLIK, uzun)
     kutu = f'Box {{ size {_uclu(sx, sy, h)} }}'
     gorunum = f'DEF DUVAR {_gorunum(RENK_DUVAR)}' if ilk else 'USE DUVAR'
+    ust = f'DEF DUVAR_UST {_gorunum(RENK_DUVAR_UST, puruz=0.5)}' if ilk else 'USE DUVAR_UST'
+    pay = 0.006  # başlık duvardan biraz geniş ve 1 mm yüksek: üst kenar çizgi gibi görünür
+    baslik = _sekil(ust, f'Box {{ size {_uclu(sx + (pay if sx < sy else 0), sy + (pay if sy < sx else 0), BASLIK_YUKSEKLIK)} }}',
+                    _uclu(0, 0, h / 2 - BASLIK_YUKSEKLIK / 2 + 0.001))
     return (
         'Solid {\n'
         f'  translation {_uclu(cx + dx * boy / 2, cy + dy * boy / 2, h / 2)}\n'
-        f'  children [\n    Shape {{ appearance {gorunum} geometry {kutu} }}\n  ]\n'
+        f'  children [\n    Shape {{ appearance {gorunum} geometry {kutu} }}\n    {baslik}\n  ]\n'
         f'  boundingObject {kutu}\n'
         f'  name "duvar_{hucre[0]}_{hucre[1]}_{yon}"\n'
         '}\n')
@@ -134,18 +149,50 @@ def _cikis_isareti(lab, boy):
         '}\n')
 
 
+def _taban(n, boy):
+    """Labirentin altında açık renk taban ve hücre çizgileri (z: taban 0-1 mm, çizgiler 1-2 mm)."""
+    kenar = n * boy
+    yarim = kenar / 2
+    parcalar = [_sekil(_gorunum(RENK_TABAN, puruz=1), f'Box {{ size {_uclu(kenar + 0.1, kenar + 0.1, 0.001)} }}',
+                       _uclu(0, 0, 0.0005))]
+    for k in range(1, n):
+        c = -yarim + k * boy
+        for ilk, (sx, sy, x, y) in enumerate(((IZGARA_GENISLIK, kenar, c, 0), (kenar, IZGARA_GENISLIK, 0, c))):
+            gorunum = f'DEF IZGARA {_gorunum(RENK_IZGARA, puruz=1)}' if k == 1 and ilk == 0 else 'USE IZGARA'
+            parcalar.append(_sekil(gorunum, f'Box {{ size {_uclu(sx, sy, 0.001)} }}', _uclu(x, y, 0.0015)))
+    return ('DEF TABAN Pose {\n  children [\n' + '\n'.join('    ' + p for p in parcalar) + '\n  ]\n}\n')
+
+
+def _isiklar():
+    x, y, z = ANA_ISIK_YONU
+    return ('TexturedBackground {\n}\n'
+            'TexturedBackgroundLight {\n  luminosity 0.6\n  castShadows FALSE\n}\n'
+            'DEF ANA_ISIK DirectionalLight {\n  ambientIntensity 0.3\n'
+            f'  direction {_uclu(x, y, z)}\n  intensity 1.6\n  castShadows TRUE\n}}\n')
+
+
 def _baslangic_pedi(lab, boy):
     bx, by = hucre_merkezi(lab.baslangic, lab.n, boy)
     return ('DEF BASLANGIC_PEDI ' + _sekil(_gorunum(RENK_BASLANGIC, puruz=1),
-                                          'Cylinder { height 0.002 radius 0.2 }', _uclu(bx, by, 0.001)) + '\n')
+                                          'Cylinder { height 0.002 radius 0.2 }', _uclu(bx, by, 0.003)) + '\n')
 
 
 def _drone_isareti(lab, boy):
-    """Drone'un altında zeminde turuncu disk; controller her adımda drone'un x, y'sine taşır.
-    Uzaktan bakan kamerada küçük drone'u kolay bulmak için (yalnız görsel, sensör görmez)."""
+    """Drone'un altında zeminde yumuşak gölge diski; controller her adımda drone'un x, y'sine
+    taşır. Havadaki turuncu halkayla birlikte drone'un yerini ve yüksekliğini gösterir."""
     bx, by = hucre_merkezi(lab.baslangic, lab.n, boy)
-    gorunum = 'PBRAppearance { baseColor 1 0.45 0 transparency 0.25 roughness 1 metalness 0 emissiveColor 0.6 0.25 0 }'
-    return 'DEF DRONE_ISARETI ' + _sekil(gorunum, 'Cylinder { height 0.002 radius 0.11 }', _uclu(bx, by, 0.012)) + '\n'
+    gorunum = 'PBRAppearance { baseColor 0.12 0.15 0.22 transparency 0.55 roughness 1 metalness 0 }'
+    return 'DEF DRONE_ISARETI ' + _sekil(gorunum, 'Cylinder { height 0.002 radius 0.1 }', _uclu(bx, by, 0.012)) + '\n'
+
+
+def _drone_halkasi():
+    """Crazyflie'nin extensionSlot'una giden turuncu parlak halka (disk): ~10 cm'lik drone
+    uzak kamerada seçilsin. boundingObject yok: fizik ve mesafe sensörleri görmez."""
+    gorunum = (f'PBRAppearance {{ baseColor {_uclu(*RENK_HALKA)} roughness 0.6 '
+               'metalness 0 emissiveColor 1 0.42 0 }')
+    return ('  extensionSlot [\n'
+            f'    DEF HALKA {_sekil(gorunum, "Cylinder { height 0.004 radius 0.095 subdivision 36 }", "0 0 0.004")}\n'
+            '  ]\n')
 
 
 def _viewpoint(n, boy):
@@ -180,8 +227,9 @@ def dunya_metni(lab, boy=0.6, duvar_h=0.5, irtifa=0.3, ayarlar=()):
         '  title "Labirent Drone"\n'
         '}\n',
         _viewpoint(lab.n, boy),
-        'TexturedBackground {\n}\nTexturedBackgroundLight {\n}\n',
+        _isiklar(),
         f'Floor {{\n  size {_s(zemin)} {_s(zemin)}\n  appearance {_gorunum(RENK_ZEMIN, puruz=1)}\n}}\n',
+        _taban(lab.n, boy),
         _baslangic_pedi(lab, boy),
         _drone_isareti(lab, boy),
         _cikis_isareti(lab, boy),
@@ -193,6 +241,7 @@ def dunya_metni(lab, boy=0.6, duvar_h=0.5, irtifa=0.3, ayarlar=()):
         '  controller "labirent_drone"\n'
         '  controllerArgs [\n' + ''.join(f'    "{a}"\n' for a in argumanlar) + '  ]\n'
         '  supervisor TRUE\n'
+        + _drone_halkasi() +
         '}\n',
     ]
     return ''.join(parcalar)

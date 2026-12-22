@@ -5,7 +5,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / 'controllers' / 'labirent_drone'))
 
-from guvenlik import kesif_yonu  # noqa: E402
+from guvenlik import kesif_yonu, yon_bilgisi  # noqa: E402
 
 
 def a(*yonler):
@@ -36,6 +36,29 @@ class KesifYonuTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             kesif_yonu({(2, 2): a('K'), (2, 3): a('G')}, (2, 2), 5)
 
+
+
+class YonBilgisiTest(unittest.TestCase):
+    """İsteme giden harita bilgisi: o yönden, bulunulan hücreye geri dönmeden, keşfedilmemiş bir
+    hücreye ve bilinen çıkışa en az kaç hamle var."""
+
+    HARITA = {(2, 2): a('K', 'D', 'B'), (2, 3): a('G'), (1, 2): a('D', 'B')}
+
+    def test_gidilmemis_komsu_bir_hamle(self):
+        self.assertEqual(yon_bilgisi(self.HARITA, (2, 2), 'D', 5), {'kesif': 1, 'cikis': None})
+
+    def test_gezilmis_koldan_kesfedilmemis_yere_uzaklik(self):
+        # batıdaki (1,2) gezildi; onun batısındaki (0,2) hiç gidilmedi: 2 hamle
+        self.assertEqual(yon_bilgisi(self.HARITA, (2, 2), 'B', 5), {'kesif': 2, 'cikis': None})
+
+    def test_tamamen_gezilmis_kol_geri_donmeden_sayilmaz(self):
+        # kuzeydeki (2,3) çıkmaz; doğudaki kapıya ancak (2,2)'ye geri dönerek gidilir
+        self.assertEqual(yon_bilgisi(self.HARITA, (2, 2), 'K', 5), {'kesif': None, 'cikis': None})
+
+    def test_bilinen_cikisa_uzaklik(self):
+        harita = {(2, 2): a('K', 'D'), (3, 2): a('B', 'D'), (4, 2): a('B', 'D')}
+        self.assertEqual(yon_bilgisi(harita, (2, 2), 'D', 5), {'kesif': None, 'cikis': 3})
+        self.assertEqual(yon_bilgisi(harita, (4, 2), 'D', 5), {'kesif': None, 'cikis': 1})
 
 if __name__ == '__main__':
     unittest.main()

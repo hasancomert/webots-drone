@@ -36,49 +36,79 @@ class LLMCevabi:
     sayac: dict = None  # Ollama'nın token ve süre sayaçları (varsa)
 
 
-def sistem_mesaji(n, gerekce=False):
-    """Amaç ve elde olan bilgi anlatılır; algoritma kuralı verilmez, kararı model verir.
+ETIKETLER = ('ÇIKIŞ', 'YENİ', 'GEZİLDİ', 'ÇIKMAZ')
 
-    gerekce=False (varsayılan): model yalnız yönü yazar; CPU'da karar ~2,5 kat hızlanır.
-    gerekce=True: model önce yönü, sonra kısa bir Türkçe sebep yazar. Cevap biçiminde
-    kopyalanabilecek talimat cümlesi yok; küçük model onu gerekçe diye geri yazıyordu.
+
+def sistem_mesaji(n, gerekce=False):
+    """Amaç, elde olan bilgi ve etiketlerin anlamı anlatılır; seçenek elenmez, kararı model verir.
+
+    Model önce gitmek istediği yerin etiketini ("hedef"), sonra yönü yazar. qwen2.5:3b ile
+    kayıtlı 30 durumda denendi: yalnız yön istenince model çoğunlukla listedeki ilk yönü aldı
+    (30'da 11 doğru tür); önce etiket istenince 27 doğru. Etiket adı da önemliydi: "BOŞ"
+    (Türkçede "boş yol" olumlu da okunur) ile 22, "ÇIKMAZ" ile 27.
+    gerekce=True: yönden sonra kısa bir Türkçe sebep de istenir (ekranda gösterilir).
     """
     if gerekce:
-        bicim = ('Cevabını yalnız JSON olarak ver: {"yon": "...", "gerekce": "..."}. "yon" '
-                 'seçeneklerden biri olsun; "gerekce" bu yönü neden seçtiğini anlatan kısa bir '
-                 'cümle olsun. Yalnız Türkçe yaz.')
+        bicim = ('Cevabını yalnız JSON olarak ver: {"hedef": "...", "yon": "...", "gerekce": "..."}. Önce '
+                 '"hedef"e gitmek istediğin yerin etiketini (ÇIKIŞ, YENİ, GEZİLDİ ya da ÇIKMAZ), sonra "yon"a '
+                 'o etiketli seçeneğin yönünü, en son "gerekce"ye bu yönü neden seçtiğini anlatan kısa bir '
+                 'cümle yaz. Yalnız Türkçe yaz.')
     else:
-        bicim = 'Cevabını yalnız JSON olarak ver: {"yon": "..."} ("yon" seçeneklerden biri).'
+        bicim = ('Cevabını yalnız JSON olarak ver: {"hedef": "...", "yon": "..."}. Önce "hedef"e gitmek '
+                 'istediğin yerin etiketini (ÇIKIŞ, YENİ, GEZİLDİ ya da ÇIKMAZ), sonra "yon"a o etiketli '
+                 'seçeneğin yönünü yaz.')
     return (
-        f"Sen bir keşif drone'unun karar birimisin. {n}x{n} hücrelik bir labirentin içindesin "
-        "ve dış duvardaki tek ÇIKIŞI arıyorsun. İç duvarların yerini bilmiyorsun; yalnız "
-        "sensörlerinin bu hücrede gördüğünü ve kendi hafızanı biliyorsun. Her hücrede sana "
-        "gidebileceğin yönler verilir (duvarlar listede yoktur); hangisine gideceğine sen "
-        "karar verirsin. Amacın çıkışa olabildiğince az hamleyle ulaşmak.\n"
-        "Her seçenekte şunlar yazar: çıkış olup olmadığı, komşu hücreye kaç kez gidildiği, "
-        "o geçitten kaç kez geçtiğin, geldiğin yön olup olmadığı, koridorun ne kadar açık "
-        "olduğu ve o yönde dış duvara kaç hücre kaldığı.\n" + bicim
+        f"Sen bir keşif drone'unun karar birimisin. {n}x{n} hücrelik bir labirentin içindesin ve dış "
+        "duvardaki tek ÇIKIŞI arıyorsun. İç duvarların yerini bilmiyorsun; gezdiğin hücrelerden bir "
+        "harita çıkarıyorsun. Her hücrede gidebileceğin yönler etiketli verilir (duvarlar listede "
+        "yoktur); hangisine gideceğine sen karar verirsin. Amacın çıkışa olabildiğince az hamleyle "
+        "ulaşmak.\n"
+        "Etiketler: ÇIKIŞ = o taraf labirentin dışı. YENİ = hiç gidilmemiş hücre. GEZİLDİ = daha önce "
+        "gidildi ama o yolun ötesinde keşfedilmemiş yer var. ÇIKMAZ = o taraf tamamen gezildi, orada "
+        "keşfedilecek yer kalmadı.\n"
+        "Çıkış yalnız keşfedilmemiş yerlerde olabilir; ÇIKMAZ bir yola girmek hamle kaybettirir.\n" + bicim
     )
 
 
-def secenek_bilgisi(s):
-    """Bir seçenek için modele yazılan bilgi (ekranda da aynısı gösterilir)."""
+def etiket(s):
+    """Seçeneğin etiketi: haritadan (algi.durum_olustur ve guvenlik.yon_bilgisi) çıkar."""
     if s.get('cikis'):
-        return 'ÇIKIŞ! Bu taraf labirentin dışına açılıyor.'
-    gidis = 'hiç gidilmedi' if s['komsu_ziyaret'] == 0 else f"{s['komsu_ziyaret']} kez gidildi"
+        return 'ÇIKIŞ'
+    if s['komsu_ziyaret'] == 0:
+        return 'YENİ'
+    return 'ÇIKMAZ' if s.get('kesif') is None else 'GEZİLDİ'
+
+
+def secenek_bilgisi(s):
+    """Bir seçenek için modele yazılan satır."""
+    e = etiket(s)
+    if e == 'ÇIKIŞ':
+        return 'ÇIKIŞ: bu taraf labirentin dışına açılıyor'
+    if e == 'YENİ':
+        return 'YENİ: hiç gidilmemiş hücre'
     geldigi = ' (geldiğin yön)' if s.get('geldigi') else ''
-    return (f"komşu hücreye {gidis}, bu geçitten {s.get('gecis', 0)} kez geçtin{geldigi}, "
-            f"koridor {s['koridor_m']:.1f} m açık, dış duvara {s['dis_duvar']} hücre")
+    metin = f"{e}{geldigi}: {s['komsu_ziyaret']} kez gidildi, "
+    if e == 'ÇIKMAZ':
+        metin += 'o tarafta keşfedilmemiş yer kalmadı'
+    else:
+        metin += f"o yoldan {s['kesif']} hamlede keşfedilmemiş bir yere varılır"
+    if s.get('bilinen_cikis') is not None:
+        metin += f", o yoldan bilinen çıkışa {s['bilinen_cikis']} hamle"
+    return metin
 
 
 def secenek_ozeti(s):
     """Aynı bilginin ekrana sığan kısa hâli (model gerekçe yazmadığında gösterilir)."""
-    if s.get('cikis'):
+    e = etiket(s)
+    if e == 'ÇIKIŞ':
         return 'bu yön ÇIKIŞ'
-    gidis = 'hiç gidilmedi' if s['komsu_ziyaret'] == 0 else f"{s['komsu_ziyaret']} kez gidildi"
-    geldigi = ' (geldiği yön)' if s.get('geldigi') else ''
-    return (f"komşu {gidis} · geçit {s.get('gecis', 0)} kez{geldigi} · "
-            f"koridor {s['koridor_m']:.1f} m · dış duvara {s['dis_duvar']}")
+    if e == 'YENİ':
+        return 'YENİ · hiç gidilmedi'
+    parca = [e, f"{s['komsu_ziyaret']} kez gidildi" + (' (geldiği yön)' if s.get('geldigi') else '')]
+    parca.append('keşfedilecek yer yok' if e == 'ÇIKMAZ' else f"yeni yere {s['kesif']} hamle")
+    if s.get('bilinen_cikis') is not None:
+        parca.append(f"çıkışa {s['bilinen_cikis']} hamle")
+    return ' · '.join(parca)
 
 
 def kullanici_mesaji(durum):
@@ -90,8 +120,6 @@ def kullanici_mesaji(durum):
     ]
     for s in durum['secenekler']:
         satirlar.append(f"- {YON_JSON[s['yon']]}: {secenek_bilgisi(s)}")
-    if durum.get('son_hamleler'):
-        satirlar.append('Son hamleler: ' + ', '.join(YON_JSON[y] for y in durum['son_hamleler']))
     satirlar.append('Hangi yönü seçiyorsun?')
     return '\n'.join(satirlar)
 
@@ -138,7 +166,8 @@ class OllamaIstemcisi:
     def istek_govdesi(self, sistem, kullanici, izinli):
         # Ollama JSON şemasından dilbilgisi kurar: yön yalnız seçeneklerden biri olabilir,
         # gerekçe 100 karakterde kapanır (num_predict dolup JSON yarıda kesilmesin).
-        ozellik = {'yon': {'type': 'string', 'enum': [YON_JSON[y] for y in izinli]}}
+        ozellik = {'hedef': {'type': 'string', 'enum': list(ETIKETLER)},
+                   'yon': {'type': 'string', 'enum': [YON_JSON[y] for y in izinli]}}
         if self.gerekce:
             ozellik['gerekce'] = {'type': 'string', 'maxLength': 100}
         return {

@@ -41,3 +41,37 @@ def kesif_yonu(acik, hucre, n):
             if k:
                 return ilk[c] or k[0]
     raise RuntimeError('keşfedilecek kapı kalmadı: çıkışa yol yok')
+
+
+def yon_bilgisi(acik, hucre, yon, n):
+    """Bulunulan hücreden `yon`a çıkınca, bu hücreye geri dönmeden, bilinen geçitler üzerinden:
+    keşfedilmemiş bir hücreye ve bilinen bir çıkışa en az kaç hamle var (yoksa None).
+
+    İsteme giden bilgidir; seçenekleri elemez, kararı model verir. 'kesif' None ise o kol
+    tamamen gezilmiştir: oraya gidip bir şey bulmadan geri dönülür.
+    """
+    sonuc = {'kesif': None, 'cikis': None}
+    ilk = komsu(hucre, yon)
+    if not icinde_mi(ilk, n):
+        sonuc['cikis'] = 1
+        return sonuc
+    if ilk not in acik:
+        sonuc['kesif'] = 1
+        return sonuc
+    uzaklik = {ilk: 1}
+    kuyruk = deque([ilk])
+    while kuyruk:
+        c = kuyruk.popleft()
+        for y in YONLER:
+            if not acik[c].get(y):
+                continue
+            nb = komsu(c, y)
+            d = uzaklik[c] + 1
+            if not icinde_mi(nb, n):
+                sonuc['cikis'] = sonuc['cikis'] or d
+            elif nb not in acik:
+                sonuc['kesif'] = sonuc['kesif'] or d
+            elif nb != hucre and nb not in uzaklik:
+                uzaklik[nb] = d
+                kuyruk.append(nb)
+    return sonuc
