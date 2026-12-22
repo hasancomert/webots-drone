@@ -100,6 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\demo.ps1 -Model qwen2.5:3b
 | Turuncu "GÜVENLİK KATMANI · iki hücre arasında gidip geliyor" | Model geldiği yere geri dönmeyi seçti ve drone iki hücre arasında iki kez gidip geldi. Bir hamleyi güvenlik katmanı verdi, sonraki karar yine modelin. 3B modelde sık görülüyor ([Sonuçlar](#sonuçlar-gerçek-model)). |
 | Drone aynı birkaç hücre arasında uzun süre dolaşıyor | Model dört ya da altı hamlelik bir döngüye girdi. Gidip gelme koruması bunu yakalamıyor. 50 hamle dolunca güvenlik katmanı çıkışa götürür. Demo dünyasında bütün koşu, GPU'suz makinedeki karar süreleriyle canlı demoda yaklaşık 5 dakika sürer ([Sonuçlar](#sonuçlar-gerçek-model)). |
 | "Bu Python'da numpy yok" | `C:\webots-ws\venv\Scripts\python.exe -m pip install numpy` |
+| Webots açılırken "Giriş Noktası Bulunamadı … libssl-3-x64.dll" penceresi | Başka bir programın (ör. MySQL Shell) OpenSSL DLL'i PATH'te. Webots kendi `libssl-3-x64.dll`'ini getirmediği için onu yüklemeye çalışıyor. `demo.ps1` bu klasörleri yalnız kendi açtığı Webots için PATH'ten çıkarır. Pencere yine çıkarsa "Tamam" de; laptoptaki denemede Webots bundan sonra normal çalıştı. |
 | "Webots bulunamadı" | Betik Webots'u iki varsayılan kurulum klasöründe (`C:\Program Files\Webots`, `%LOCALAPPDATA%\Programs\Webots`), kurulum programının kayıt defterine yazdığı klasörde ve PATH'te arar. `webotsw.exe`, kurulum klasörünün altında `msys64\mingw64\bin` içindedir [8]. Bulunamazsa yolu ver, ör. `-Webots "C:\Webots\msys64\mingw64\bin\webotsw.exe"`. |
 | Drone kalkmıyor, Webots konsolunda Python hatası var | Webots > Tools > Preferences > Python command, venv'deki `python.exe` olmalı (Proje 1'deki ayar). |
 
@@ -234,7 +235,7 @@ GPU'suz bir makinede model ve Webots aynı CPU çekirdeklerini paylaşır. Geli�
 
 **Ölçüm ortamı:** geliştirme ortamı (Linux, 4 CPU çekirdeği, GPU yok), Ollama 0.40.24, `qwen2.5:3b` (3,1 milyar parametre, Q4_K_M nicemleme; `ollama show` çıktısı). Ayarlar: `temperature` 0,2, `seed` 0, süre sınırı 10 sn, cevap yalnız yön.
 
-**Laptopta hız testi** (Windows, RTX 4060, `tools/llm_hiz_testi.py`, 5 karar): modelin ilk yüklenmesi 9,7 sn, karar medyanı 0,20 sn, en kötü 0,50 sn; 5 cevabın 5'i geçerli. Bu, yukarıdaki CPU ölçümünden (medyan 3,0 sn) yaklaşık 15 kat hızlı; model büyük olasılıkla GPU'da çalıştı. Aşağıdaki 2B ve Webots koşuları laptopta tekrarlanmadı.
+**Laptopta hız testi** (Windows, RTX 4060, `tools/llm_hiz_testi.py`, 5 karar): modelin ilk yüklenmesi 9,7 sn, karar medyanı 0,20 sn, en kötü 0,50 sn; 5 cevabın 5'i geçerli. Bu, yukarıdaki CPU ölçümünden (medyan 3,0 sn) yaklaşık 15 kat hızlı; model büyük olasılıkla GPU'da çalıştı. Laptopta Webots'ta demo dünyasında bir `llm` koşusu yapıldı: 23 hamlede çıktı (59,5 sn), 18 kararı model, 4 hamleyi güvenlik katmanı verdi, 1 hamle otomatikti; kararlar ekranda 0,2 sn görünüyordu. Aynı dünyada buradaki CPU koşusu 55 hamle sürmüştü; model aynı ama cevaplar farklı. Aşağıdaki 2B değerlendirme laptopta tekrarlanmadı.
 
 ### 2B değerlendirme: 10 labirent, dört mod
 

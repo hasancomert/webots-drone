@@ -207,6 +207,26 @@ foreach ($ad in 'LABIRENT_CIK', 'LABIRENT_EKRAN', 'LABIRENT_SONUC', 'LABIRENT_ZA
     Remove-Item -Path "Env:\$ad" -ErrorAction SilentlyContinue
 }
 
+# Webots R2023b kendi libssl-3-x64.dll'ini getirmiyor; Qt bu dosyayı PATH'te arıyor. Başka bir
+# programın (ör. MySQL Shell) OpenSSL DLL'i PATH'teyse onu yüklüyor ve "giriş noktası
+# bulunamadı" hatası çıkıyor. O klasörler yalnız buradan açılan Webots için PATH'ten çıkarılır;
+# o zaman Qt Windows'un kendi TLS'ini (Schannel) kullanır. Sistem PATH'i değişmez.
+$yollar = @()
+foreach ($klasor in ($env:Path -split [System.IO.Path]::PathSeparator)) {
+    if (-not $klasor) { continue }
+    $openssl = $false
+    try {
+        $openssl = (Test-Path -LiteralPath ([System.IO.Path]::Combine($klasor, 'libssl-3-x64.dll'))) -or
+                   (Test-Path -LiteralPath ([System.IO.Path]::Combine($klasor, 'libcrypto-3-x64.dll')))
+    } catch { }
+    if ($openssl) {
+        Yaz "PATH'ten çıkarıldı (başka bir programın OpenSSL DLL'i var): $klasor" Yellow
+    } else {
+        $yollar += $klasor
+    }
+}
+$env:Path = $yollar -join [System.IO.Path]::PathSeparator
+
 Yaz "Webots açılıyor: $Dunya dünyası, mod $Mod, model $Model, süre sınırı $($env:LABIRENT_SURE) sn" Green
 # Webots belgesi webots.exe'nin kendi klasöründen çalıştırılmasını istiyor; webotsw.exe arka planda açılır
 Start-Process -FilePath $webotsYolu -WorkingDirectory (Split-Path -Parent $webotsYolu) `
