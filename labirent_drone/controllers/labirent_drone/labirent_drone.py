@@ -22,7 +22,7 @@ from controller import Supervisor
 from algi import acik_yonler, sensorden_yone
 from ayarlar import ayarlar
 from ekran import (YAZI_GRI, YAZI_KIRMIZI, YAZI_KOYU, YAZI_TURUNCU, YAZI_YESIL,
-                   Ekran, bitis_ozeti, karar_basligi, satir_bol, sayac_satirlari, sayi)
+                   Ekran, bitis_ozeti, hareket_eki, karar_basligi, satir_bol, sayac_satirlari, sayi)
 from karar import (YON_TR, ArkaPlanKarar, SahteLLM, istemci_olustur, kullanici_mesaji, secenek_ozeti,
                    sistem_mesaji)
 from labirent import hucre_bul, hucre_merkezi
@@ -344,7 +344,7 @@ class Drone:
             eski, yeni, yon = self.hareket
             if hafiza.bitti:
                 return f'Çıkış görünüyor: {YON_TR[yon]} yönünden dışarı'
-            yol = ' · seçilen yere gidiyor' if self.secim and self.secim.aciklama.startswith('Seçilen') else ''
+            yol = hareket_eki(self.secim.aciklama) if self.secim else ''
             return f'Hücre {hucre_metni(eski)} → {hucre_metni(yeni)} · {YON_TR[yon]}{yol}'
         if d == 'INIS':
             return 'Labirentten çıktı · iniş'

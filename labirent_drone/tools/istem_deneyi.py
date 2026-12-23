@@ -110,7 +110,7 @@ def durumlar(kayit_yolu, seedler, n, dongu, etiket, mod='llm', geri_donus=False)
     bulunan = []
     for seed in seedler:
         lab = L.Labirent(n, seed, dongu)
-        p = Pilot(n, lab.baslangic, 'llm', yol_takibi=False)
+        p = Pilot(n, lab.baslangic, 'llm', yol_takibi=False, gereksizi_ele=False)
         for r in [r for r in kayit if r['seed'] == seed]:
             adim = p.adim({y: lab.acik_mi(p.hafiza.hucre, y) for y in L.YONLER})
             if adim.sor:

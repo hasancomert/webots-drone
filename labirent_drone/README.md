@@ -2,24 +2,65 @@
 
 Webots'ta bir Crazyflie drone'u [4], iç duvarlarını bilmediği 5×5'lik bir labirente bırakılır ve çıkışı arar. Yol ayrımlarında hangi yöne gideceğine, bilgisayarda Ollama ile çalışan bir dil modeli (LLM) karar verir. Seçeneklere geldiği yön de dahildir.
 
-Kod üç durumda modele sormadan hareket eder (ekranda "Otomatik"):
+Tamamen gezilmiş bir kola açılan yön modele sorulmaz. O taraftaki bütün hücreler gezildi ve hiçbirinde çıkış yoktu, yani çıkış orada olamaz; bu yön duvar gibi elenir.
+
+Kod dört durumda modele sormadan hareket eder (ekranda "Otomatik"):
 
 - Çıkmaz sokakta tek yol var: drone geri döner.
+- Öbür yönlerin hepsi tamamen gezilmişse drone kalan tek yöne gider.
 - Çıkış göründüğünde drone dışarı çıkar.
 - Model daha önce gidilmiş (GEZİLDİ) bir yolu seçtiyse drone o yoldan en yakın keşfedilmemiş yere kadar gider; orada model yeniden sorulur.
 
-Bunların dışında kararı model verir. Güvenlik katmanı yalnız şu durumlarda devreye girer:
+Bunların dışında kararı model verir; her soruda en az iki yönün ötesinde keşfedilecek yer var. Güvenlik katmanı yalnız şu durumlarda devreye girer:
 
-- Duvarlar modele hiç sunulmaz.
+- Duvarlar ve tamamen gezilmiş kollar modele hiç sunulmaz.
 - Cevap geçersizse ya da süre sınırında gelmezse o hamleyi güvenlik katmanı seçer.
 - Drone aynı kapalı yolu üst üste iki kez gidiyorsa (2, 4 ya da 6 hamlelik döngü) bir sonraki hamleyi güvenlik katmanı seçer.
 - 2·n² hamlelik bütçe (5×5'te 50) dolarsa çıkışa kadar güvenlik katmanı sürer.
 
 ![Demo dünyasında modelin bir kararı](docs/ekran_llm.jpg)
 
-*Demo dünyası, `qwen2.5:3b`, son sürümle Webots koşusundan ekran görüntüsü (geliştirme ortamında, GPU'suz). 11. hamlede model (0,2) hücresinde GÜNEY'i seçti. Mavi satır modelin kararı ve süresi; altındaki satır, seçilen yönün istemdeki etiketi: YENİ, yani hiç gidilmemiş hücre. Zemindeki mavi çizgi bir kez, kırmızı çizgi iki kez geçilen koridor: drone (0,4) çıkmazına girip döndü. Drone'u turuncu halka gösterir; altındaki gri disk zemindeki yeridir.*
+*Demo dünyası, `qwen2.5:3b`, son sürümle Webots koşusundan ekran görüntüsü (geliştirme ortamında, GPU'suz). 11. hamlede model (0,2) hücresinde GÜNEY'i seçti. Mavi satır modelin kararı ve süresi; altındaki satır, seçilen yönün istemdeki etiketi: YENİ, yani hiç gidilmemiş hücre. Seçeneklerde KUZEY yok: (0,3)–(0,4) kolu tamamen gezildi, çıkış orada olamaz. Zemindeki mavi çizgi bir kez, kırmızı çizgi iki kez geçilen koridor: drone (0,4) çıkmazına bir kez girip döndü. Drone'u turuncu halka gösterir; altındaki gri disk zemindeki yeridir.*
 
-## Son sürüm: otomatik çıkış, yol takibi ve sınırlı hedef
+## Son sürüm: tamamen gezilmiş kollar sorulmuyor
+
+Yol takibi sürümüyle laptopta demo dünyası 17 hamle sürdü (46,2 sn; 12 kararı model verdi, 4 hamle otomatikti, 1 hamleyi güvenlik katmanı verdi). Aynı sürüm burada 15 hamle sürmüştü. Ekran görüntüsündeki sayaçlardan ve zemindeki çizgilerden hamle dizisini geri çıkardık: `KKBGGBKKGKGGGDGDG`. Buradaki dizi `KKBGGBKKGGGDGDG`; fark tek bir karar. Laptoptaki diziyi kodla yeniden oynattık:
+
+| Hamle | Hücre | Ne oldu |
+| --- | --- | --- |
+| 7–8 | (0,2) → (0,3) → (0,4) | Model kuzeydeki hiç gidilmemiş hücrelere gitti. (0,4) köşe hücre, batısı dış duvar; çıkış orada olabilirdi. Bu keşif yerindeydi. |
+| 9 | (0,4) → (0,3) | (0,4) çıkmaz çıktı, drone sormadan döndü. |
+| 10 | (0,3) → (0,4) | Seçenekler KUZEY (GEREKSİZ: bilinen çıkmaz) ve GÜNEY (GEZİLDİ). Model KUZEY'i seçti. Burada aynı istemle GÜNEY'i seçmişti. |
+| 11 | (0,4) → (0,3) | Çıkmazdan yine sormadan dönüş. |
+| 12 | (0,3) → (0,2) | K, G, K, G tekrarını döngü koruması yakaladı; drone'u güneye güvenlik katmanı gönderdi. |
+
+`temperature` 0 olsa da GPU'daki sayısal farklar bu cevabı değiştirdi. İstemde KUZEY için "GEREKSİZ: o taraf tamamen gezildi" yazıyordu; model yine seçti. Aynı sürüm 2B ölçümlerinde de 30 labirentin 3'ünde (seed 4, 22, 25) GEREKSİZ bir yönü bir kez seçmişti. Güvenlik katmanı da yalnız bu üç labirentte devreye girmişti, üçünde de GEREKSİZ seçimden iki hamle sonra (iki hücre arası gidip gelme).
+
+Bu sürümde değişen: **tamamen gezilmiş kola açılan yön modele sunulmuyor** (`guvenlik.gereksiz_mi`, `pilot.py`).
+
+- Tamamen gezilmiş kol: o yönden, bulunulan hücreye dönmeden, ne keşfedilmemiş bir yere ne de bilinen bir çıkışa varılamıyor. O taraftaki bütün hücreler gezildi ve hiçbirinde dışarı açılan bir taraf ölçülmedi, yani çıkış orada olamaz. İstemdeki GEREKSİZ etiketi tam bu durum.
+- Böyle bir yön duvar gibi elenir. Ekranda seçeneklerin sonunda "KUZEY tamamen gezildi, sorulmadı" yazar.
+- Elendikten sonra tek yön kalırsa drone sormadan oraya gider ("Otomatik"; durum satırında "öbür yollar tamamen gezildi"). Laptoptaki 10. hamle artık böyle: (0,3)'te KUZEY elenir, drone sormadan güneye gider.
+- Bu, Trémaux'nun elemesinden farklı. Trémaux işaret sayısına bakarak gidilmiş geçitleri de eler ve hiç gidilmemiş olanı öne koyar. Burada yalnız çıkışın olamayacağı yönler elenir. YENİ ile GEZİLDİ, iki YENİ ya da iki GEZİLDİ arasındaki seçim modelde kalır.
+- İstem değişmedi. `Pilot(..., gereksizi_ele=False)` eski davranışı verir; istem deneyi aracı kayıtlı koşuları böyle tekrar oynatır.
+
+| 2B değerlendirme | Ort. hamle, seed 1–10 | Ort. hamle, seed 11–30 | GEREKSİZ seçimi (30 labirent) | Güvenlik katmanı hamlesi (30 labirent) | Modelin kararı, seed 1–10 |
+| --- | --- | --- | --- | --- | --- |
+| `klasik` (yalnız Trémaux) | 23,0 | 25,4 | – | – | – |
+| Basit kural, LLM yok | 22,0 | 22,7 | – | – | – |
+| `llm`, yol takibi sürümü | 20,2 | 24,6 | 3 | 3 | 169 |
+| `llm`, son sürüm | **20,2** | **23,4** | 0 (sunulmuyor) | 0 | 119 |
+
+- **30 labirentin hepsinde bütçe dolmadan çıktı; ortalama 22,3 hamle.** Trémaux 24,6, basit kural 22,4, yol takibi sürümü 23,2.
+- **Ortalamanın düşmesinin çoğu şans.** 30 labirentin 21'inde hamle dizisi harfi harfine aynı kaldı. Elemenin doğrudan etkisi: seed 4, 22 ve 25'te GEREKSİZ seçim ortadan kalktı, üçünde de yol 2 hamle kısaldı. Öteki değişikliklerde model eşit etiketli iki seçenek arasında başka birini seçti. Bunların çoğunda istem değişmişti, çünkü listeden bir GEREKSİZ seçenek çıkmıştı; seed 19'da istem aynıydı ([ayrıntı](#son-sürüm-2b-ve-webots)). İyi gelenler: seed 6 (31'den 29'a), 17 (25'ten 13'e), 28 (35'ten 13'e). Kötü gelenler: seed 5 (31'den 35'e), 19 (23'ten 25'e), 30 (14'ten 24'e) ve yedek dünya (16'dan 18'e).
+- **Modele daha az soruluyor.** Seed 1–10'da modelin kararı 169'dan 119'a indi, otomatik hamle 32'den 83'e çıktı. Düşüş çoğunlukla koridorlardan: 53 "tek yön kaldı" hamlesinin 48'i iki açık taraflı bir hücredeydi. Geride tamamen gezilmiş bir kol kalan koridorda ilerlemek artık sorulmuyor. Düşen sorularda seçeneklerden biri kesin olarak işe yaramazdı.
+- **Modelin kalan zayıflığı geri dönüşte.** İki GEZİLDİ yön arasında uzak olanı seçebiliyor: geri dönüş kararlarının seed 1–10'da 7'sinin 1'inde, seed 11–30'da 14'ünün 5'inde. Uzaklık istemde yazıyor ama model karşılaştırmıyor. Bunu bu sürüm çözmüyor.
+- **Webots'ta demo dünyası yine 15 hamle**, yedek dünya 18 (yol takibi sürümüyle 16). Hamle dizileri 2B ile aynı; döngü ve bütçe koruması hiç devreye girmedi. Demo dünyasının iki koşusundan birinde bir karar 10 sn sınırını aştı ve o yönü güvenlik katmanı seçti (yedek); yol değişmedi. Demo dünyasında laptoptaki 10. hamlenin yerinde artık otomatik bir hamle var.
+- Son sürüm laptopta henüz denenmedi. GPU farkı yine bazı cevapları değiştirebilir, ama bilinen bir çıkmaza ikinci kez girmek artık modelin cevabına bağlı değil.
+
+Ayrıntılar: [Son sürüm: 2B ve Webots](#son-sürüm-2b-ve-webots).
+
+## Önceki sürüm: otomatik çıkış, yol takibi ve sınırlı hedef
 
 Etiketli istemle laptopta demo dünyası 23 hamle sürdü (en kısa yol 11). Ekran görüntüsündeki sayaçlardan ve zemindeki çizgilerden hamle dizisini geri çıkardık. Bunlarla uyumlu iki dizi var; ikisinde de aynı hatalar görülüyor:
 
@@ -48,7 +89,7 @@ Bu sürümde değişenler:
 | `hedef` şeması | Doğru tür (en yakın GEZİLDİ) | GEREKSİZ seçti |
 | --- | --- | --- |
 | Dört etiketten biri (önceki sürüm) | 21/46 | 10 |
-| Yalnız hücredeki etiketler (son sürüm) | 36/46 | 1 |
+| Yalnız hücredeki etiketler (bu sürümden beri) | 36/46 | 1 |
 
 Kalan 10 hatanın 9'unda model daha uzak bir GEZİLDİ yönü seçti: GEZİLDİ yönlerin uzaklığını karşılaştırmıyor. Üç örnekli (few-shot) bir istem de denendi; sınırlı şemadan iyi değildi ve eklenmedi. Bu deneme geçici bir betikle yapıldı, araçta yok.
 
@@ -58,20 +99,20 @@ Kalan 10 hatanın 9'unda model daha uzak bir GEZİLDİ yönü seçti: GEZİLDİ 
 | Basit kural, LLM yok (aşağıda) | 10/10 | 10/10 | 22,0 | 1,66 | – |
 | `llm`, eski istem | 10/10 | 0/10 | 64,6 | 5,00 | 226 |
 | `llm`, etiketli istem | 10/10 | 9/10 | 29,2 | 2,15 | 20 |
-| `llm`, son sürüm | 10/10 | 10/10 | **20,2** | 1,47 | 1 |
+| `llm`, yol takibi | 10/10 | 10/10 | 20,2 | 1,47 | 1 |
 
-Seed 11–30'da (20 labirent daha) sıralama değişti: basit kural 22,7, model 24,6, Trémaux 25,4 hamle ([ayrıntılar](#son-sürüm-2b-ve-webots)).
+Seed 11–30'da (20 labirent daha) sıralama değişti: basit kural 22,7, model 24,6, Trémaux 25,4 hamle ([ayrıntılar](#yol-takibi-sürümü-2b-ve-webots)).
 
-Webots'ta son sürümle demo dünyası 15 hamle sürdü (en kısa yol 11; etiketli istemle 17, eski istemle 55), yedek dünya 16 hamle (en kısa yol 12; 22 ve 44). İki dünyada da hamle dizisi 2B'dekiyle harfi harfine aynı ve güvenlik katmanı hiç devreye girmedi. Ayrıntılar: [Son sürüm: 2B ve Webots](#son-sürüm-2b-ve-webots).
+Webots'ta bu sürümle demo dünyası 15 hamle sürdü (en kısa yol 11; etiketli istemle 17, eski istemle 55), yedek dünya 16 hamle (en kısa yol 12; 22 ve 44). İki dünyada da hamle dizisi 2B'dekiyle harfi harfine aynı ve güvenlik katmanı hiç devreye girmedi. Ayrıntılar: [Yol takibi sürümü: 2B ve Webots](#yol-takibi-sürümü-2b-ve-webots).
 
 **Bu sayılar nasıl okunmalı:**
 
 - Çıkışa çıkma ve yol takibi kod. Modelin kararı artık esasen keşif sırası: birden çok YENİ yön varken hangisine gidileceği ve geri dönerken hangi GEZİLDİ yoldan gidileceği. 10 labirentteki 202 hamlenin 169'u modelin kararı, 32'si otomatik, 1'i güvenlik katmanının.
-- "Basit kural", son sürümle aynı otomatik hamleleri yapan ve modelin yerine "önce YENİ (sıra K, D, G, B), yoksa en yakın GEZİLDİ" diyen koddur. YENİ yönleri rastgele sırayla seçen aynı kural bu 10 labirentte ortalama 23,5 hamle yaptı; 500 denemenin %4'ünde ortalaması 20,2 ya da daha azdı. Yani modelin sırası bu labirentlerde rastgele seçimden iyi görünüyor, ama 10 labirent küçük bir örnek.
+- "Basit kural", bu sürümle aynı otomatik hamleleri yapan ve modelin yerine "önce YENİ (sıra K, D, G, B), yoksa en yakın GEZİLDİ" diyen koddur. YENİ yönleri rastgele sırayla seçen aynı kural bu 10 labirentte ortalama 23,5 hamle yaptı; 500 denemenin %4'ünde ortalaması 20,2 ya da daha azdı. Yani modelin sırası bu labirentlerde rastgele seçimden iyi görünüyor, ama 10 labirent küçük bir örnek.
 - **20 labirentte daha (seed 11–30) model ortalama 24,6 hamle yaptı:** Trémaux'dan az (25,4) ama basit kuraldan çok (22,7; YENİ sırası rastgele seçilince 21,8). 30 labirentin toplamında model 23,2, Trémaux 24,6, basit kural 22,4 hamle. Yani model Trémaux'dan biraz iyi, basit kuraldan biraz kötü; seed 1–10'daki üstünlük genele yayılmadı. 30 labirentin hepsinde bütçe dolmadan çıktı.
-- Son sürüm laptopta henüz denenmedi. `temperature` 0 olsa da GPU'daki sayısal farklar bazı cevapları değiştirebilir.
+- Bu sürüm laptopta 17 hamle sürdü (burada 15): model (0,3)'te bilinen bir çıkmaza yeniden girdi. Açıklama ve düzeltme: [Son sürüm](#son-sürüm-tamamen-gezilmiş-kollar-sorulmuyor).
 
-## Önceki sürüm: etiketli istem ve yeni görünüm
+## Daha önceki sürüm: etiketli istem ve yeni görünüm
 
 İlk gerçek model ölçümlerinde tam yetkili 3B model 10 labirentin hiçbirinde 50 hamlede çıkamadı. Model istemdeki sayıları (kaç kez gidildi, koridor kaç metre) karşılaştıramıyor, çoğunlukla listedeki ilk yönü alıyordu. Bu sürümde istem değişti:
 
@@ -99,7 +140,7 @@ Görünüm de değişti. Uzun gölgeler kalktı: ana ışık neredeyse tepeden g
 | --- | --- | --- |
 | Gerçek LLM ile tek bir koşu yok. | Ollama ve `qwen2.5:3b` ile hem 2B değerlendirmede (10 labirent) hem Webots'ta koşuldu. `qwen2.5:7b` ile kısa bir karşılaştırma yapıldı. Her kararın istemi, modelin ham cevabı ve süresi kayıtlı. | [Sonuçlar](#sonuçlar-gerçek-model), `sonuclar/` |
 | Trémaux yönleri eliyor, LLM yalnız eşit kalanlar arasından seçiyor; çıkış LLM'siz de garanti. | `llm` modunda her hücrede bütün açık yönler soruluyor. Trémaux yalnız hafıza tutuyor: ziyaret ve geçiş sayıları. Çıkış garantisini artık yalnız güvenlik katmanı veriyor. Eski davranış karşılaştırma için `llm-kisitli` adıyla duruyor. | `pilot.py`, `guvenlik.py` |
-| Demo labirentinde 15 hamlenin 12'si otomatik, LLM'e yalnız 3 kavşak kalıyor. | Yol ayrımlarında model soruluyor. Sormadan yapılan hamleler: çıkmaz sokaktan dönüş, çıkış görününce dışarı çıkış ve modelin seçtiği bilinen yolu sürdürme ([Son sürüm](#son-sürüm-otomatik-çıkış-yol-takibi-ve-sınırlı-hedef)). Son sürümle Webots demo koşusunda 15 hamlenin 12'sini model verdi; 3'ü otomatikti (2 çıkmazdan dönüş, 1 çıkış). 2B değerlendirmede 10 labirentteki 202 hamlenin 169'u (%84) modelin kararıydı. | [Webots](#webots-demo-dünyaları-gerçek-model) |
+| Demo labirentinde 15 hamlenin 12'si otomatik, LLM'e yalnız 3 kavşak kalıyor. | Yol ayrımlarında model soruluyor. Sormadan yapılan hamleler: çıkmaz sokaktan dönüş, öbür yönler tamamen gezilmişse kalan tek yöne gitme, çıkış görününce dışarı çıkış ve modelin seçtiği bilinen yolu sürdürme ([Son sürüm](#son-sürüm-tamamen-gezilmiş-kollar-sorulmuyor)). Son sürümle Webots demo koşusunda 15 hamlenin 11'inde model soruldu; 4'ü otomatikti (2 çıkmazdan dönüş, 1 tek yön, 1 çıkış). 2B değerlendirmede 10 labirentteki 202 hamlenin 119'u (%59) modelin kararıydı; yol takibi sürümünde 169'u (%84). Düşüş, tamamen gezilmiş kolların artık sorulmamasından: düşen sorularda seçeneklerden biri kesin olarak işe yaramazdı. | [Webots](#webots-demo-dünyaları-gerçek-model) |
 | İzinli yönleri Trémaux'ya değil modele bırakıp farkı ölçün. | Aynı 10 labirentte dört mod karşılaştırıldı: `klasik`, `llm-kisitli`, `llm`, `sahte`. | [Sonuçlar](#sonuçlar-gerçek-model) |
 | "sahte" mod elle yazılmış sezgisel kural. | Mod duruyor ama yalnız Ollama'sız test için. Tablolarda gerçek modelden ayrı satırda ve "LLM değil" diye işaretli. Ekranda da "Sahte LLM (test modu, gerçek model değil)" yazıyor. | [Modlar](#modlar) |
 | Ana README, yarışma şablonunun metni. | Kökteki README artık projeyi anlatıyor. Şablon metni `README_yarisma.md` dosyasına taşındı. | `../README.md` |
@@ -177,7 +218,7 @@ powershell -ExecutionPolicy Bypass -File .\demo.ps1 -Model qwen2.5:3b
 | Betik "Ollama'ya ulaşılamadı" diyor | Ollama uygulamasını aç ve betiği yeniden çalıştır. Demo Ollama'sız açılırsa klasik modda çalışır: ekranda "Klasik mod: Ollama'ya ulaşılamadı" yazar ve çıkış yine bulunur. |
 | Ekranda uzun süre "Model hazırlanıyor (Ollama)…" | Model belleğe yükleniyor. Controller en çok 180 sn bekler. Model yüklenmezse klasik moda geçer. |
 | Sık sık turuncu "YEDEK (güvenlik katmanı)" | Model süre sınırında cevap vermedi. Önce hız testine bak. Hız testi hızlıysa ama Webots açıkken kararlar yavaşsa `-Cekirdek` değerini düşür (ör. `-Cekirdek 2`). Ayrıntı: [CPU paylaşımı](#cpu-paylaşımı-webots-ve-ollama). |
-| Turuncu "GÜVENLİK KATMANI · iki hücre arasında gidip geliyor" ya da "aynı 4 (6) hamlelik döngüyü tekrarlıyor" | Drone aynı kapalı yolu üst üste iki kez gitti. Bir hamleyi güvenlik katmanı verdi, sonraki karar yine modelin. Son sürümle 2B değerlendirmede 30 labirentte 3 kez oldu; etiketli istemle ilk 10 labirentte 10 kez ([Sonuçlar](#sonuçlar-gerçek-model)). |
+| Turuncu "GÜVENLİK KATMANI · iki hücre arasında gidip geliyor" ya da "aynı 4 (6) hamlelik döngüyü tekrarlıyor" | Drone aynı kapalı yolu üst üste iki kez gitti. Bir hamleyi güvenlik katmanı verdi, sonraki karar yine modelin. Son sürümle 2B değerlendirmede 30 labirentin hiçbirinde olmadı. Yol takibi sürümüyle 3 kez olmuştu, üçü de model GEREKSİZ bir yöne girdikten sonra; etiketli istemle ilk 10 labirentte 10 kez ([Sonuçlar](#sonuçlar-gerçek-model)). |
 | Drone aynı birkaç hücre arasında uzun süre dolaşıyor | Model, döngü korumasının yakalamadığı bir yol izliyor (ör. üç hücre arasında, her seferinde biraz farklı). 50 hamle dolunca güvenlik katmanı çıkışa götürür. Etiketli istemle 10 labirentin 1'inde oldu (seed 3); son sürümle 30 labirentin hiçbirinde bütçe dolmadı. |
 | "Bu Python'da numpy yok" | `C:\webots-ws\venv\Scripts\python.exe -m pip install numpy` |
 | Webots açılırken "Giriş Noktası Bulunamadı … libssl-3-x64.dll" penceresi | Başka bir programın (ör. MySQL Shell) OpenSSL DLL'i PATH'te. Webots kendi `libssl-3-x64.dll`'ini getirmediği için onu yüklemeye çalışıyor. `demo.ps1` bu klasörleri yalnız kendi açtığı Webots için PATH'ten çıkarır. Pencere yine çıkarsa "Tamam" de; laptoptaki denemede Webots bundan sonra normal çalıştı. |
@@ -189,15 +230,15 @@ powershell -ExecutionPolicy Bypass -File .\demo.ps1 -Model qwen2.5:3b
 **Sol üst:**
 
 - Mod ve model, ör. "Kararları LLM veriyor · model: qwen2.5:3b".
-- O anki durum: hücre, "LLM düşünüyor… 2,4 sn", hareket. Drone modelin seçtiği bilinen yolu sürerken hareket satırının sonunda "seçilen yere gidiyor" yazar.
+- O anki durum: hücre, "LLM düşünüyor… 2,4 sn", hareket. Drone modelin seçtiği bilinen yolu sürerken hareket satırının sonunda "seçilen yere gidiyor", öbür yönler tamamen gezildiği için sormadan gidiyorsa "öbür yollar tamamen gezildi" yazar. Otomatik hamlede karar satırı değişmez, son model kararını göstermeye devam eder.
 - Son karar ve süresi. Renk kararın kaynağını gösterir: mavi LLM (`sahte` modda "Sahte LLM"), turuncu YEDEK ya da GÜVENLİK KATMANI, koyu gri Trémaux.
 - Kararın altında seçilen yönün istemdeki etiketi ve bilgisi yazar, ör. "Gördüğü: YENİ · hiç gidilmedi" ya da "Gördüğü: GEZİLDİ · 1 kez gidildi · yeni yere 2 hamle". `-Gerekce` açıksa modelin kendi gerekçesi tırnak içinde yazar.
-- Seçenekler, yani modele sorulan yönler.
+- Seçenekler, yani modele sorulan yönler. Tamamen gezilmiş bir kol elendiyse satırın sonunda yazar, ör. "Seçenekler: DOĞU, GÜNEY · KUZEY tamamen gezildi, sorulmadı".
 
 **Sağ üst:**
 
 - süre (çıkışta durur),
-- karar sayaçları: LLM, Yedek, Otomatik (çıkmazdan dönüş, çıkışa çıkma, yol takibi; `sahte` modda LLM yerine Sahte; `klasik` modda Trémaux ve Otomatik),
+- karar sayaçları: LLM, Yedek, Otomatik (çıkmazdan dönüş, öbür yönler tamamen gezilince kalan tek yöne gitme, çıkışa çıkma, yol takibi; `sahte` modda LLM yerine Sahte; `klasik` modda Trémaux ve Otomatik),
 - hamle sayısı ve gezilen hücre sayısı,
 - güvenlik katmanı hamle verdiyse turuncu "Güvenlik katmanı N".
 
@@ -217,7 +258,7 @@ Durum makinesi: KALKIŞ → ALGILA → (model sorulacaksa) DÜŞÜN → HAREKET 
 
 | Mod | Kim karar veriyor | Model ne zaman sorulur, seçenekler ne |
 | --- | --- | --- |
-| `llm` (varsayılan) | LLM; güvenlik katmanı yalnız hata, döngü ve bütçe için | En az iki açık yönü olan her hücrede; seçenekler bütün açık yönler, geldiği yön dahil. Sormadan yapılanlar: çıkmazdan dönüş, çıkış görününce dışarı çıkış, model GEZİLDİ bir yön seçtiyse o yoldan en yakın keşfedilmemiş yere kadar gitme. |
+| `llm` (varsayılan) | LLM; güvenlik katmanı yalnız hata, döngü ve bütçe için | En az iki yönün ötesinde keşfedilecek yer ya da bilinen çıkış olan her hücrede; seçenekler bu yönler, geldiği yön dahil. Tamamen gezilmiş kollar sorulmaz. Sormadan yapılanlar: çıkmazdan dönüş, öbür yönler tamamen gezilmişse kalan tek yöne gitme, çıkış görününce dışarı çıkış, model GEZİLDİ bir yön seçtiyse o yoldan en yakın keşfedilmemiş yere kadar gitme. |
 | `llm-kisitli` | LLM, Trémaux'nun izin verdiği yönler arasından | Yalnız Trémaux birden fazla yöne izin verdiğinde. Geri bildirimdeki eski davranış; karşılaştırma için duruyor. |
 | `klasik` | Trémaux | Hiç sorulmaz. Birden fazla izinli yön varsa sıradaki ilki seçilir (kuzey, doğu, güney, batı). |
 | `sahte` | Elle yazılmış bir kural. **LLM değildir.** | `llm` ile aynı akış. Yalnız Ollama'sız test içindir. |
@@ -228,7 +269,7 @@ Webots'tan bağımsız karar kodu `pilot.py` içinde. Controller ve 2B değerlen
 
 ### Güvenlik katmanı
 
-`guvenlik.py`, bilinen geçitler üzerinde genişlik öncelikli arama yapar. Önce bilinen bir çıkış kapısını, yoksa en yakın keşfedilmemiş kapıyı arar. Sonra drone'un oraya giden ilk adımını döndürür. Bu katman yalnız dört durumda devreye girer:
+`guvenlik.py`, bilinen geçitler üzerinde genişlik öncelikli arama yapar. Önce bilinen bir çıkış kapısını, yoksa en yakın keşfedilmemiş kapıyı arar. Sonra drone'un oraya giden ilk adımını döndürür. Bu katman yalnız beş durumda devreye girer:
 
 | Durum | Ekranda |
 | --- | --- |
@@ -236,16 +277,19 @@ Webots'tan bağımsız karar kodu `pilot.py` içinde. Controller ve 2B değerlen
 | Son hamleler aynı kapalı yolu üst üste iki kez tekrarlıyor: 2 hamle (K, G, K, G), 4 hamle (bir kareyi iki kez dönmek) ya da 6 hamle | turuncu "GÜVENLİK KATMANI" |
 | Hamle sayısı bütçeyi (2·n²) doldurdu; çıkışa kadar model sorulmaz | turuncu "GÜVENLİK KATMANI" |
 | Duvar yönleri | Modele hiç sunulmaz. |
+| Tamamen gezilmiş kol (istemde GEREKSİZ) | Modele sunulmaz; seçenekler satırında "… tamamen gezildi, sorulmadı" yazar. Tek yön kalırsa drone sormadan oraya gider (Otomatik). |
 
 Kapalı yol, başladığı hücreye dönen yoldur (kuzey sayısı güneye, doğu sayısı batıya eşit). Aynı diziyi tekrarlasa da kapalı olmayan yol (D, K, D, K merdiveni) yeni hücrelere gittiği için döngü sayılmaz.
 
-Aynı dosyadaki `yon_bilgisi`, istemdeki etiketleri bulur: bir yönden, bulunulan hücreye geri dönmeden, keşfedilmemiş bir yere ve bilinen bir çıkışa en az kaç hamle olduğu. Bu bilgi yalnız isteme yazılır, seçenek elemez.
+Aynı dosyadaki `yon_bilgisi`, istemdeki etiketleri bulur: bir yönden, bulunulan hücreye geri dönmeden, keşfedilmemiş bir yere ve bilinen bir çıkışa en az kaç hamle olduğu. Bu bilgi isteme yazılır.
+
+`gereksiz_mi` aynı aramayla tamamen gezilmiş kolu bulur. Bir yönden, bulunulan hücreye dönmeden, ne keşfedilmemiş bir yere ne de bilinen bir çıkışa varılamıyorsa o taraftaki bütün hücreler gezilmiştir ve hiçbirinin ölçülen bir tarafı dışarı açılmıyordur. Çıkış orada olamaz; bu yön duvar gibi elenir (`yararli_yonler`). Bütün yönler böyle çıkarsa hiçbiri elenmez; tutarlı bir haritada bu olmaz. Bu, ölçümlerin doğru olduğunu varsayar: bir duvar yanlış ölçülürse yanlış bir yön elenebilir. Bütün Webots koşularında hamle dizisi 2B ile aynı çıktı, yani ölçümler labirentle uyuştu.
 
 `yon_rotasi` yol takibinin yolunu bulur. Model GEZİLDİ bir yönü seçince, o yönden ve bulunulan hücreye dönmeden en yakın keşfedilmemiş yere giden en kısa yolu döndürür. Drone bu yolu sormadan gider; yolun sonunda model yeniden sorulur. Sensör yol üzerinde beklenmeyen bir duvar ölçerse yol bırakılır ve model sorulur.
 
 ### LLM'e giden istem
 
-İstem amacı, drone'un bildiklerini ve etiketlerin anlamını anlatır. Hiçbir yönü elemez, kararı modele bırakır. Bir ipucu cümlesi var: "Çıkış yalnız keşfedilmemiş yerlerde olabilir; GEREKSİZ bir yola girmek hamle kaybettirir." Bu bir algoritma kuralı değil ama modele hangi etiketin kötü olduğunu söylüyor.
+İstem amacı, drone'un bildiklerini ve etiketlerin anlamını anlatır. İstem yön elemez; hangi yönlerin sorulacağını pilot belirler: duvarlar ve tamamen gezilmiş kollar listede yoktur. Sistem mesajında GEREKSİZ etiketinin tanımı duruyor, çünkü önceki sürümlerde bu seçenekler de soruluyordu ve istem deneyleri bu metinle yapıldı. Son sürümde GEREKSİZ bir seçenek ancak bütün yönler tamamen gezilmiş görünürse sorulur; tutarlı bir haritada bu olmaz. Bir ipucu cümlesi var: "Çıkış yalnız keşfedilmemiş yerlerde olabilir; GEREKSİZ bir yola girmek hamle kaybettirir." Bu bir algoritma kuralı değil ama modele hangi etiketin kötü olduğunu söylüyor.
 
 - **Sistem mesajı** (5×5 labirent için, `karar.py` içindeki metnin aynısı):
 
@@ -266,13 +310,13 @@ Seçenekler:
 Hangi yönü seçiyorsun?
 ```
 
-Modelin cevabı `{"hedef": "YENİ", "yon": "BATI"}` oldu (etiketli istemle 2,5 sn; son sürümde aynı cevap, 3,1 sn). Eski istemle aynı hücrede cevap `{"yon": "GUNEY"}` olmuştu: batı hiç gidilmemişken geldiği yöne dönmüştü. Eski istemin tam metni git geçmişinde (`controllers/labirent_drone/karar.py`, commit `71720ba`).
+Modelin cevabı `{"hedef": "YENİ", "yon": "BATI"}` oldu (etiketli istemle 2,5 sn; yol takibi sürümünde 3,1 sn; son sürümde aynı cevap, 2,5 sn). Eski istemle aynı hücrede cevap `{"yon": "GUNEY"}` olmuştu: batı hiç gidilmemişken geldiği yöne dönmüştü. Eski istemin tam metni git geçmişinde (`controllers/labirent_drone/karar.py`, commit `71720ba`).
 
 Bulunulan hücrede dışarı açılan bir taraf varsa o seçenek "ÇIKIŞ: bu taraf labirentin dışına açılıyor" diye yazar.
 
-- **Cevap:** `{"hedef": "...", "yon": "..."}`. Ollama'nın `format` alanı bir JSON şeması alır [2]. `hedef` yalnız o hücrenin seçeneklerinde geçen etiketlerden biri, `yon` yalnız sorulan yönlerden biri olabilir; cevap ayrıca denetlenir. Drone'un gideceği yönü `yon` belirler. `hedef`, modele önce ne aradığını yazdırmak için var. Etiketli istemin ilk sürümünde `hedef` dört etiketten biri olabiliyordu; model hücrede olmayan "YENİ"yi yazıp GEREKSİZ bir yöne gidebiliyordu ([Son sürüm](#son-sürüm-otomatik-çıkış-yol-takibi-ve-sınırlı-hedef)).
+- **Cevap:** `{"hedef": "...", "yon": "..."}`. Ollama'nın `format` alanı bir JSON şeması alır [2]. `hedef` yalnız o hücrenin seçeneklerinde geçen etiketlerden biri, `yon` yalnız sorulan yönlerden biri olabilir; cevap ayrıca denetlenir. Drone'un gideceği yönü `yon` belirler. `hedef`, modele önce ne aradığını yazdırmak için var. Etiketli istemin ilk sürümünde `hedef` dört etiketten biri olabiliyordu; model hücrede olmayan "YENİ"yi yazıp GEREKSİZ bir yöne gidebiliyordu ([Önceki sürüm](#önceki-sürüm-otomatik-çıkış-yol-takibi-ve-sınırlı-hedef)).
 - **Gerekçe:** `-Gerekce` (ya da `LABIRENT_GEREKCE=1`) ile şema `{"hedef": "...", "yon": "...", "gerekce": "..."}` olur. Gerekçe 100 karakterle sınırlıdır, böylece JSON yarıda kesilmez. Varsayılanda gerekçe istenmez; nedeni [Gözlemler](#gözlemler) bölümünde.
-- **Tekrar üretilebilirlik:** `temperature` 0 ve `seed` 0 (son sürümden önce `temperature` 0,2). Aynı istemde aynı cevap beklenir; GPU'lu bir makinede sayısal farklar yine de bazı cevapları değiştirebilir. Etiketli istemde ölçüm olmadığı için Webots'ta da aynı durumda aynı istem gider; demo ve yedek dünyada Webots'taki hamle dizisi 2B ile aynı çıktı. Eski istemde koridor uzunluğu sensörden geldiği için yollar ayrılabiliyordu ([Gözlemler](#gözlemler)).
+- **Tekrar üretilebilirlik:** `temperature` 0 ve `seed` 0 (yol takibi sürümünden önce `temperature` 0,2). Aynı istemde aynı cevap beklenir; GPU'lu bir makinede sayısal farklar yine de bazı cevapları değiştirebilir. Laptopta bunu gördük: yol takibi sürümüyle demo dünyasının (0,3) hücresinde model burada GÜNEY'i, laptopta KUZEY'i seçti ([Son sürüm](#son-sürüm-tamamen-gezilmiş-kollar-sorulmuyor)). Etiketli istemde ölçüm olmadığı için Webots'ta da aynı durumda aynı istem gider; demo ve yedek dünyada Webots'taki hamle dizisi 2B ile aynı çıktı. Eski istemde koridor uzunluğu sensörden geldiği için yollar ayrılabiliyordu ([Gözlemler](#gözlemler)).
 - **Arka planda istek:** İstek ayrı bir thread'de gider. Canlı demoda drone düşünürken havada bekler, simülasyon akar. Toplu koşuda (`LABIRENT_DURAKLAT=1`) simülasyon cevabı bekler.
 - **Bırakılan istek:** HTTP sınırı, karar sınırından 1 sn uzun. Süre aşılıp yedeğe geçilince istek kısa sürede kapanır ve Ollama onu bırakır. İlk sürümde bu sınır 60 sn'ydi. Bırakılan istekler Ollama'yı meşgul ediyor, sonraki kararlar kuyrukta bekleyip zincirleme geç kalıyordu.
 - **Isınma:** `demo.ps1` modeli boş mesajlı bir istekle belleğe yükler. Ollama belgesine göre `messages` boşsa model belleğe yüklenir [2]. `keep_alive` 30 dk'ya ayarlanır (varsayılanı 5 dk [2]). Controller da kalkışta modeli 1 token'lık bir istekle ısıtır.
@@ -320,15 +364,72 @@ GPU'suz bir makinede model ve Webots aynı CPU çekirdeklerini paylaşır. Geli�
 
 ## Sonuçlar (gerçek model)
 
-**Ölçüm ortamı:** geliştirme ortamı (Linux, 4 CPU çekirdeği, GPU yok), Ollama 0.40.24, `qwen2.5:3b` (3,1 milyar parametre, Q4_K_M nicemleme; `ollama show` çıktısı). Ayarlar: `temperature` 0,2 (son sürümde 0), `seed` 0, süre sınırı 10 sn. Eski istemde cevap yalnız yöndü; etiketli istemde önce hedef etiketi, sonra yön.
+**Ölçüm ortamı:** geliştirme ortamı (Linux, 4 CPU çekirdeği, GPU yok), Ollama 0.40.24, `qwen2.5:3b` (3,1 milyar parametre, Q4_K_M nicemleme; `ollama show` çıktısı). Ayarlar: `temperature` 0,2 (yol takibi sürümünden beri 0), `seed` 0, süre sınırı 10 sn. Eski istemde cevap yalnız yöndü; etiketli istemde önce hedef etiketi, sonra yön. Son sürümün seed 1–10 ölçümü bir kapsayıcıda yapıldı; seed 11–30 ve Webots ölçümleri o kapsayıcı yeniden başladıktan sonra. Yeniden başlama seed 11–30 koşusunu 17. labirentten sonra kesti ve koşu baştan tekrarlandı. Seed 11–17'nin 112 kararı iki koşuda harfi harfine aynı yolu verdi ama ikincisinde daha yavaştı (medyan 2,47 yerine 3,47 sn). Nedenini bilmiyoruz.
 
-**Laptopta hız testi** (Windows, RTX 4060, `tools/llm_hiz_testi.py`, 5 karar): modelin ilk yüklenmesi 9,7 sn, karar medyanı 0,20 sn, en kötü 0,50 sn; 5 cevabın 5'i geçerli. Bu, yukarıdaki CPU ölçümünden (medyan 3,0 sn) yaklaşık 15 kat hızlı; model büyük olasılıkla GPU'da çalıştı. Laptopta Webots'ta demo dünyasında eski istemle bir `llm` koşusu yapıldı: 23 hamlede çıktı (59,5 sn), 18 kararı model, 4 hamleyi güvenlik katmanı verdi, 1 hamle otomatikti; kararlar ekranda 0,2 sn görünüyordu. Aynı dünyada buradaki CPU koşusu 55 hamle sürmüştü; model aynı ama cevaplar farklı. Etiketli istemle laptopta demo dünyası 23 hamle sürdü (60,7 sn; 16 kararı model, 2 hamleyi güvenlik katmanı verdi, 5 hamle otomatikti); aynı sürüm burada 17 hamle sürmüştü. Son sürüm laptopta henüz denenmedi. 2B değerlendirmeler laptopta tekrarlanmadı.
+**Laptopta hız testi** (Windows, RTX 4060, `tools/llm_hiz_testi.py`, 5 karar): modelin ilk yüklenmesi 9,7 sn, karar medyanı 0,20 sn, en kötü 0,50 sn; 5 cevabın 5'i geçerli. Bu, yukarıdaki CPU ölçümünden (medyan 3,0 sn) yaklaşık 15 kat hızlı; model büyük olasılıkla GPU'da çalıştı. Laptopta Webots'ta demo dünyasında eski istemle bir `llm` koşusu yapıldı: 23 hamlede çıktı (59,5 sn), 18 kararı model, 4 hamleyi güvenlik katmanı verdi, 1 hamle otomatikti; kararlar ekranda 0,2 sn görünüyordu. Aynı dünyada buradaki CPU koşusu 55 hamle sürmüştü; model aynı ama cevaplar farklı. Etiketli istemle laptopta demo dünyası 23 hamle sürdü (60,7 sn; 16 kararı model, 2 hamleyi güvenlik katmanı verdi, 5 hamle otomatikti); aynı sürüm burada 17 hamle sürmüştü. Yol takibi sürümüyle laptopta 17 hamle sürdü (46,2 sn; 12 kararı model, 1 hamleyi güvenlik katmanı verdi, 4 hamle otomatikti); burada 15 hamle sürmüştü ([Son sürüm](#son-sürüm-tamamen-gezilmiş-kollar-sorulmuyor)). Son sürüm laptopta henüz denenmedi. 2B değerlendirmeler laptopta tekrarlanmadı.
 
 ### Son sürüm: 2B ve Webots
 
-Aynı 10 labirent ve iki demo dünyası; `temperature` 0, `seed` 0, süre sınırı 10 sn. `klasik` ve etiketli istem sütunları önceki ölçümlerden. "Basit kural" sütunu LLM'siz koddan: son sürümle aynı otomatik hamleler, modelin yerine "önce YENİ (sıra K, D, G, B), yoksa en yakın GEZİLDİ".
+Aynı 30 labirent ve iki demo dünyası; `temperature` 0, `seed` 0. Seed 1–10 ve demo dünyalarında süre sınırı 10 sn. Seed 11–30'da, yol takibi sürümünün koşusuyla aynı olsun diye 30 sn; 295 kararın en yavaşı 7,4 sn sürdü, yani 10 sn sınırıyla da sonuç aynı olurdu. `klasik`, basit kural ve yol takibi sütunları aşağıdaki ölçümlerden. Basit kural tamamen gezilmiş bir yönü hiç seçmediği için onun sonucu bu sürümle değişmez.
 
-| Seed | En kısa yol | `klasik` | Basit kural | `llm`, etiketli istem | `llm`, son sürüm |
+| Seed | En kısa yol | `klasik` | Basit kural | `llm`, yol takibi | `llm`, son sürüm | Ne değişti (ilk farklı karar) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 19 | 19 | 19 | 21 | 21 | aynı dizi |
+| 2 | 8 | 16 | 16 | 16 | 16 | aynı dizi |
+| 3 | 10 | 34 | 38 | 18 | 18 | aynı dizi |
+| 4 | 11 | 23 | 21 | 23 | 21 | (3,4)'teki GEREKSİZ seçim artık yok |
+| 5 | 17 | 37 | 33 | 31 | 35 | (0,3)'te eşit uzaklıktaki iki GEZİLDİ'den öbürü |
+| 6 | 19 | 33 | 29 | 31 | 29 | (3,1)'de iki YENİ'den öbürü |
+| 7 | 13 | 17 | 15 | 13 | 13 | aynı dizi |
+| 8 | 10 | 10 | 10 | 10 | 10 | aynı dizi |
+| 9 | 18 | 18 | 18 | 18 | 18 | aynı dizi |
+| 10 | 17 | 23 | 21 | 21 | 21 | aynı dizi |
+| **Ortalama (1–10)** | 14,2 | 23,0 | 22,0 | 20,2 | **20,2** | |
+| demo (121) | 11 | 15 | 15 | 15 | 15 | aynı dizi |
+| yedek (123) | 12 | 18 | 16 | 16 | 18 | (0,3)'te iki GEZİLDİ'den uzak olanı (4 hamle; öbürü 2) |
+
+Yolun ayrıldığı dört labirentte de ilk farklı karar, yol takibi sürümünde GEREKSİZ bir seçeneğin de sorulduğu bir hücrede. Seed 4'te model o seçeneği seçmişti; öbürlerinde liste kısalınca model eşit etiketli seçenekler arasında başka birini seçti.
+
+| `llm` kararları, seed 1–10 | Yol takibi | Son sürüm |
+| --- | --- | --- |
+| Hamle: LLM + otomatik + güvenlik katmanı | 169 + 32 + 1 | 119 + 83 + 0 |
+| Otomatik hamleler | 13 çıkmazdan dönüş, 10 çıkış, 9 yol takibi | 13 çıkmazdan dönüş, 53 tek yön kaldı, 10 çıkış, 7 yol takibi |
+| Geldiği yön seçenekteyken geri döndü | 4/166 (%2) | 3/100 (%3) |
+| Listedeki ilk yönü seçti (rastgele seçimde beklenen) | %49 (%45) | %58 (%45) |
+| Birden çok YENİ varken listedeki ilk YENİ'yi seçti (rastgele seçimde beklenen) | 38/43 (%49) | 39/43 (%49) |
+| Başka seçenek varken GEREKSİZ yönü seçti | 1/169 | 0 (sorulmuyor) |
+| `hedef` ile seçilen yönün etiketi farklı | 1/169 | 0/119 |
+| Güvenlik katmanı: döngü + bütçe (hamle) | 1 + 0 | 0 + 0 |
+| Karar süresi, medyan (en kötü) | 2,93 sn (5,13) | 2,69 sn (5,04) |
+| İstem / cevap, medyan token | 453 / 18 | 453 / 18 |
+
+- İki demo dünyası dahil 142 LLM cevabının hepsi geçerliydi ve süre sınırında geldi.
+- 53 "tek yön kaldı" hamlesinin 48'i iki açık taraflı bir hücredeydi, yani koridordaydı. 45'inde drone hiç gidilmemiş bir hücreye ilerledi; geride tamamen gezilmiş bir kol kalmıştı. Yol takibi sürümünde bu sorular da soruluyordu ve model bu tür bir soruda GEREKSİZ yönü 10 labirentte bir kez seçmişti (seed 4).
+- İlk seçeneği seçme oranı soruların bileşimine bağlı, sürümler arasında doğrudan karşılaştırılamaz. Sıra eğilimi en açık, etiketleri eşit seçeneklerde görülüyor: birden çok YENİ varken model 43 kararın 39'unda listedeki ilk YENİ'yi seçti.
+- `sahte` mod da aynı otomatik hamleleri ve elemeyi kullanıyor. Ortalaması 25,0'dan 23,2 hamleye indi. Seed 3'te kural GEREKSİZ bir yönü seçmişti; o yön artık sorulmuyor (38'den 36'ya). Seed 2 (30'dan 16'ya), 6 (23'ten 21'e) ve yedek dünyada (16'dan 12'ye) kural GEREKSİZ seçmemişti. Oradaki fark eşitlik bozmada kullanılan rastgele sayılardan: kural her soruda her seçenek için bir sayı çekiyor, daha az soru sorulunca sonraki eşitlikler başka sayılarla bozuluyor.
+
+**Seed 11–30 (20 labirent daha).**
+
+| Seed 11–30, 20 labirent | Çıkış | 50 hamle dolmadan çıktı | Ort. hamle | En kısa yolun katı |
+| --- | --- | --- | --- | --- |
+| `klasik` (yalnız Trémaux) | 20/20 | 20/20 | 25,4 | 1,93 |
+| Basit kural, YENİ sırası K, D, G, B | 20/20 | 20/20 | 22,7 | 1,71 |
+| `llm`, yol takibi | 20/20 | 20/20 | 24,6 | 1,83 |
+| `llm`, son sürüm | 20/20 | 20/20 | 23,4 | 1,74 |
+
+- Yol takibi sürümüne göre 14 labirentte hamle dizisi harfi harfine aynı, 4'ünde kısa, 2'sinde uzun. Seed 22 ve 25'te model GEREKSİZ bir yönü seçmişti; o yön artık sorulmuyor ve ikisinde de yol 2 hamle kısaldı (27'den 25'e, 39'dan 37'ye). Seed 17, 28 ve 30'da ilk farklı karar, GEREKSİZ bir seçeneğin listeden çıktığı hücrede: model iki YENİ'den öbürünü seçti. Sonuç seed 17'de 25'ten 13'e, 28'de 35'ten 13'e indi, 30'da 14'ten 24'e çıktı.
+- Seed 19'da (0,4) hücresinde istem iki sürümde harfi harfine aynıydı: iki GEZİLDİ yön, doğuda keşfedilmemiş yere 6, güneyde 5 hamle. Yol takibi sürümü güneyi, son sürüm doğuyu seçti; yol 23 yerine 25 hamle sürdü. Ayarlar aynıydı (`temperature` 0, `seed` 0). Nedenini ölçmedik. Bir tahmin: Ollama, önceki istekle ortak başlangıcı önbellekten (KV cache) kullanıyor; istemin ne kadarının yeniden hesaplandığı önceki isteğe bağlı ve bu, kayan noktalı sonucu çok az değiştirebilir.
+- Model 20 labirentin 9'unda Trémaux'dan az, 5'inde çok hamle yaptı (6'sında eşit). Basit kuraldan 2'sinde az, 8'inde çok hamle yaptı (10'unda eşit).
+- 295 kararın türleri: YENİ bir yön varken 281 kararın hepsinde YENİ seçildi. Geri dönüşte 14 kararın 9'unda en yakın GEZİLDİ, 5'inde daha uzak bir GEZİLDİ seçildi. Birden çok YENİ varken 82 kararın 72'sinde listedeki ilk YENİ seçildi. Güvenlik katmanı hiç devreye girmedi; otomatik hamleler 28 çıkmazdan dönüş, 82 tek yön kaldı, 20 çıkış, 42 yol takibi.
+- Karar süresi medyanı 3,20 sn, en kötüsü 7,38 sn.
+
+Dosyalar: `sonuclar/2b_qwen2.5-3b_eleme.csv` ve `sonuclar/2b_qwen2.5-3b_eleme_kararlar.jsonl` (seed 1–10, 121, 123; `llm` ve `sahte`); `sonuclar/2b_qwen2.5-3b_eleme_11-30.csv` ve `sonuclar/2b_qwen2.5-3b_eleme_11-30_kararlar.jsonl` (seed 11–30; `llm`). Webots: `sonuclar/webots_qwen2.5-3b_eleme/`.
+
+### Yol takibi sürümü: 2B ve Webots
+
+Aynı 10 labirent ve iki demo dünyası; `temperature` 0, `seed` 0, süre sınırı 10 sn. `klasik` ve etiketli istem sütunları önceki ölçümlerden. "Basit kural" sütunu LLM'siz koddan: yol takibi sürümüyle aynı otomatik hamleler, modelin yerine "önce YENİ (sıra K, D, G, B), yoksa en yakın GEZİLDİ".
+
+| Seed | En kısa yol | `klasik` | Basit kural | `llm`, etiketli istem | `llm`, yol takibi |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 19 | 19 | 19 | 27 | 21 |
 | 2 | 8 | 16 | 16 | 16 | 16 |
@@ -344,7 +445,7 @@ Aynı 10 labirent ve iki demo dünyası; `temperature` 0, `seed` 0, süre sını
 | demo (121) | 11 | 15 | 15 | 17 | 15 |
 | yedek (123) | 12 | 18 | 16 | 22 | 16 |
 
-| `llm` kararları, seed 1–10 | Etiketli istem | Son sürüm |
+| `llm` kararları, seed 1–10 | Etiketli istem | Yol takibi |
 | --- | --- | --- |
 | Hamle: LLM + otomatik + güvenlik katmanı | 246 + 26 + 20 | 169 + 32 + 1 |
 | Otomatik hamleler | 26 çıkmazdan dönüş | 13 çıkmazdan dönüş, 10 çıkış, 9 yol takibi |
@@ -357,7 +458,7 @@ Aynı 10 labirent ve iki demo dünyası; `temperature` 0, `seed` 0, süre sını
 | İstem / cevap, medyan token | 459 / 18 | 453 / 18 |
 
 - İki demo labirenti dahil 194 LLM cevabının hepsi geçerliydi ve süre sınırında geldi.
-- Seed 3'te etiketli istemle bütçe dolmuştu (60 hamle); son sürümle 18 hamle. Seed 4'te son sürüm etiketli istemden 2 hamle uzun sürdü.
+- Seed 3'te etiketli istemle bütçe dolmuştu (60 hamle); yol takibi sürümüyle 18 hamle. Seed 4'te yol takibi sürümü etiketli istemden 2 hamle uzun sürdü.
 - Karar süresinin medyanı 2,39'dan 2,93 sn'ye çıktı. Nedenini incelemedik; istem ve cevap uzunluğu aynı.
 - `sahte` mod da aynı otomatik hamleleri kullanıyor. Ortalaması 25,8'den 25,0 hamleye indi; yalnız seed 1 değişti (41'den 33'e).
 
@@ -368,7 +469,7 @@ Aynı 10 labirent ve iki demo dünyası; `temperature` 0, `seed` 0, süre sını
 | `klasik` (yalnız Trémaux) | 20/20 | 20/20 | 25,4 | 1,93 |
 | Basit kural, YENİ sırası K, D, G, B | 20/20 | 20/20 | 22,7 | 1,71 |
 | Basit kural, YENİ sırası rastgele (labirent başına 20 deneme) | 20/20 | 20/20 | 21,8 | 1,64 |
-| `llm`, son sürüm | 20/20 | 20/20 | 24,6 | 1,83 |
+| `llm`, yol takibi | 20/20 | 20/20 | 24,6 | 1,83 |
 
 - Model 20 labirentin 9'unda Trémaux'dan az, 6'sında çok hamle yaptı. Basit kuraldan 3'ünde az, 11'inde çok hamle yaptı.
 - 389 kararın türleri: YENİ bir yön varken 367 kararın hepsinde YENİ seçildi. Geri dönüşte 22 kararın 16'sında en yakın GEZİLDİ, 4'ünde daha uzak bir GEZİLDİ, 2'sinde GEREKSİZ seçildi. Güvenlik katmanı 2 kez devreye girdi (iki hücre arası gidip gelme).
@@ -427,7 +528,7 @@ Kayıtlı durumlarda, aynı araçla (`temperature` 0, `seed` 0):
 
 Bu deneyler küçük ve sonuçları karışık. Etiketler belirgin fark yarattı. "Önce hedef" biçiminin katkısı belirsiz: ilk 30 durumda yalnız yön daha iyi, zor 40 durumda önce hedef daha iyi. Tam 10 labirentlik koşu yalnız "önce hedef" biçimiyle yapıldı. Araç çıktısı: `sonuclar/istem_gelistirme/istem_deneyi.txt`.
 
-Bu tablo aracın düzeltilmeden önceki hâliyle üretildi. Araç istemin kendi kopyasını kullanıyordu. O kopyada GEZİLDİ tanımında "ya da bilinen çıkış" yoktu (bütün durumlarda), bilinen çıkışa giden yol da "o yoldan None hamlede" diye yazılıyordu. İkinci sütundaki 40 durumun 4'ünde bilinen bir çıkış vardı; ilk sütunda yoktu. Araç artık istemi `karar.py`'den alıyor ve bunu `tests/test_istem_deneyi.py` denetliyor. [Son sürüm](#son-sürüm-otomatik-çıkış-yol-takibi-ve-sınırlı-hedef) bölümündeki deney düzeltilmiş araçla yapıldı.
+Bu tablo aracın düzeltilmeden önceki hâliyle üretildi. Araç istemin kendi kopyasını kullanıyordu. O kopyada GEZİLDİ tanımında "ya da bilinen çıkış" yoktu (bütün durumlarda), bilinen çıkışa giden yol da "o yoldan None hamlede" diye yazılıyordu. İkinci sütundaki 40 durumun 4'ünde bilinen bir çıkış vardı; ilk sütunda yoktu. Araç artık istemi `karar.py`'den alıyor ve bunu `tests/test_istem_deneyi.py` denetliyor. [Yol takibi sürümü](#önceki-sürüm-otomatik-çıkış-yol-takibi-ve-sınırlı-hedef) bölümündeki deney düzeltilmiş araçla yapıldı.
 
 Dosyalar: `sonuclar/2b_qwen2.5-3b_etiketli.csv` ve `sonuclar/2b_qwen2.5-3b_etiketli_kararlar.jsonl`.
 
@@ -454,26 +555,31 @@ Koşular `tools/toplu_kosu.py` ile görüntüsüz Webots'ta yapıldı, `LABIRENT
 
 | Dünya | Mod | Sonuç | Hamle (en kısa yol) | LLM | Güvenlik: gidip gelme + bütçe | Otomatik | Uçuş | LLM karar süresi: medyan (en az–en çok) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| demo (seed 121) | `llm`, son sürüm | çıktı | 15 (11) | 12 | 0 + 0 | 3 | 47,3 sn | 3,46 sn (2,95–6,62) |
+| demo (seed 121) | `llm`, son sürüm | çıktı | 15 (11) | 10 (+1 yedek) | 0 + 0 | 4 | 40,2 sn | 3,79 sn (3,34–6,75) |
+| demo (seed 121) | `llm`, yol takibi | çıktı | 15 (11) | 12 | 0 + 0 | 3 | 47,3 sn | 3,46 sn (2,95–6,62) |
 | demo (seed 121) | `llm`, etiketli istem | çıktı | 17 (11) | 13 | 1 + 0 | 3 | 46,9 sn | 3,22 sn (2,92–6,13) |
 | demo (seed 121) | `llm`, eski istem | çıktı | 55 (11) | 45 | 3 + 5 | 2 | 125,9 sn | 3,86 sn (3,10–6,95) |
 | demo (seed 121) | `llm-kisitli` | çıktı | 11 (11) | 3 | 0 | 8 | 28,8 sn | 3,40 sn (3,27–3,46) |
 | demo (seed 121) | `klasik` | çıktı | 15 (11) | – (Trémaux 3) | – | 12 | 37,6 sn | – |
-| yedek (seed 123) | `llm`, son sürüm | çıktı | 16 (12) | 13 | 0 + 0 | 3 | 39,8 sn | 3,53 sn (3,27–4,30) |
+| yedek (seed 123) | `llm`, son sürüm | çıktı | 18 (12) | 12 | 0 + 0 | 6 | 44,2 sn | 3,50 sn (3,12–4,21) |
+| yedek (seed 123) | `llm`, yol takibi | çıktı | 16 (12) | 13 | 0 + 0 | 3 | 39,8 sn | 3,53 sn (3,27–4,30) |
 | yedek (seed 123) | `llm`, etiketli istem | çıktı | 22 (12) | 18 | 2 + 0 | 2 | 53,1 sn | 3,41 sn (2,63–3,87) |
 | yedek (seed 123) | `llm`, eski istem | çıktı | 44 (12) | 31 | 7 + 0 | 6 | 101,6 sn | 3,56 sn (2,59–4,67) |
 | yedek (seed 123) | `llm-kisitli` | çıktı | 12 (12) | 3 | 0 | 9 | 31,0 sn | 2,99 sn (2,65–3,18) |
 | yedek (seed 123) | `klasik` | çıktı | 18 (12) | – (Trémaux 4) | – | 14 | 44,2 sn | – |
 
-- **Son sürümle iki dünyada da güvenlik katmanı hiç devreye girmedi.** Hamle dizileri 2B değerlendirmedekiyle harfi harfine aynı (demo: `KKBGGBKKGGGDGDG`, yedek: `KDKBBGGBKKGGGGDG`). Otomatik hamleler her dünyada iki çıkmazdan dönüş ve bir çıkıştı; yol takibi bu iki dünyada hiç gerekmedi. Demo dünyasında etiketli istemden farkı tek bir karar: (0,3) hücresinde model artık GEREKSİZ kuzeye (bilinen çıkmaz) değil güneye gitti.
+- **Son sürümle iki dünyada da hamle dizisi 2B değerlendirmedekiyle harfi harfine aynı** (demo: `KKBGGBKKGGGDGDG`, yedek: `KDKBBGGBKKGDGBGGDG`). Döngü ve bütçe koruması hiç devreye girmedi. Demo dünyasında (0,3) hücresindeki hamle artık otomatik: kuzey tamamen gezildiği için sorulmadı. Laptopta model tam bu hücrede bilinen çıkmaza yeniden girmişti.
+- Demo dünyasında (1,3) hücresindeki karar 10 sn sınırını aştı. O hamleyi güvenlik katmanı seçti (yedek) ve 2B'deki modelle aynı yönü, hiç gidilmemiş güneyi seçti; yol değişmedi. Nedenini incelemedik. Aynı koşuyu ekran görüntüsü için bir kez daha yaptık: yine 15 hamle ve aynı dizi; 11 kararın hepsi sınırın içinde geldi (medyan 4,20 sn), uçuş 37,6 sn.
+- Yedek dünyada son sürüm 18 hamle sürdü, yol takibi sürümü 16. (0,3)'te model iki GEZİLDİ yönden uzak olanı seçti (keşfedilmemiş yere 4 hamle, öbürü 2).
+- **Yol takibi sürümüyle de iki dünyada güvenlik katmanı hiç devreye girmedi.** Hamle dizileri 2B değerlendirmedekiyle harfi harfine aynı (demo: `KKBGGBKKGGGDGDG`, yedek: `KDKBBGGBKKGGGGDG`). Otomatik hamleler her dünyada iki çıkmazdan dönüş ve bir çıkıştı; yol takibi bu iki dünyada hiç gerekmedi. Demo dünyasında etiketli istemden farkı tek bir karar: (0,3) hücresinde model artık GEREKSİZ kuzeye (bilinen çıkmaz) değil güneye gitti.
 - **Etiketli istemle iki dünyada da model bütçe dolmadan çıktı.** Hamle dizileri 2B değerlendirmedekiyle harfi harfine aynı (demo: `KKBGGBKKGKGGGDGDG`). Güvenlik katmanının hamleleri iki hücre arası gidip gelmeden geldi.
-- Yedek hiç olmadı: eski istemle 82, etiketli istemle 31, son sürümle 25 LLM kararının hepsi 10 sn içinde geçerli geldi.
+- Eski istemle 82, etiketli istemle 31, yol takibi sürümüyle 25 LLM kararının hepsi 10 sn içinde geçerli geldi. Son sürümle 23 kararın 22'si; biri sınırı aştı (yukarıda).
 - **Eski istemle demo dünyasında model 50 hamlede çıkışa varamadı.** Bütçenin son 25 hamlesinde üç hücrelik bir koridorda gidip geldi (G, G, K, K tekrarı). O zamanki gidip gelme koruması yalnız iki hücre arasındaki gidip gelmeyi (K, G, K, G) yakalıyordu, bu dört hamlelik tekrarı yakalamadı (koruma sonra genişletildi). Bütçe dolunca çıkışa güvenlik katmanı götürdü.
 - Eski istemle yedek dünyada model 44 hamlede çıktı. 7 hamleyi gidip gelme koruması verdi. Son hamlede çıkış seçenekler arasındaydı ve model onu seçti.
 - `llm-kisitli` iki dünyada da en kısa yoldan çıktı. Modelin üç kararı da Trémaux'nun eşit bıraktığı yönler arasındaydı.
-- Canlı demoda drone düşünürken havada bekler, yani izleyicinin gördüğü süre uçuş ile düşünmenin toplamıdır. Bu makinedeki karar süreleriyle demo dünyasındaki `llm` koşusu son sürümle yaklaşık 1,5 dakika sürer: 47,3 sn uçuş ve 44,5 sn düşünme (etiketli istemle 46,9 ve 44,7 sn; eski istemle 125,9 ve 178,2 sn). Laptopta etiketli istemle kararlar ekranda 0,3 sn görünüyordu ve 23 hamlelik koşu 60,7 sn sürdü.
+- Canlı demoda drone düşünürken havada bekler, yani izleyicinin gördüğü süre uçuş ile düşünmenin toplamıdır. Bu makinedeki karar süreleriyle demo dünyasındaki `llm` koşusu son sürümle yaklaşık 1,5 dakika sürer: 40,2 sn uçuş ve 52,1 sn düşünme (yol takibi sürümüyle 47,3 ve 44,5 sn; etiketli istemle 46,9 ve 44,7 sn; eski istemle 125,9 ve 178,2 sn). Düşünme süresine sınırı aşan 10 sn'lik karar da dahil. Uçuştaki fark hamlelerden değil: hamleler iki koşuda da 33,5 sn sürdü, fark ilk algılamaya kadar geçen sürede (5,8 sn'ye 13,0 sn). Laptopta etiketli istemle kararlar ekranda 0,3 sn görünüyordu ve 23 hamlelik koşu 60,7 sn sürdü.
 
-Dosyalar: `sonuclar/webots_qwen2.5-3b_yol_takibi/` (son sürüm), `sonuclar/webots_qwen2.5-3b_etiketli/` (etiketli istem) ve `sonuclar/webots_qwen2.5-3b/` (eski istem); özet CSV ve her koşunun bütün kararlarını içeren JSON.
+Dosyalar: `sonuclar/webots_qwen2.5-3b_eleme/` (son sürüm; `ikinci_kosu/` ekran görüntüsü için yapılan tekrar), `sonuclar/webots_qwen2.5-3b_yol_takibi/` (yol takibi), `sonuclar/webots_qwen2.5-3b_etiketli/` (etiketli istem) ve `sonuclar/webots_qwen2.5-3b/` (eski istem); özet CSV ve her koşunun bütün kararlarını içeren JSON.
 
 ### Webots kabul koşusu
 
@@ -515,22 +621,22 @@ Dosyalar: `sonuclar/model_kiyas/`. Tablodaki `klasik` ve 3B'nin seed 1 değerler
 
 ### Gözlemler
 
-- **Eski istemle model çoğu zaman geldiği yere dönüyordu.** `llm` modunda geldiği yön seçenekler arasındayken model 379 kararın 225'inde (%59) geri döndü. Hiç gidilmemiş bir komşu varken 190 kararın 109'unda daha önce gidilmiş bir komşuyu seçti. İki bilgi de istemde yazıyordu ("geldiğin yön", "hiç gidilmedi"). Gidip gelme koruması bu yüzden eklendi. Etiketli istemle geri dönme oranı %9, son sürümle %2 (166 kararın 4'ü).
-- **Listedeki ilk seçeneğe eğilim.** Model 382 kararın 239'unda (%63) listedeki ilk seçeneği seçti. Seçim rastgele olsaydı beklenen oran %45'ti (her kararda 1/seçenek sayısı, kararlar üzerinden ortalama). Seçenekler hep kuzey, doğu, güney, batı sırasıyla yazılıyor. Etiketli istemle oran %46, rastgele seçimde beklenen %44; son sürümle %49, beklenen %45: eğilim görünmüyor. Sırayı karıştırmayı denemedik.
+- **Eski istemle model çoğu zaman geldiği yere dönüyordu.** `llm` modunda geldiği yön seçenekler arasındayken model 379 kararın 225'inde (%59) geri döndü. Hiç gidilmemiş bir komşu varken 190 kararın 109'unda daha önce gidilmiş bir komşuyu seçti. İki bilgi de istemde yazıyordu ("geldiğin yön", "hiç gidilmedi"). Gidip gelme koruması bu yüzden eklendi. Etiketli istemle geri dönme oranı %9, yol takibi sürümüyle %2 (166 kararın 4'ü), son sürümle %3 (100 kararın 3'ü).
+- **Listedeki ilk seçeneğe eğilim.** Model 382 kararın 239'unda (%63) listedeki ilk seçeneği seçti. Seçim rastgele olsaydı beklenen oran %45'ti (her kararda 1/seçenek sayısı, kararlar üzerinden ortalama). Seçenekler hep kuzey, doğu, güney, batı sırasıyla yazılıyor. Etiketli istemle oran %46 (beklenen %44), yol takibi sürümüyle %49 (%45), son sürümle %58 (%45). Bu oranlar soruların bileşimine bağlı olduğu için sürümler arasında doğrudan karşılaştırılamaz. Eğilim en açık, etiketleri eşit seçeneklerde görülüyor: birden çok YENİ yön varken model listedeki ilk YENİ'yi son sürümle 43 kararın 39'unda, yol takibi sürümüyle 38'inde seçti (rastgele seçimde beklenen %49). Sırayı karıştırmayı denemedik.
 - **`llm-kisitli` neredeyse `klasik` kadar iyi, çünkü işi Trémaux yapıyor.** Trémaux yönleri elediği için modelin seçimi sonucu az etkiliyor: 24,8 hamle, Trémaux'da 23,0. Model 10 labirentte yalnız 51 kez soruldu. Geri bildirimdeki tespit ("çıkış LLM'siz de garanti") ölçümde de görülüyor.
-- **Cevaplar hep geçerli.** Ollama'nın JSON şeması desteği [2] sayesinde eski istemle 433, etiketli istemle 2B'de 246, son sürümle 2B'de 194 cevabın hepsi sorulan yönlerden biriydi.
+- **Cevaplar hep geçerli.** Ollama'nın JSON şeması desteği [2] sayesinde eski istemle 433, etiketli istemle 2B'de 246, yol takibi sürümüyle 2B'de 194 (seed 11–30'da 389), son sürümle 2B'de 142 (seed 11–30'da 295) cevabın hepsi sorulan yönlerden biriydi.
 - **Gerekçe istemek kararı yavaşlatıyor, gerekçeler de işe yaramıyordu.** İlk sürümde model yönün yanında 12 kelimelik bir gerekçe de yazıyordu. Aynı 10 durumda gerekçelerin 2'si talimatı aynen kopyaladı ("en fazla 12 kelimelik Türkçe tek cümle"), 2'si seçilen yönle çelişti. Yalnız yön istemek medyan karar süresini 4,75 sn'den 2,5 sn'ye indirdi. Bütün cevaplar `sonuclar/gerekce_denemesi.md` dosyasında.
 - **Webots ile aynı CPU.** GPU'suz makinede Webots ve Ollama aynı çekirdekleri paylaşınca kararlar süre sınırına takıldı. Ayrıntı: [CPU paylaşımı](#cpu-paylaşımı-webots-ve-ollama).
-- **Döngü koruması 4 ve 6 hamlelik tekrarlara genişletildi.** Eski istemle 2B koşularda 10 labirentin 8'inde, ilk 50 hamle içinde aynı dört ya da altı hamlelik kapalı dizinin üst üste tekrar edildiği görülmüştü (ör. G, G, K, K, G, G, K, K). Koruma artık 2, 4 ve 6 hamlelik kapalı tekrarları yakalıyor. Etiketli istemle 10 labirentte 10 kez, son sürümle 1 kez devreye girdi. Yakalamadığı dolaşmalar var: seed 3'te üç hücre arasında, her seferinde biraz farklı gidip geldi.
+- **Döngü koruması 4 ve 6 hamlelik tekrarlara genişletildi.** Eski istemle 2B koşularda 10 labirentin 8'inde, ilk 50 hamle içinde aynı dört ya da altı hamlelik kapalı dizinin üst üste tekrar edildiği görülmüştü (ör. G, G, K, K, G, G, K, K). Koruma artık 2, 4 ve 6 hamlelik kapalı tekrarları yakalıyor. Etiketli istemle 10 labirentte 10 kez, yol takibi sürümüyle 30 labirentte 3 kez devreye girdi, son sürümle hiç. Yakalamadığı dolaşmalar var: seed 3'te üç hücre arasında, her seferinde biraz farklı gidip geldi.
 - **Eski istemle aynı labirentte 2B ve Webots farklı yollar.** 3B model demo dünyasından 2B değerlendirmede 39, Webots'ta 55 hamlede çıktı; yedek dünyada bu sayılar 56 ve 44. Model iki ortamda ilk kez farklı cevap verdiğinde (demo dünyasında 3., yedek dünyada 23. soruda) iki istem arasındaki tek fark geldiği yönün koridoruydu: 2B'de "0.9 m", Webots'ta "0.8 m". Webots koşularının istemlerinde geldiği yönün koridoru 324 satırın 187'sinde 2B'dekinden kısa yazıldı, hiç uzun yazılmadı; öteki yönlerin 444 satırının hepsi 2B ile aynıydı. Muhtemel neden, drone'un hücre merkezinde değil 5 cm'lik varış toleransı içinde, geldiği tarafta durması. Yani istemdeki tek bir rakam modelin cevabını değiştirebiliyor. Ollama'nın iki ortamda farklı iş parçacığı sayısıyla (3 ve 4) çalışmasının da payı olabilir; bunu ayrıca ölçmedik. `klasik` modda kararlar koridor uzunluğuna bağlı olmadığı için iki ortamın yolları aynı ([Webots kabul koşusu](#webots-kabul-koşusu)). Etiketli istemde koridor uzunluğu yok; demo ve yedek dünyada 2B ile Webots'un yolu aynı çıktı.
 
 ## Varsayımlar ve dürüstlük notları
 
 - **Drone neyi biliyor?** Labirentin dış boyutunu (5×5), hücre boyunu (0,6 m), GPS konumunu ve kendi yönünü. İç duvarları bilmez, sensörleriyle bulur. Gezdiği hücrelerin açık taraflarını hafızada tutar; istemdeki etiketler bu basit ızgara haritasından çıkar. SLAM ya da kamerayla görme yok.
-- **LLM ne iddia ediyor?** Drone'u Trémaux'dan hızlı yapmak iddiasında değil. Kararları model veriyor ve sonucu ölçülüyor. Eski istemle 3B model Trémaux'dan belirgin biçimde kötüydü (64,6'ya 23,0 hamle), etiketli istemle de kötüydü (29,2). Son sürümle 30 labirentte Trémaux'dan biraz az hamle yaptı (23,2'ye 24,6) ama LLM'siz basit bir kuraldan biraz fazla (22,4). Seed 1–10'da 20,2 hamleyle ikisinden de iyiydi, seed 11–30'da değildi ([Son sürüm](#son-sürüm-otomatik-çıkış-yol-takibi-ve-sınırlı-hedef)).
-- **Zekânın bir kısmı kodda.** Etiketleri kod hesaplıyor: bilinen harita üzerinde genişlik öncelikli arama. Son sürümde kod ayrıca çıkış görününce drone'u dışarı çıkarıyor, model bilinen bir yolu seçince o yolu sonuna kadar sürüyor ve `hedef` alanını hücredeki etiketlerle sınırlıyor. "Önce YENİ, yoksa en yakın GEZİLDİ" diyen basit bir kural, aynı otomatik hamlelerle 30 labirentte ortalama 22,4 hamle yaptı, model 23,2. Modelin elinde kalan karar keşif sırası: hangi YENİ yöne gidileceği ve geri dönerken hangi GEZİLDİ yoldan gidileceği. Seçenek elenmiyor; model GEREKSİZ bir yönü hâlâ seçebiliyor (son sürümde 169 kararın 1'inde seçti). Bu sıralama koda yazılmadı; model onu istemdeki tanımlardan ve ipucu cümlesinden çıkarıyor.
-- **Ölçüm ortamı laptop değil.** Gerçek model ölçümleri geliştirme ortamında yapıldı: Linux, 4 CPU çekirdeği, GPU yok. Laptopta (RTX 4060) hız testi (karar medyanı 0,20 sn) ve demo dünyasında iki `llm` koşusu yapıldı: eski istemle 23 hamle, etiketli istemle 23 hamle. Etiketli istemle aynı dünya burada 17 hamle sürmüştü; aynı `seed` ile bile GPU'daki sayısal farklar bazı cevapları değiştirdi. Son sürüm ve 2B değerlendirmeler laptopta denenmedi.
-- **`demo.ps1` laptopta iki kez sonuna kadar gitti.** Geliştirme ortamında PowerShell yok, betik orada yalnız statik olarak denetlendi. Laptoptaki ilk çalıştırmada Webots'u bulamadı, çünkü Webots `C:\Webots` klasörüne kurulmuştu; kayıt defterinden arama bu yüzden eklendi. İkinci çalıştırmada Webots açılırken MySQL Shell'in OpenSSL DLL'i bir hata penceresi çıkardı, sonra demo eski istemle sonuna kadar gitti (23 hamle). Üçüncü çalıştırma (etiketli istem) iki düzeltmeden sonraydı: betik `-Webots` verilmeden Webots'u buldu ve demo sonuna kadar gitti. Bu çalıştırmada DLL penceresinin çıkıp çıkmadığını bilmiyoruz.
+- **LLM ne iddia ediyor?** Drone'u Trémaux'dan hızlı yapmak iddiasında değil. Kararları model veriyor ve sonucu ölçülüyor. Eski istemle 3B model Trémaux'dan belirgin biçimde kötüydü (64,6'ya 23,0 hamle), etiketli istemle de kötüydü (29,2). Son sürümle 30 labirentte Trémaux'dan az hamle yaptı (22,3'e 24,6) ve LLM'siz basit bir kuralla neredeyse aynı (22,4). Seed 1–10'da 20,2 hamleyle ikisinden de iyiydi; seed 11–30'da Trémaux'dan iyi, basit kuraldan kötüydü (23,4'e 22,7). Yol takibi sürümüne göre düşüşün çoğu şans ([Son sürüm](#son-sürüm-tamamen-gezilmiş-kollar-sorulmuyor)).
+- **Zekânın bir kısmı kodda.** Etiketleri kod hesaplıyor: bilinen harita üzerinde genişlik öncelikli arama. Son sürümde kod ayrıca çıkış görününce drone'u dışarı çıkarıyor, model bilinen bir yolu seçince o yolu sonuna kadar sürüyor, `hedef` alanını hücredeki etiketlerle sınırlıyor ve tamamen gezilmiş kolları hiç sormuyor. "Önce YENİ, yoksa en yakın GEZİLDİ" diyen basit bir kural, aynı otomatik hamlelerle 30 labirentte ortalama 22,4 hamle yaptı, model 22,3. Modelin elinde kalan karar keşif sırası: hangi YENİ yöne gidileceği ve geri dönerken hangi GEZİLDİ yoldan gidileceği. Yalnız çıkışın olamayacağı yönler eleniyor: model GEREKSİZ bir yönü artık seçemiyor ama iki GEZİLDİ yönden uzak olanı seçebiliyor. YENİ'yi GEZİLDİ'ye tercih etmek koda yazılmadı; model onu istemdeki tanımlardan ve ipucu cümlesinden çıkarıyor.
+- **Ölçüm ortamı laptop değil.** Gerçek model ölçümleri geliştirme ortamında yapıldı: Linux, 4 CPU çekirdeği, GPU yok. Laptopta (RTX 4060) hız testi (karar medyanı 0,20 sn) ve demo dünyasında üç `llm` koşusu yapıldı: eski istemle 23 hamle, etiketli istemle 23, yol takibi sürümüyle 17. Aynı dünya burada etiketli istemle 17, yol takibi sürümüyle 15 hamle sürmüştü; aynı `seed` ile, `temperature` 0 iken bile GPU'daki sayısal farklar bazı cevapları değiştirdi. Son sürüm ve 2B değerlendirmeler laptopta denenmedi.
+- **`demo.ps1` laptopta denendi.** Geliştirme ortamında PowerShell yok, betik orada yalnız statik olarak denetlendi. Laptoptaki ilk çalıştırmada Webots'u bulamadı, çünkü Webots `C:\Webots` klasörüne kurulmuştu; kayıt defterinden arama bu yüzden eklendi. İkinci çalıştırmada Webots açılırken MySQL Shell'in OpenSSL DLL'i bir hata penceresi çıkardı, sonra demo eski istemle sonuna kadar gitti (23 hamle). Üçüncü çalıştırma (etiketli istem) iki düzeltmeden sonraydı: betik `-Webots` verilmeden Webots'u buldu ve demo sonuna kadar gitti. Bu çalıştırmada DLL penceresinin çıkıp çıkmadığını bilmiyoruz. Yol takibi sürümüyle yapılan laptop koşusu da sonuna kadar gitti (17 hamle).
 - **Kamera açısı:** Kamera, zemin görüntünün tamamını kaplayacak şekilde ayarlı. Görüntüyü fareyle döndürürsen arka plan görünür ve yazılar okunması zor bir zemine düşebilir. Reload World kamerayı da geri getirir.
 
 ## Testler
@@ -541,15 +647,15 @@ Dosyalar: `sonuclar/model_kiyas/`. Tablodaki `klasik` ve 3B'nin seed 1 değerler
 python -m unittest discover -s tests
 ```
 
-197 birim testi var. Webots ve Ollama gerekmez; Ollama istemcisi, testin açtığı küçük bir HTTP sunucusuyla denenir.
+210 birim testi var. Webots ve Ollama gerekmez; Ollama istemcisi, testin açtığı küçük bir HTTP sunucusuyla denenir.
 
 | Dosya | Ne denetleniyor |
 | --- | --- |
-| `test_pilot.py` | Her modda kimin karar verdiği; `llm` modunda bütün açık yönlerin sorulması; çıkış görününce otomatik çıkış; yol takibi (GEZİLDİ seçilince yol, YENİ seçilince yol yok, ölçüm yolla çelişince yolun bırakılması, `yol_takibi=False` ile eski davranış); 2, 4 ve 6 hamlelik döngü koruması (kapalı olmayan tekrar döngü sayılmaz); bütçe dolunca güvenlik katmanı; her labirentten çıkış |
-| `test_guvenlik.py` | Güvenlik katmanının bilinen çıkışa ya da en yakın keşfedilmemiş kapıya yönelmesi; istemdeki etiketlerin kaynağı (`yon_bilgisi`); yol takibinin yolu (`yon_rotasi`) |
+| `test_pilot.py` | Her modda kimin karar verdiği; `llm` modunda açık yönlerin sorulması; tamamen gezilmiş kolların sorulmaması (tek yön kalınca otomatik, `gereksizi_ele=False` ile eski davranış, kötü bir modelle 30 labirentte hiç GEREKSİZ seçenek sorulmaması); çıkış görününce otomatik çıkış; yol takibi (GEZİLDİ seçilince yol, YENİ seçilince yol yok, ölçüm yolla çelişince yolun bırakılması, `yol_takibi=False` ile eski davranış); 2, 4 ve 6 hamlelik döngü koruması (kapalı olmayan tekrar döngü sayılmaz); bütçe dolunca güvenlik katmanı; her labirentten çıkış |
+| `test_guvenlik.py` | Güvenlik katmanının bilinen çıkışa ya da en yakın keşfedilmemiş kapıya yönelmesi; istemdeki etiketlerin kaynağı (`yon_bilgisi`); tamamen gezilmiş kol (`gereksiz_mi`, 20 labirentte istemdeki GEREKSİZ etiketiyle aynı); yol takibinin yolu (`yon_rotasi`) |
 | `test_tremaux.py` | İşaretler, üç Trémaux kuralı, dış duvardaki açıklıktan çıkış, serbest harekette duvar denetimi |
 | `test_karar.py` | İstem ve etiketler, JSON şeması (önce hedef, sonra yön; `hedef` hücredeki etiketlerle sınırlı; `temperature` 0), cevap denetimi, süre sınırı, HTTP sınırı, `num_thread`, gerekçeli ve gerekçesiz biçim |
-| `test_algi.py`, `test_ucus.py`, `test_ekran.py` | Sensörden açık yön, hız komutları, ekran metni ve zemin şeritleri (saf fonksiyonlar) |
+| `test_algi.py`, `test_ucus.py`, `test_ekran.py` | Sensörden açık yön, hız komutları, ekran metni (otomatik hamlede durum satırına eklenen neden dahil) ve zemin şeritleri (saf fonksiyonlar) |
 | `test_labirent.py`, `test_dunya.py` | Seed'den labirent üretimi, en kısa yol, `.wbt` dünyasının içeriği (ışıklar, taban ve hücre çizgileri, duvar başlıkları, yalnız görsel drone halkası); demo dünyalarının üreticiyle güncel olması |
 | `test_ayarlar.py`, `test_llm_hiz.py`, `test_degerlendir_2b.py` | Ortam değişkenleri; hız testi ve 2B değerlendirme araçları |
 | `test_istem_deneyi.py` | İstem deneyi aracının modele controller'la aynı istemi göndermesi; geri dönüş durumlarının seçimi; "doğru tür" puanı |
@@ -564,8 +670,8 @@ labirent_drone/
   worlds/demo.wbt, yedek.wbt   demo dünyaları (seed 121 ve 123) ve yanlarındaki .wbproj ayarları
   controllers/labirent_drone/
     labirent_drone.py          Webots controller: durum makinesi, uçuş, ekran
-    pilot.py                   karar akışı: dört mod, kim ne zaman karar verir, yol takibi (Webots'tan bağımsız)
-    guvenlik.py                güvenlik katmanı (en yakın keşfedilmemiş yön), istemdeki etiketler ve yol takibinin yolu, BFS ile
+    pilot.py                   karar akışı: dört mod, kim ne zaman karar verir, tamamen gezilmiş kolların elenmesi, yol takibi (Webots'tan bağımsız)
+    guvenlik.py                güvenlik katmanı (en yakın keşfedilmemiş yön), istemdeki etiketler, tamamen gezilmiş kollar ve yol takibinin yolu, BFS ile
     karar.py                   LLM istemi, Ollama istemcisi, süre sınırlı karar, sahte LLM
     tremaux.py                 Trémaux: işaretler, izinli yönler, ziyaret ve geçiş sayıları
     labirent.py                seed'den labirent üretimi (DFS ve döngü), en kısa yol

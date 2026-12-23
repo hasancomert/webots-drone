@@ -1,0 +1,616 @@
+{
+ "basari": true,
+ "neden": "çıkış bulundu",
+ "mod": "llm",
+ "istenen_mod": "llm",
+ "model": "qwen2.5:3b",
+ "sure_siniri_sn": 10.0,
+ "butce": 50,
+ "sure_sn": 44.61,
+ "dusunme_sn": 0.38,
+ "ucus_sn": 44.22,
+ "hamle": 18,
+ "hamleler": "KDKBBGGBKKGDGBGGDG",
+ "ziyaret": 14,
+ "karar": {
+  "llm": 12,
+  "yedek": 0,
+  "guvenlik": 0,
+  "tremaux": 0,
+  "otomatik": 6
+ },
+ "isinma": "hazir",
+ "isinma_hatasi": "",
+ "kararlar": [
+  {
+   "t": 3.39,
+   "hucre": [
+    2,
+    2
+   ],
+   "secenekler": [
+    "K"
+   ],
+   "kaynak": "otomatik",
+   "yon": "K",
+   "gerekce": "Çıkmaz: tek açık yön",
+   "sure": 0.0
+  },
+  {
+   "t": 5.6,
+   "hucre": [
+    2,
+    3
+   ],
+   "secenekler": [
+    "D"
+   ],
+   "kaynak": "otomatik",
+   "yon": "D",
+   "gerekce": "Öbür yönler tamamen gezildi, çıkış orada olamaz: tek yön kaldı",
+   "sure": 0.0
+  },
+  {
+   "t": 7.84,
+   "hucre": [
+    3,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "D"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.2,
+   "istem": "Konum: hücre (3,3), labirent 5x5. Ziyaret edilen hücre: 3/25.\nSeçenekler:\n- KUZEY: YENİ: hiç gidilmemiş hücre\n- DOGU: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3194932256,
+    "load_duration": 890367,
+    "prompt_eval_count": 423,
+    "prompt_eval_duration": 1041035000,
+    "eval_count": 19,
+    "eval_duration": 2145509000
+   }
+  },
+  {
+   "t": 10.08,
+   "hucre": [
+    3,
+    4
+   ],
+   "secenekler": [
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "B",
+   "gerekce": "",
+   "sure": 3.22,
+   "istem": "Konum: hücre (3,4), labirent 5x5. Ziyaret edilen hücre: 4/25.\nSeçenekler:\n- GUNEY: GEZİLDİ (geldiğin yön): 1 kez gidildi, o yoldan 2 hamlede keşfedilmemiş bir yere varılır\n- BATI: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"BATI\"}",
+   "sayac": {
+    "total_duration": 3223388959,
+    "load_duration": 941307,
+    "prompt_eval_count": 452,
+    "prompt_eval_duration": 1459925000,
+    "eval_count": 17,
+    "eval_duration": 1758077000
+   }
+  },
+  {
+   "t": 12.32,
+   "hucre": [
+    2,
+    4
+   ],
+   "secenekler": [
+    "D",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "B",
+   "gerekce": "",
+   "sure": 3.38,
+   "istem": "Konum: hücre (2,4), labirent 5x5. Ziyaret edilen hücre: 5/25.\nSeçenekler:\n- DOGU: GEZİLDİ (geldiğin yön): 1 kez gidildi, o yoldan 3 hamlede keşfedilmemiş bir yere varılır\n- BATI: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"BATI\"}",
+   "sayac": {
+    "total_duration": 3378083051,
+    "load_duration": 1171785,
+    "prompt_eval_count": 451,
+    "prompt_eval_duration": 1352130000,
+    "eval_count": 17,
+    "eval_duration": 2020419000
+   }
+  },
+  {
+   "t": 14.56,
+   "hucre": [
+    1,
+    4
+   ],
+   "secenekler": [
+    "D",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.99,
+   "istem": "Konum: hücre (1,4), labirent 5x5. Ziyaret edilen hücre: 6/25.\nSeçenekler:\n- DOGU: GEZİLDİ (geldiğin yön): 1 kez gidildi, o yoldan 4 hamlede keşfedilmemiş bir yere varılır\n- GUNEY: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3988535691,
+    "load_duration": 839204,
+    "prompt_eval_count": 452,
+    "prompt_eval_duration": 1737800000,
+    "eval_count": 18,
+    "eval_duration": 2244674000
+   }
+  },
+  {
+   "t": 16.8,
+   "hucre": [
+    1,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "G",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.21,
+   "istem": "Konum: hücre (1,3), labirent 5x5. Ziyaret edilen hücre: 7/25.\nSeçenekler:\n- KUZEY: GEZİLDİ (geldiğin yön): 1 kez gidildi, o yoldan 5 hamlede keşfedilmemiş bir yere varılır\n- GUNEY: YENİ: hiç gidilmemiş hücre\n- BATI: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4205212780,
+    "load_duration": 1321426,
+    "prompt_eval_count": 470,
+    "prompt_eval_duration": 1781115000,
+    "eval_count": 18,
+    "eval_duration": 2418509000
+   }
+  },
+  {
+   "t": 19.04,
+   "hucre": [
+    1,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "B"
+   ],
+   "kaynak": "llm",
+   "yon": "B",
+   "gerekce": "",
+   "sure": 3.12,
+   "istem": "Konum: hücre (1,2), labirent 5x5. Ziyaret edilen hücre: 8/25.\nSeçenekler:\n- KUZEY: GEZİLDİ (geldiğin yön): 1 kez gidildi, o yoldan 2 hamlede keşfedilmemiş bir yere varılır\n- BATI: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"BATI\"}",
+   "sayac": {
+    "total_duration": 3112471743,
+    "load_duration": 988291,
+    "prompt_eval_count": 453,
+    "prompt_eval_duration": 1394316000,
+    "eval_count": 17,
+    "eval_duration": 1713112000
+   }
+  },
+  {
+   "t": 21.28,
+   "hucre": [
+    0,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "D",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.41,
+   "istem": "Konum: hücre (0,2), labirent 5x5. Ziyaret edilen hücre: 9/25.\nSeçenekler:\n- KUZEY: YENİ: hiç gidilmemiş hücre\n- DOGU: GEZİLDİ (geldiğin yön): 1 kez gidildi, o yoldan 3 hamlede keşfedilmemiş bir yere varılır\n- GUNEY: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3406525426,
+    "load_duration": 2842406,
+    "prompt_eval_count": 470,
+    "prompt_eval_duration": 1504127000,
+    "eval_count": 19,
+    "eval_duration": 1888097000
+   }
+  },
+  {
+   "t": 23.52,
+   "hucre": [
+    0,
+    3
+   ],
+   "secenekler": [
+    "K",
+    "D",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "K",
+   "gerekce": "",
+   "sure": 3.78,
+   "istem": "Konum: hücre (0,3), labirent 5x5. Ziyaret edilen hücre: 10/25.\nSeçenekler:\n- KUZEY: YENİ: hiç gidilmemiş hücre\n- DOGU: GEZİLDİ: 1 kez gidildi, o yoldan 4 hamlede keşfedilmemiş bir yere varılır\n- GUNEY: GEZİLDİ (geldiğin yön): 1 kez gidildi, o yoldan 2 hamlede keşfedilmemiş bir yere varılır\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"KUZEY\"}",
+   "sayac": {
+    "total_duration": 3781806515,
+    "load_duration": 1242732,
+    "prompt_eval_count": 494,
+    "prompt_eval_duration": 1876995000,
+    "eval_count": 19,
+    "eval_duration": 1899083000
+   }
+  },
+  {
+   "t": 25.73,
+   "hucre": [
+    0,
+    4
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "otomatik",
+   "yon": "G",
+   "gerekce": "Çıkmaz: tek açık yön",
+   "sure": 0.0
+  },
+  {
+   "t": 27.97,
+   "hucre": [
+    0,
+    3
+   ],
+   "secenekler": [
+    "D",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "D",
+   "gerekce": "",
+   "sure": 3.41,
+   "istem": "Konum: hücre (0,3), labirent 5x5. Ziyaret edilen hücre: 11/25.\nSeçenekler:\n- DOGU: GEZİLDİ: 1 kez gidildi, o yoldan 4 hamlede keşfedilmemiş bir yere varılır\n- GUNEY: GEZİLDİ: 1 kez gidildi, o yoldan 2 hamlede keşfedilmemiş bir yere varılır\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"GEZİLDİ\", \"yon\": \"DOGU\"}",
+   "sayac": {
+    "total_duration": 3409699417,
+    "load_duration": 1227910,
+    "prompt_eval_count": 469,
+    "prompt_eval_duration": 1438338000,
+    "eval_count": 19,
+    "eval_duration": 1966281000
+   }
+  },
+  {
+   "t": 30.18,
+   "hucre": [
+    1,
+    3
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "otomatik",
+   "yon": "G",
+   "gerekce": "Seçilen keşfedilmemiş yere gidiyor",
+   "sure": 0.0
+  },
+  {
+   "t": 32.38,
+   "hucre": [
+    1,
+    2
+   ],
+   "secenekler": [
+    "B"
+   ],
+   "kaynak": "otomatik",
+   "yon": "B",
+   "gerekce": "Seçilen keşfedilmemiş yere gidiyor",
+   "sure": 0.0
+  },
+  {
+   "t": 34.62,
+   "hucre": [
+    0,
+    2
+   ],
+   "secenekler": [
+    "K",
+    "D",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 4.19,
+   "istem": "Konum: hücre (0,2), labirent 5x5. Ziyaret edilen hücre: 11/25.\nSeçenekler:\n- KUZEY: GEZİLDİ: 2 kez gidildi, o yoldan 7 hamlede keşfedilmemiş bir yere varılır\n- DOGU: GEZİLDİ (geldiğin yön): 2 kez gidildi, o yoldan 7 hamlede keşfedilmemiş bir yere varılır\n- GUNEY: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 4186642403,
+    "load_duration": 970232,
+    "prompt_eval_count": 494,
+    "prompt_eval_duration": 1944437000,
+    "eval_count": 18,
+    "eval_duration": 2236076000
+   }
+  },
+  {
+   "t": 36.86,
+   "hucre": [
+    0,
+    1
+   ],
+   "secenekler": [
+    "K",
+    "G"
+   ],
+   "kaynak": "llm",
+   "yon": "G",
+   "gerekce": "",
+   "sure": 3.58,
+   "istem": "Konum: hücre (0,1), labirent 5x5. Ziyaret edilen hücre: 12/25.\nSeçenekler:\n- KUZEY: GEZİLDİ (geldiğin yön): 2 kez gidildi, o yoldan 8 hamlede keşfedilmemiş bir yere varılır\n- GUNEY: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"GUNEY\"}",
+   "sayac": {
+    "total_duration": 3582707703,
+    "load_duration": 1360056,
+    "prompt_eval_count": 455,
+    "prompt_eval_duration": 1492759000,
+    "eval_count": 18,
+    "eval_duration": 2083228000
+   }
+  },
+  {
+   "t": 39.1,
+   "hucre": [
+    0,
+    0
+   ],
+   "secenekler": [
+    "K",
+    "D"
+   ],
+   "kaynak": "llm",
+   "yon": "D",
+   "gerekce": "",
+   "sure": 3.92,
+   "istem": "Konum: hücre (0,0), labirent 5x5. Ziyaret edilen hücre: 13/25.\nSeçenekler:\n- KUZEY: GEZİLDİ (geldiğin yön): 1 kez gidildi, o yoldan 9 hamlede keşfedilmemiş bir yere varılır\n- DOGU: YENİ: hiç gidilmemiş hücre\nHangi yönü seçiyorsun?",
+   "ham": "{\"hedef\": \"YENİ\", \"yon\": \"DOGU\"}",
+   "sayac": {
+    "total_duration": 3920061101,
+    "load_duration": 1062335,
+    "prompt_eval_count": 454,
+    "prompt_eval_duration": 1714913000,
+    "eval_count": 17,
+    "eval_duration": 2198766000
+   }
+  },
+  {
+   "t": 41.31,
+   "hucre": [
+    1,
+    0
+   ],
+   "secenekler": [
+    "G"
+   ],
+   "kaynak": "otomatik",
+   "yon": "G",
+   "gerekce": "Çıkış görüldü: dışarı çıkıyor",
+   "sure": 0.0
+  }
+ ],
+ "gecisler": [
+  [
+   3.264,
+   "ALGILA"
+  ],
+  [
+   3.392,
+   "HAREKET"
+  ],
+  [
+   5.472,
+   "ALGILA"
+  ],
+  [
+   5.6,
+   "HAREKET"
+  ],
+  [
+   7.68,
+   "ALGILA"
+  ],
+  [
+   7.808,
+   "DUSUN"
+  ],
+  [
+   7.84,
+   "HAREKET"
+  ],
+  [
+   9.92,
+   "ALGILA"
+  ],
+  [
+   10.048,
+   "DUSUN"
+  ],
+  [
+   10.08,
+   "HAREKET"
+  ],
+  [
+   12.16,
+   "ALGILA"
+  ],
+  [
+   12.288,
+   "DUSUN"
+  ],
+  [
+   12.32,
+   "HAREKET"
+  ],
+  [
+   14.4,
+   "ALGILA"
+  ],
+  [
+   14.528,
+   "DUSUN"
+  ],
+  [
+   14.56,
+   "HAREKET"
+  ],
+  [
+   16.64,
+   "ALGILA"
+  ],
+  [
+   16.768,
+   "DUSUN"
+  ],
+  [
+   16.8,
+   "HAREKET"
+  ],
+  [
+   18.88,
+   "ALGILA"
+  ],
+  [
+   19.008,
+   "DUSUN"
+  ],
+  [
+   19.04,
+   "HAREKET"
+  ],
+  [
+   21.12,
+   "ALGILA"
+  ],
+  [
+   21.248,
+   "DUSUN"
+  ],
+  [
+   21.28,
+   "HAREKET"
+  ],
+  [
+   23.36,
+   "ALGILA"
+  ],
+  [
+   23.488,
+   "DUSUN"
+  ],
+  [
+   23.52,
+   "HAREKET"
+  ],
+  [
+   25.6,
+   "ALGILA"
+  ],
+  [
+   25.728,
+   "HAREKET"
+  ],
+  [
+   27.808,
+   "ALGILA"
+  ],
+  [
+   27.936,
+   "DUSUN"
+  ],
+  [
+   27.968,
+   "HAREKET"
+  ],
+  [
+   30.048,
+   "ALGILA"
+  ],
+  [
+   30.176,
+   "HAREKET"
+  ],
+  [
+   32.256,
+   "ALGILA"
+  ],
+  [
+   32.384,
+   "HAREKET"
+  ],
+  [
+   34.464,
+   "ALGILA"
+  ],
+  [
+   34.592,
+   "DUSUN"
+  ],
+  [
+   34.624,
+   "HAREKET"
+  ],
+  [
+   36.704,
+   "ALGILA"
+  ],
+  [
+   36.832,
+   "DUSUN"
+  ],
+  [
+   36.864,
+   "HAREKET"
+  ],
+  [
+   38.944,
+   "ALGILA"
+  ],
+  [
+   39.072,
+   "DUSUN"
+  ],
+  [
+   39.104,
+   "HAREKET"
+  ],
+  [
+   41.184,
+   "ALGILA"
+  ],
+  [
+   41.312,
+   "HAREKET"
+  ],
+  [
+   43.392,
+   "INIS"
+  ],
+  [
+   44.608,
+   "BITTI"
+  ]
+ ]
+}

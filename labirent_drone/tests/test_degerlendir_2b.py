@@ -45,7 +45,7 @@ class CalistirTest(unittest.TestCase):
     def test_istem_modelin_gerekce_bayragina_uyar(self):
         for gerekce in (False, True):
             v = Kaydeden(gerekce)
-            D.calistir(Labirent(5, 1), 'llm', v, hamle_siniri=5)
+            D.calistir(Labirent(5, 1), 'llm', v, hamle_siniri=20)   # ilk 8 hamle koridor: sorulmaz
             self.assertTrue(v.sistemler)
             self.assertEqual('"gerekce"' in v.sistemler[0], gerekce)
 

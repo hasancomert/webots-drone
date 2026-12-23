@@ -5,6 +5,9 @@ bir hücrenin labirentin dışına (çıkış) ya da hiç gidilmemiş bir hücre
 tarafıdır. Bilinen bir çıkış kapısı varsa ona, yoksa en yakın keşfedilmemiş kapıya,
 bilinen geçitler üzerinden en kısa yoldan (BFS) gidilir. Her keşfedilmemiş kapı yeni
 bir hücre açtığı için, çıkışa giden bir yol varsa bu kural sonunda çıkışı bulur.
+
+Tamamen gezilmiş kollar (gereksiz_mi) modele sunulmaz: o kolda bütün hücreler gezildi ve
+hiçbirinde çıkış yoktu, yani çıkış orada olamaz. Duvar gibi elenir.
 """
 from collections import deque
 
@@ -78,8 +81,8 @@ def yon_bilgisi(acik, hucre, yon, n):
     """Bulunulan hücreden `yon`a çıkınca, bu hücreye geri dönmeden, bilinen geçitler üzerinden:
     keşfedilmemiş bir hücreye ve bilinen bir çıkışa en az kaç hamle var (yoksa None).
 
-    İsteme giden bilgidir; seçenekleri elemez, kararı model verir. 'kesif' None ise o kol
-    tamamen gezilmiştir: oraya gidip bir şey bulmadan geri dönülür.
+    İsteme giden bilgidir. 'kesif' ve 'cikis' ikisi de None ise o kol tamamen gezilmiştir:
+    oraya gidip bir şey bulmadan geri dönülür (gereksiz_mi).
     """
     sonuc = {'kesif': None, 'cikis': None}
     ilk = komsu(hucre, yon)
@@ -106,3 +109,21 @@ def yon_bilgisi(acik, hucre, yon, n):
                 uzaklik[nb] = d
                 kuyruk.append(nb)
     return sonuc
+
+
+def gereksiz_mi(acik, hucre, yon, n):
+    """`yon` tamamen gezilmiş bir kola mı açılıyor (istemdeki GEREKSİZ etiketi)?
+
+    O yoldan, bu hücreye dönmeden, ne keşfedilmemiş bir yere ne de bilinen bir çıkışa varılır:
+    oradaki bütün hücreler gezildi ve ölçülen hiçbir tarafı dışarı açılmıyordu. Çıkış o tarafta
+    olamaz (ölçümler doğruysa).
+    """
+    b = yon_bilgisi(acik, hucre, yon, n)
+    return b['kesif'] is None and b['cikis'] is None
+
+
+def yararli_yonler(acik, hucre, yonler, n):
+    """yonler içinden tamamen gezilmiş kola açılmayanlar, sırası korunarak. Hepsi tamamen
+    gezilmişse (tutarlı bir haritada olmaz) yonler olduğu gibi döner."""
+    kalan = [y for y in yonler if not gereksiz_mi(acik, hucre, y, n)]
+    return kalan or list(yonler)

@@ -83,6 +83,16 @@ def bitis_ozeti(mod, sure, hamle, sayac):
     return ozet
 
 
+def hareket_eki(aciklama):
+    """Otomatik hamlede durum satırının sonuna eklenen kısa neden. Karar bloğu otomatik hamlede
+    son model kararını göstermeye devam ettiği için, drone'un neden o yöne gittiği buradan okunur."""
+    if aciklama.startswith('Seçilen'):
+        return ' · seçilen yere gidiyor'
+    if aciklama.startswith('Öbür yönler tamamen gezildi'):
+        return ' · öbür yollar tamamen gezildi'
+    return ''
+
+
 def karar_basligi(mod, kaynak, yon_tr, sure):
     """Son kararın başlığı ve rengi. Sahte modda kararı LLM değil elle yazılmış kural verir."""
     if kaynak == 'llm':

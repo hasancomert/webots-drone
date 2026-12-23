@@ -1,0 +1,25 @@
+seed,mod,model,basari,neden,hamle,en_kisa,ziyaret,llm,yedek,guvenlik,tremaux,otomatik,llm_orani,cikis_sunuldu,cikis_secilmedi,dusunme_sn,medyan_karar_sn,hamleler
+1,sahte,,True,çıkış bulundu,33,19,24,15,0,0,0,18,0.455,0,0,0,0,DGDGBBBBKKKDGGDBBKKDKDDDGBBDKDGGD
+1,llm,qwen2.5:3b,True,çıkış bulundu,21,19,20,11,0,0,0,10,0.524,0,0,33.42,2.826,DGDGBBBBKKKDKDDGDKGGD
+2,sahte,,True,çıkış bulundu,16,8,15,14,0,0,0,2,0.875,0,0,0,0.0,KKDGDKGGBGBGDDKD
+2,llm,qwen2.5:3b,True,çıkış bulundu,16,8,15,14,0,0,0,2,0.875,0,0,36.82,2.603,KKDGDKGGBGBGDDKD
+3,sahte,,True,çıkış bulundu,36,10,24,24,0,0,0,12,0.667,0,0,0,0.0,DKDGGGBDKKKKBBBGGBGGDDKDKKBDDKBBBBGB
+3,llm,qwen2.5:3b,True,çıkış bulundu,18,10,15,14,0,0,0,4,0.778,0,0,40.32,2.885,DKDKBBBGGGBKDKKBGB
+4,sahte,,True,çıkış bulundu,29,11,25,15,0,0,0,14,0.517,0,0,0,0,DDKBBKDDBBBBGDGBGDDGBBDDDKDGD
+4,llm,qwen2.5:3b,True,çıkış bulundu,21,11,19,18,0,0,0,3,0.857,0,0,52.56,2.918,KKDDBBBBGDGBGDDGDKDGD
+5,sahte,,True,çıkış bulundu,17,17,17,9,0,0,0,8,0.529,0,0,0,0,GBGDDKKKKBBGBGGGG
+5,llm,qwen2.5:3b,True,çıkış bulundu,35,17,25,15,0,0,0,20,0.429,0,0,44.11,2.918,GBGDDKKKKDGGGGKKKKBBBGGBKKGDDBGBGGG
+6,sahte,,True,çıkış bulundu,21,19,21,18,0,0,0,3,0.857,0,0,0,0.0,KDKBBBGDGBGGDKDDDGBBG
+6,llm,qwen2.5:3b,True,çıkış bulundu,29,19,25,9,0,0,0,20,0.31,0,0,26.57,2.833,KDKDGKBBBBGDGBGGDKDDDKBDGGBBG
+7,sahte,,True,çıkış bulundu,13,13,13,12,0,0,0,1,0.923,0,0,0,0.0,KKBBGGGDGDDDG
+7,llm,qwen2.5:3b,True,çıkış bulundu,13,13,13,12,0,0,0,1,0.923,0,0,30.9,2.545,KKBBGGGDGDDDG
+8,sahte,,True,çıkış bulundu,24,10,23,21,0,0,0,3,0.875,0,0,0,0,DDGGBBBKBGKKDKDDDKBBBBGB
+8,llm,qwen2.5:3b,True,çıkış bulundu,10,10,10,8,0,0,0,2,0.8,0,0,19.7,2.464,DKDKBBBBGB
+9,sahte,,True,çıkış bulundu,18,18,18,7,0,0,0,11,0.389,0,0,0,0,BBGGDKDGDKKDKKBBBK
+9,llm,qwen2.5:3b,True,çıkış bulundu,18,18,18,7,0,0,0,11,0.389,0,0,18.48,2.604,BBGGDKDGDKKKBBBKDK
+10,sahte,,True,çıkış bulundu,25,17,22,13,0,0,0,12,0.52,0,0,0,0,KDDKBBBBGDGGBKDGGDDKDGKKD
+10,llm,qwen2.5:3b,True,çıkış bulundu,21,17,19,11,0,0,0,10,0.524,0,0,27.44,2.482,KDKDGKBBBBGDGGGDDKDKD
+121,sahte,,True,çıkış bulundu,15,11,13,11,0,0,0,4,0.733,0,0,0,0,KKBGGBKKGGGDGDG
+121,llm,qwen2.5:3b,True,çıkış bulundu,15,11,13,11,0,0,0,4,0.733,0,0,26.55,2.416,KKBGGBKKGGGDGDG
+123,sahte,,True,çıkış bulundu,12,12,12,9,0,0,0,3,0.75,0,0,0,0,KDKBBGBGGGDG
+123,llm,qwen2.5:3b,True,çıkış bulundu,18,12,14,12,0,0,0,6,0.667,0,0,30.13,2.469,KDKBBGGBKKGDGBGGDG

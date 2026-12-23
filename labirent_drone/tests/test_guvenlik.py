@@ -6,7 +6,8 @@ KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / 'controllers' / 'labirent_drone'))
 
 import labirent as L  # noqa: E402
-from guvenlik import kesif_yonu, yon_bilgisi, yon_rotasi  # noqa: E402
+from guvenlik import gereksiz_mi, kesif_yonu, yararli_yonler, yon_bilgisi, yon_rotasi  # noqa: E402
+from karar import etiket  # noqa: E402
 from pilot import Pilot  # noqa: E402
 
 
@@ -98,6 +99,51 @@ class YonRotasiTest(unittest.TestCase):
                         self.assertEqual(len(yon_rotasi(h.acik, h.hucre, y, 5)), b['kesif'] - 1)
                 p.ilerle(adim.yonler[-1])
                 if h.bitti:
+                    break
+
+
+
+class GereksizTest(unittest.TestCase):
+    """Tamamen gezilmiş kol (istemdeki GEREKSİZ): o yoldan, bu hücreye dönmeden, ne keşfedilmemiş
+    bir yere ne de bilinen bir çıkışa varılır. Çıkış o tarafta olamaz; modele sunulmaz."""
+
+    KORIDOR = YonRotasiTest.KORIDOR
+
+    def test_tamamen_gezilmis_kol(self):
+        self.assertTrue(gereksiz_mi(self.KORIDOR, (2, 3), 'K', 5))     # (2,4) çıkmaz
+        self.assertFalse(gereksiz_mi(self.KORIDOR, (2, 3), 'G', 5))    # (2,1)'in doğusu gidilmedi
+
+    def test_gidilmemis_komsu_ve_disari_gereksiz_degil(self):
+        self.assertFalse(gereksiz_mi({(2, 2): a('K', 'D')}, (2, 2), 'K', 5))
+        self.assertFalse(gereksiz_mi({(0, 2): a('B', 'D')}, (0, 2), 'B', 5))
+
+    def test_bilinen_cikisa_giden_kol_gereksiz_degil(self):
+        harita = {(2, 2): a('K', 'D'), (3, 2): a('B', 'D'), (4, 2): a('B', 'D')}
+        self.assertFalse(gereksiz_mi(harita, (2, 2), 'D', 5))
+
+    def test_yararli_yonler_gereksizi_cikarir(self):
+        self.assertEqual(yararli_yonler(self.KORIDOR, (2, 3), ['K', 'G'], 5), ['G'])
+        self.assertEqual(yararli_yonler(self.KORIDOR, (2, 1), ['K', 'D'], 5), ['D'])   # kuzey çıkmaz koridor
+        self.assertEqual(yararli_yonler({(2, 2): a('K', 'G')}, (2, 2), ['K', 'G'], 5), ['K', 'G'])
+
+    def test_hepsi_gereksizse_hepsi_kalir(self):
+        # tutarsız harita: hiçbir yönde keşfedilecek yer yok; seçenekler olduğu gibi kalır
+        harita = {(2, 2): a('D'), (3, 2): a('B')}
+        self.assertEqual(yararli_yonler(harita, (2, 2), ['D'], 5), ['D'])
+
+    def test_istemdeki_etiketle_ayni(self):
+        # gereksiz_mi, karar.etiket'in GEREKSİZ dediği seçeneklerde doğru, ötekilerde yanlış
+        for seed in range(1, 21):
+            lab = L.Labirent(5, seed)
+            p = Pilot(5, lab.baslangic, 'llm', yol_takibi=False, gereksizi_ele=False)
+            for _ in range(200):
+                adim = p.adim({y: lab.acik_mi(p.hafiza.hucre, y) for y in L.YONLER})
+                if adim.sor:
+                    h = p.hafiza
+                    for s in p.durum({y: 0.9 for y in L.YONLER})['secenekler']:
+                        self.assertEqual(gereksiz_mi(h.acik, h.hucre, s['yon'], 5), etiket(s) == 'GEREKSİZ')
+                p.ilerle(adim.yonler[-1])
+                if p.hafiza.bitti:
                     break
 
 

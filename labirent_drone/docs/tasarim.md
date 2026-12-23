@@ -2,6 +2,17 @@
 
 Tarih: 2026-12-14. Kullanıcının onayladığı tasarımın yazılı hâli. "Benim kararım" diye işaretli satırları uygulamada ben belirledim; değiştirilebilir.
 
+## Güncelleme (2026-12-23): tamamen gezilmiş kollar sorulmuyor
+
+Yol takibi sürümüyle laptopta demo dünyası 17 hamle sürdü. Model (0,3) hücresinde GEREKSİZ etiketli kuzeyi seçip bilinen (0,4) çıkmazına ikinci kez girdi; döngü koruması iki hamle sonra drone'u güneye gönderdi. Aynı istemle geliştirme ortamında model güneyi seçmişti: `temperature` 0 iken GPU'daki sayısal farklar cevabı değiştirdi. 2B'de de 30 labirentin 3'ünde GEREKSİZ bir yön seçilmişti. Değişenler:
+
+- **Tamamen gezilmiş kola açılan yön sorulmaz** (`guvenlik.gereksiz_mi`, `guvenlik.yararli_yonler`). O yönden, bulunulan hücreye dönmeden, ne keşfedilmemiş bir yere ne de bilinen bir çıkışa varılamıyorsa çıkış orada olamaz; yön duvar gibi elenir. Bütün yönler böyle görünürse hiçbiri elenmez. Ölçümlerin doğru olduğu varsayılır.
+- **Tek yön kalırsa sormadan gidilir** ("Otomatik"; durum satırında "öbür yollar tamamen gezildi"). Seçenekler satırında elenen yön "… tamamen gezildi, sorulmadı" diye yazar.
+- **Trémaux elemesi değil.** Yalnız çıkışın olamayacağı yönler elenir; YENİ ile GEZİLDİ, iki YENİ ya da iki GEZİLDİ arasındaki seçim modelde kalır. İstem değişmedi.
+- `Pilot(..., gereksizi_ele=False)` eski davranışı verir; istem deneyi aracı kayıtlı koşuları böyle tekrar oynatır.
+
+Sonuç (2B): seed 1–10'da yine 20,2 hamle, seed 11–30'da 23,4 (önce 24,6); 30 labirentte 22,3 (Trémaux 24,6, basit kural 22,4). GEREKSİZ seçim ve güvenlik katmanı hamlesi 3'ten 0'a indi. Modelin kararı seed 1–10'da 169'dan 119'a indi. 30 labirentin 21'inde yol aynı kaldı; ortalamadaki düşüşün çoğu, liste kısalınca modelin eşit etiketli seçeneklerden başkasını seçmesinden, yani şanstan. Ayrıntılar `../README.md` içinde.
+
 ## Güncelleme (2026-12-22, ikinci): otomatik çıkış, yol takibi, sınırlı hedef
 
 Etiketli istemle laptopta demo dünyası 23 hamle sürdü. Ekran görüntüsünden çıkarılan hamle dizisinde model görünen çıkışı seçmedi ve iki kez bilinen bir çıkmaza (GEREKSİZ) yeniden girdi. 2B kayıtlarında da hatalar geri dönüşte toplanıyordu. YENİ bir yön varken 179 kararın hepsi doğruydu. YENİ ve ÇIKIŞ yokken 56 kararın 12'sinde model GEREKSİZ yönü seçti; bu 12 kararın hepsinde `hedef`e hücrede olmayan "YENİ"yi yazdı. Değişenler:

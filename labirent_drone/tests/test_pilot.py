@@ -6,7 +6,7 @@ KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / 'controllers' / 'labirent_drone'))
 
 import labirent as L  # noqa: E402
-from karar import SahteLLM  # noqa: E402
+from karar import SahteLLM, etiket  # noqa: E402
 from pilot import Pilot  # noqa: E402
 
 
@@ -104,8 +104,9 @@ class TamYetkiTest(unittest.TestCase):
             kaynaklar = surdur(p, lab, geldigi_yone_doner)
             self.assertTrue(p.hafiza.bitti)
             self.assertNotIn('llm', kaynaklar[50:])       # bütçeden sonra modele sorulmaz
-            if len(kaynaklar) > 50:
-                self.assertEqual(kaynaklar[50], 'guvenlik')
+            # bütçeden sonra güvenlik katmanı sürer; son hamle çıkıştır (çıkış görülünce otomatik)
+            self.assertEqual(kaynaklar[-1], 'otomatik')
+            self.assertTrue(all(k == 'guvenlik' for k in kaynaklar[50:-1]))
 
     def test_gidip_gelme_dongusunu_guvenlik_katmani_keser(self):
         # gerçek 3B model demo labirentinde iki hücre arasında 49 kez gidip geldi
@@ -120,9 +121,10 @@ class TamYetkiTest(unittest.TestCase):
         self.assertTrue(p.adim(a('B', 'K')).sor)  # sonraki kararı yine model verir
 
     def test_dort_hamlelik_donguyu_guvenlik_katmani_keser(self):
-        # gerçek 3B model 2B değerlendirmede 4 ve 6 hamlelik kapalı dizileri üst üste tekrarladı
-        # ikinci turda model (2,3)'te doğuyu seçince kalan yol (G, B) otomatik gidilir
-        harita = {(2, 2): a('K', 'D', 'B'), (2, 3): a('D', 'G'), (3, 3): a('G', 'B'), (3, 2): a('B', 'K')}
+        # gerçek 3B model 2B değerlendirmede 4 ve 6 hamlelik kapalı dizileri üst üste tekrarladı.
+        # Her köşeden keşfedilmemiş bir yere kol var: kare boyunca her yön işe yarar, hiçbiri GEREKSİZ değil
+        harita = {(2, 2): a('K', 'D', 'B'), (2, 3): a('D', 'G', 'K'), (3, 3): a('G', 'B', 'D'),
+                  (3, 2): a('B', 'K', 'G')}
         p = Pilot(5, (2, 2), 'llm')
         yuru(self, p, harita, 'KDGB' * 2)   # 2x2'lik kareyi iki kez döner
         adim = p.adim(harita[(2, 2)])
@@ -130,9 +132,9 @@ class TamYetkiTest(unittest.TestCase):
         self.assertTrue(adim.aciklama.startswith('Güvenlik: aynı 4 hamlelik döngüyü tekrarlıyor'))
 
     def test_alti_hamlelik_dongu(self):
-        # 2x3'lük halka: K, K, D, G, G, B ile başladığı hücreye döner
-        harita = {(2, 2): a('K', 'D', 'B'), (2, 3): a('G', 'K'), (2, 4): a('G', 'D'),
-                  (3, 4): a('B', 'G'), (3, 3): a('K', 'G'), (3, 2): a('K', 'B')}
+        # 2x3'lük halka: K, K, D, G, G, B ile başladığı hücreye döner; (2,3) ve (3,3)'ten dışa kol var
+        harita = {(2, 2): a('K', 'D', 'B'), (2, 3): a('G', 'K', 'B'), (2, 4): a('G', 'D'),
+                  (3, 4): a('B', 'G'), (3, 3): a('K', 'G', 'D'), (3, 2): a('K', 'B')}
         p = Pilot(5, (2, 2), 'llm')
         yuru(self, p, harita, 'KKDGGB' * 2)
         adim = p.adim(harita[(2, 2)])
@@ -163,8 +165,8 @@ class TamYetkiTest(unittest.TestCase):
 class YolTakibiTest(unittest.TestCase):
     """Çıkış görülünce çıkılır; model bilinen bir yönü seçince keşif noktasına sormadan gidilir."""
 
-    # (2,1)'in doğusu gidilmedi; kuzeyde (2,4)'te biten bir koridor
-    KORIDOR = {(2, 1): a('K', 'D'), (2, 2): a('K', 'G'), (2, 3): a('K', 'G'), (2, 4): a('G')}
+    # (2,1)'in doğusu ve (2,3)'ün batısı gidilmedi; kuzeyde (2,4)'te biten bir koridor
+    KORIDOR = {(2, 1): a('K', 'D'), (2, 2): a('K', 'G'), (2, 3): a('K', 'G', 'B'), (2, 4): a('G')}
 
     def _cikmazdan_don(self, **kw):
         p = Pilot(5, (2, 1), 'llm', **kw)
@@ -184,7 +186,9 @@ class YolTakibiTest(unittest.TestCase):
 
     def test_bilinen_yon_secilince_kesif_noktasina_sormadan_gider(self):
         p = self._cikmazdan_don()
-        self.assertTrue(p.adim(self.KORIDOR[(2, 3)]).sor)   # kuzey GEREKSİZ, güney GEZİLDİ
+        adim = p.adim(self.KORIDOR[(2, 3)])                  # kuzey GEREKSİZ, güney GEZİLDİ, batı YENİ
+        self.assertTrue(adim.sor)
+        self.assertEqual(adim.yonler, ['G', 'B'])
         p.ilerle('G')                                        # model güneyi seçer
         adim = p.adim(self.KORIDOR[(2, 2)])
         self.assertEqual((adim.sor, adim.yonler, adim.kaynak), (False, ['G'], 'otomatik'))
@@ -215,6 +219,57 @@ class YolTakibiTest(unittest.TestCase):
         p.adim(self.KORIDOR[(2, 3)])
         p.ilerle('G')
         self.assertTrue(p.adim(self.KORIDOR[(2, 2)]).sor)
+
+
+class GereksizYonTest(unittest.TestCase):
+    """Tamamen gezilmiş (GEREKSİZ) yönler modele sunulmaz: o yönde çıkış olamaz."""
+
+    # (2,1)'in doğusu gidilmedi; (2,3) çıkmaz
+    HARITA = {(2, 1): a('K', 'D'), (2, 2): a('K', 'G'), (2, 3): a('G')}
+
+    def _cikmazdan_don(self, **kw):
+        p = Pilot(5, (2, 1), 'llm', **kw)
+        yuru(self, p, self.HARITA, 'KKG')      # (2,1) ve (2,2)'de model kuzeyi seçer; (2,3) çıkmaz
+        return p
+
+    def test_tek_yon_kalinca_sormadan_gider(self):
+        # laptopta model (0,3)'te bilinen çıkmaza ikinci kez girmişti; o yön artık sorulmaz
+        p = self._cikmazdan_don()
+        adim = p.adim(self.HARITA[(2, 2)])     # kuzey GEREKSİZ, güney GEZİLDİ
+        self.assertEqual((adim.sor, adim.yonler, adim.kaynak), (False, ['G'], 'otomatik'))
+        self.assertTrue(adim.aciklama.startswith('Öbür yönler tamamen gezildi'))
+
+    def test_gereksiz_yon_seceneklerde_yok(self):
+        harita = {(2, 2): a('K', 'D', 'G'), (2, 3): a('G')}
+        p = Pilot(5, (2, 2), 'llm')
+        yuru(self, p, harita, 'KG')            # kuzeydeki (2,3) çıkmaz
+        adim = p.adim(harita[(2, 2)])
+        self.assertTrue(adim.sor)
+        self.assertEqual(adim.yonler, ['D', 'G'])
+        self.assertIn('KUZEY', adim.aciklama)
+        d = p.durum({y: 0.9 for y in 'KDGB'})
+        self.assertEqual([s['yon'] for s in d['secenekler']], ['D', 'G'])
+
+    def test_kapaliyken_gereksiz_de_sorulur(self):
+        p = self._cikmazdan_don(gereksizi_ele=False)
+        adim = p.adim(self.HARITA[(2, 2)])
+        self.assertTrue(adim.sor)
+        self.assertEqual(adim.yonler, ['K', 'G'])
+
+    def test_sorulan_seceneklerde_gereksiz_yok(self):
+        # geldiği yöne dönmeye çalışan kötü bir modelle bile 30 labirentte hiç GEREKSİZ sorulmaz
+        for seed in range(1, 31):
+            lab = L.Labirent(5, seed)
+            p = Pilot(5, lab.baslangic, 'llm')
+            for _ in range(300):
+                adim = p.adim({y: lab.acik_mi(p.hafiza.hucre, y) for y in L.YONLER})
+                if adim.sor:
+                    etiketler = [etiket(s) for s in p.durum({y: 0.9 for y in L.YONLER})['secenekler']]
+                    self.assertNotIn('GEREKSİZ', etiketler)
+                p.ilerle(geldigi_yone_doner(p, adim) if adim.sor else adim.yonler[0])
+                if p.hafiza.bitti:
+                    break
+            self.assertTrue(p.hafiza.bitti)
 
 
 class KisitliVeKlasikTest(unittest.TestCase):

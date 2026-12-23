@@ -7,6 +7,7 @@ KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / 'controllers' / 'labirent_drone'))
 
 import ekran as E  # noqa: E402
+from pilot import Pilot  # noqa: E402
 
 
 class SayiTest(unittest.TestCase):
@@ -81,6 +82,41 @@ class KararBasligiTest(unittest.TestCase):
                          ('Karar: GÜNEY · GÜVENLİK KATMANI', E.YAZI_TURUNCU))
         self.assertEqual(E.karar_basligi('klasik', 'tremaux', 'KUZEY', None),
                          ('Karar: KUZEY · Trémaux', E.YAZI_KOYU))
+
+
+def a(*yonler):
+    return {y: y in yonler for y in 'KDGB'}
+
+
+class HareketEkiTest(unittest.TestCase):
+    """Otomatik hamlede durum satırına eklenen neden; açıklamalar pilotun kendisinden alınır."""
+
+    def _yuru(self, p, harita, hamleler):
+        for yon in hamleler:
+            p.adim(harita[p.hafiza.hucre])
+            p.ilerle(yon)
+        return p.adim(harita[p.hafiza.hucre])
+
+    def test_tek_yon_kalinca(self):
+        # (2,3) çıkmazından dönünce (2,2)'de kuzey tamamen gezilmiş, yalnız güney kalır
+        harita = {(2, 1): a('K', 'D'), (2, 2): a('K', 'G'), (2, 3): a('G')}
+        adim = self._yuru(Pilot(5, (2, 1), 'llm'), harita, 'KKG')
+        self.assertEqual(adim.kaynak, 'otomatik')
+        self.assertEqual(E.hareket_eki(adim.aciklama), ' · öbür yollar tamamen gezildi')
+
+    def test_yol_takibinde(self):
+        # (2,4) çıkmazından dönüp (2,3)'te güneyi (GEZİLDİ) seçince (2,1)'e kadar sormadan gidilir
+        harita = {(2, 1): a('K', 'D'), (2, 2): a('K', 'G'), (2, 3): a('K', 'G', 'B'), (2, 4): a('G')}
+        adim = self._yuru(Pilot(5, (2, 1), 'llm'), harita, 'KKKGG')
+        self.assertEqual(adim.kaynak, 'otomatik')
+        self.assertEqual(E.hareket_eki(adim.aciklama), ' · seçilen yere gidiyor')
+
+    def test_diger_hamlelerde_ek_yok(self):
+        adim = Pilot(5, (2, 2), 'llm').adim(a('B'))    # çıkmaz
+        self.assertEqual(E.hareket_eki(adim.aciklama), '')
+        adim = Pilot(5, (2, 2), 'llm').adim(a('K', 'D'))
+        self.assertTrue(adim.sor)
+        self.assertEqual(E.hareket_eki(adim.aciklama), '')
 
 
 class BitisOzetiTest(unittest.TestCase):
