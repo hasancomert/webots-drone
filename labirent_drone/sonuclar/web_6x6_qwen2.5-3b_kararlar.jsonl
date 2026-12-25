@@ -1,0 +1,850 @@
+{"tohum":1,"yontem":"kural","no":1,"hucre":[3,0],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":2,"hucre":[4,0],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":3,"hucre":[4,1],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":4,"hucre":[3,1],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":5,"hucre":[3,2],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":6,"hucre":[4,2],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":7,"hucre":[5,2],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":8,"hucre":[5,1],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":9,"hucre":[5,0],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":10,"hucre":[4,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":1,"yontem":"kural","no":11,"hucre":[3,0],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":12,"hucre":[2,0],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":13,"hucre":[2,1],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":14,"hucre":[2,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":1,"yontem":"kural","no":15,"hucre":[1,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":1,"yontem":"kural","no":16,"hucre":[1,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":1,"yontem":"kural","no":17,"hucre":[1,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":1,"yontem":"kural","no":18,"hucre":[1,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":1,"yontem":"kural","no":19,"hucre":[1,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"GÜNEY tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":20,"hucre":[2,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":21,"hucre":[2,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":22,"hucre":[3,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":23,"hucre":[3,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":24,"hucre":[4,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":25,"hucre":[4,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":26,"hucre":[5,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":27,"hucre":[5,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":28,"hucre":[5,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":29,"hucre":[4,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":30,"hucre":[3,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":1,"yontem":"kural","no":31,"hucre":[2,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":1,"yontem":"tremaux","no":1,"hucre":[3,0],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":1,"yontem":"tremaux","no":2,"hucre":[4,0],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":1,"yontem":"tremaux","no":3,"hucre":[4,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":4,"hucre":[3,1],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":1,"yontem":"tremaux","no":5,"hucre":[3,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":6,"hucre":[4,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":7,"hucre":[5,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":8,"hucre":[5,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":9,"hucre":[5,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":10,"hucre":[4,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Döngü kapandı: geldiği yoldan geri dön","gerekce":"Döngü kapandı: geldiği yoldan geri dön"}
+{"tohum":1,"yontem":"tremaux","no":11,"hucre":[5,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":1,"yontem":"tremaux","no":12,"hucre":[5,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":1,"yontem":"tremaux","no":13,"hucre":[5,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":1,"yontem":"tremaux","no":14,"hucre":[4,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":1,"yontem":"tremaux","no":15,"hucre":[3,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":1,"yontem":"tremaux","no":16,"hucre":[3,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":1,"yontem":"tremaux","no":17,"hucre":[2,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":18,"hucre":[2,0],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":1,"yontem":"tremaux","no":19,"hucre":[3,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Döngü kapandı: geldiği yoldan geri dön","gerekce":"Döngü kapandı: geldiği yoldan geri dön"}
+{"tohum":1,"yontem":"tremaux","no":20,"hucre":[2,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":1,"yontem":"tremaux","no":21,"hucre":[1,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":22,"hucre":[1,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":23,"hucre":[1,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":24,"hucre":[1,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":25,"hucre":[1,4],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":1,"yontem":"tremaux","no":26,"hucre":[2,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":27,"hucre":[2,5],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":1,"yontem":"tremaux","no":28,"hucre":[3,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":29,"hucre":[3,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":30,"hucre":[4,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":31,"hucre":[4,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":32,"hucre":[5,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":33,"hucre":[5,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":34,"hucre":[5,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":35,"hucre":[4,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":36,"hucre":[3,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":1,"yontem":"tremaux","no":37,"hucre":[2,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":1,"yontem":"llm","no":1,"hucre":[3,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.46,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":2,"hucre":[4,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.48,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":3,"hucre":[5,0],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.37,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":4,"hucre":[5,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.1,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":5,"hucre":[5,2],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.05,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":6,"hucre":[4,2],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.99,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":7,"hucre":[3,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.06,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":8,"hucre":[3,1],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.12,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":9,"hucre":[4,1],"yon":"G","kaynak":"llm","hedef":"GEZİLDİ","sure":3.71,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":10,"hucre":[4,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":1,"yontem":"llm","no":11,"hucre":[3,0],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.95,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":12,"hucre":[2,0],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.03,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":13,"hucre":[1,0],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.28,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":14,"hucre":[1,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.22,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":15,"hucre":[1,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.19,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":16,"hucre":[1,3],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.33,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":17,"hucre":[1,4],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.16,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":18,"hucre":[2,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.34,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":19,"hucre":[2,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.09,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":20,"hucre":[3,5],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.17,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":21,"hucre":[3,4],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.03,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":22,"hucre":[4,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.23,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":23,"hucre":[4,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.12,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":24,"hucre":[5,5],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.06,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":25,"hucre":[5,4],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.22,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":26,"hucre":[5,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.07,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":27,"hucre":[4,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.07,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":28,"hucre":[3,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.97,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":1,"yontem":"llm","no":29,"hucre":[2,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":2,"yontem":"kural","no":1,"hucre":[4,1],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":2,"hucre":[4,2],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":3,"hucre":[4,3],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":4,"hucre":[5,3],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":5,"hucre":[5,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":6,"hucre":[5,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":7,"hucre":[4,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":8,"hucre":[4,4],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":9,"hucre":[3,4],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":10,"hucre":[2,4],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":11,"hucre":[1,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":12,"hucre":[1,3],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":13,"hucre":[2,3],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":14,"hucre":[2,2],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":15,"hucre":[3,2],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":16,"hucre":[3,1],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":17,"hucre":[3,0],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":18,"hucre":[4,0],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":19,"hucre":[5,0],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":20,"hucre":[5,1],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":21,"hucre":[4,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"kural","no":22,"hucre":[4,2],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":23,"hucre":[5,2],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":24,"hucre":[5,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"kural","no":25,"hucre":[4,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":26,"hucre":[3,3],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":2,"yontem":"kural","no":27,"hucre":[4,3],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":28,"hucre":[5,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"kural","no":29,"hucre":[5,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"kural","no":30,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"kural","no":31,"hucre":[4,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":32,"hucre":[3,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":33,"hucre":[2,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":34,"hucre":[1,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":35,"hucre":[0,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":36,"hucre":[0,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":2,"yontem":"kural","no":37,"hucre":[0,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"kural","no":38,"hucre":[0,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"kural","no":39,"hucre":[1,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"kural","no":40,"hucre":[1,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"kural","no":41,"hucre":[0,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"kural","no":42,"hucre":[0,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"kural","no":43,"hucre":[1,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"kural","no":44,"hucre":[2,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":2,"yontem":"tremaux","no":1,"hucre":[4,1],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":2,"yontem":"tremaux","no":2,"hucre":[4,2],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":2,"yontem":"tremaux","no":3,"hucre":[4,3],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":2,"yontem":"tremaux","no":4,"hucre":[5,3],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":2,"yontem":"tremaux","no":5,"hucre":[5,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":6,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":7,"hucre":[4,5],"yon":"G","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":2,"yontem":"tremaux","no":8,"hucre":[4,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":9,"hucre":[3,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":10,"hucre":[2,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":11,"hucre":[1,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":12,"hucre":[1,3],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":2,"yontem":"tremaux","no":13,"hucre":[2,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":14,"hucre":[2,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":15,"hucre":[3,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":16,"hucre":[3,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":17,"hucre":[3,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":18,"hucre":[4,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":19,"hucre":[5,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":20,"hucre":[5,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":21,"hucre":[4,1],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Döngü kapandı: geldiği yoldan geri dön","gerekce":"Döngü kapandı: geldiği yoldan geri dön"}
+{"tohum":2,"yontem":"tremaux","no":22,"hucre":[5,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":23,"hucre":[5,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":24,"hucre":[4,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":25,"hucre":[3,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":26,"hucre":[3,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":27,"hucre":[3,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":28,"hucre":[2,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":29,"hucre":[2,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":30,"hucre":[1,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":31,"hucre":[0,3],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":2,"yontem":"tremaux","no":32,"hucre":[0,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":33,"hucre":[0,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":34,"hucre":[1,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":35,"hucre":[2,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":36,"hucre":[3,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":37,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Döngü kapandı: geldiği yoldan geri dön","gerekce":"Döngü kapandı: geldiği yoldan geri dön"}
+{"tohum":2,"yontem":"tremaux","no":38,"hucre":[3,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":39,"hucre":[2,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":40,"hucre":[1,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":41,"hucre":[0,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":42,"hucre":[0,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":43,"hucre":[0,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":2,"yontem":"tremaux","no":44,"hucre":[0,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":45,"hucre":[1,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":46,"hucre":[1,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":47,"hucre":[0,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":48,"hucre":[0,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":49,"hucre":[1,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":2,"yontem":"tremaux","no":50,"hucre":[2,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":2,"yontem":"llm","no":1,"hucre":[4,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":2.78,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":2,"hucre":[4,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.33,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":3,"hucre":[4,3],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.03,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":4,"hucre":[5,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.32,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":5,"hucre":[5,2],"yon":"K","kaynak":"llm","hedef":"GEZİLDİ","sure":4.01,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":6,"hucre":[5,3],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.69,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":7,"hucre":[5,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.08,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":8,"hucre":[5,5],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.67,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":9,"hucre":[4,5],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.48,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":10,"hucre":[4,4],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.73,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":11,"hucre":[3,4],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.71,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":12,"hucre":[2,4],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.06,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":13,"hucre":[1,4],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.17,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":14,"hucre":[1,3],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.37,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":15,"hucre":[2,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.53,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":16,"hucre":[2,2],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.4,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":17,"hucre":[3,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.5,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":18,"hucre":[3,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.47,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":19,"hucre":[3,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.4,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":20,"hucre":[4,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.23,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":21,"hucre":[5,0],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.31,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":22,"hucre":[5,1],"yon":"G","kaynak":"llm","hedef":"GEZİLDİ","sure":3.82,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":23,"hucre":[5,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":24,"hucre":[4,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":25,"hucre":[3,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":26,"hucre":[3,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":27,"hucre":[3,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":28,"hucre":[2,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":29,"hucre":[2,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":30,"hucre":[1,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.42,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":31,"hucre":[0,3],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.2,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":32,"hucre":[0,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.04,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":33,"hucre":[0,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.98,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":34,"hucre":[1,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.98,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":35,"hucre":[2,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.15,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":36,"hucre":[3,5],"yon":"D","kaynak":"llm","hedef":"GEZİLDİ","sure":3.74,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":37,"hucre":[4,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":38,"hucre":[5,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":39,"hucre":[5,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":40,"hucre":[5,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":41,"hucre":[4,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":4,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":2,"yontem":"llm","no":42,"hucre":[3,3],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":2,"yontem":"llm","no":43,"hucre":[4,3],"yon":"G","kaynak":"llm","hedef":"GEZİLDİ","sure":3.22,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":2,"yontem":"llm","no":44,"hucre":[4,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":45,"hucre":[5,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":46,"hucre":[5,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":47,"hucre":[5,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":48,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":49,"hucre":[4,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":50,"hucre":[4,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":51,"hucre":[3,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":52,"hucre":[2,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":53,"hucre":[1,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":54,"hucre":[1,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":2,"yontem":"llm","no":55,"hucre":[0,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"llm","no":56,"hucre":[0,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"llm","no":57,"hucre":[1,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"llm","no":58,"hucre":[1,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"llm","no":59,"hucre":[0,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"llm","no":60,"hucre":[0,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"llm","no":61,"hucre":[1,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":2,"yontem":"llm","no":62,"hucre":[2,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":3,"yontem":"kural","no":1,"hucre":[4,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":3,"yontem":"kural","no":2,"hucre":[5,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":3,"yontem":"kural","no":3,"hucre":[5,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":3,"yontem":"kural","no":4,"hucre":[4,1],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"DOĞU tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":5,"hucre":[4,2],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":6,"hucre":[4,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":7,"hucre":[3,3],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":8,"hucre":[3,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":9,"hucre":[3,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":10,"hucre":[4,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":11,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":3,"yontem":"kural","no":12,"hucre":[4,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"DOĞU tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":13,"hucre":[4,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":14,"hucre":[5,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":15,"hucre":[5,3],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":16,"hucre":[5,2],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":17,"hucre":[4,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":3,"yontem":"kural","no":18,"hucre":[4,1],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"DOĞU tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":19,"hucre":[3,1],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":20,"hucre":[3,2],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":21,"hucre":[2,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":3,"yontem":"kural","no":22,"hucre":[3,2],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":23,"hucre":[3,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":24,"hucre":[2,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":25,"hucre":[1,3],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":26,"hucre":[1,2],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":27,"hucre":[1,1],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":28,"hucre":[2,1],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":29,"hucre":[2,0],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":30,"hucre":[1,0],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":3,"yontem":"kural","no":31,"hucre":[0,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":3,"yontem":"tremaux","no":1,"hucre":[4,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":2,"hucre":[5,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":3,"hucre":[5,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":4,"hucre":[4,1],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":3,"yontem":"tremaux","no":5,"hucre":[4,2],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":3,"yontem":"tremaux","no":6,"hucre":[4,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":7,"hucre":[3,3],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":3,"yontem":"tremaux","no":8,"hucre":[3,4],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":3,"yontem":"tremaux","no":9,"hucre":[3,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":10,"hucre":[4,5],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":3,"yontem":"tremaux","no":11,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: geri dön","gerekce":"Çıkmaz: geri dön"}
+{"tohum":3,"yontem":"tremaux","no":12,"hucre":[4,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":3,"yontem":"tremaux","no":13,"hucre":[4,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":14,"hucre":[5,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":15,"hucre":[5,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":16,"hucre":[5,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":17,"hucre":[4,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Döngü kapandı: geldiği yoldan geri dön","gerekce":"Döngü kapandı: geldiği yoldan geri dön"}
+{"tohum":3,"yontem":"tremaux","no":18,"hucre":[5,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":3,"yontem":"tremaux","no":19,"hucre":[5,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":3,"yontem":"tremaux","no":20,"hucre":[5,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":3,"yontem":"tremaux","no":21,"hucre":[4,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":3,"yontem":"tremaux","no":22,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":3,"yontem":"tremaux","no":23,"hucre":[3,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":3,"yontem":"tremaux","no":24,"hucre":[3,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":3,"yontem":"tremaux","no":25,"hucre":[2,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":26,"hucre":[1,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":27,"hucre":[1,5],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":3,"yontem":"tremaux","no":28,"hucre":[2,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: geri dön","gerekce":"Çıkmaz: geri dön"}
+{"tohum":3,"yontem":"tremaux","no":29,"hucre":[1,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":3,"yontem":"tremaux","no":30,"hucre":[0,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":31,"hucre":[0,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":32,"hucre":[0,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":3,"yontem":"tremaux","no":33,"hucre":[0,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":3,"yontem":"llm","no":1,"hucre":[4,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":3,"yontem":"llm","no":2,"hucre":[5,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":3,"yontem":"llm","no":3,"hucre":[5,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":3,"yontem":"llm","no":4,"hucre":[4,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":2.76,"sor":true,"aciklama":"DOĞU tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":3,"yontem":"llm","no":5,"hucre":[4,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.11,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":6,"hucre":[4,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":5.07,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":7,"hucre":[3,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.65,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":8,"hucre":[3,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.46,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":9,"hucre":[3,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.82,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":10,"hucre":[3,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":3,"yontem":"llm","no":11,"hucre":[3,1],"yon":"K","kaynak":"llm","hedef":"GEZİLDİ","sure":3.38,"sor":true,"aciklama":"GÜNEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":3,"yontem":"llm","no":12,"hucre":[3,2],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.35,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":13,"hucre":[2,2],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":3,"yontem":"llm","no":14,"hucre":[3,2],"yon":"K","kaynak":"llm","hedef":"GEZİLDİ","sure":3.42,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":3,"yontem":"llm","no":15,"hucre":[3,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.08,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":16,"hucre":[2,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.74,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":17,"hucre":[1,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.15,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":18,"hucre":[1,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":2.77,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":19,"hucre":[1,1],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.24,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":20,"hucre":[2,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.35,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":21,"hucre":[2,0],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.98,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":22,"hucre":[1,0],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.05,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":3,"yontem":"llm","no":23,"hucre":[0,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":4,"yontem":"kural","no":1,"hucre":[5,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":4,"yontem":"kural","no":2,"hucre":[5,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":3,"hucre":[5,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":4,"hucre":[5,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":5,"hucre":[4,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":6,"hucre":[4,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"GÜNEY tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":4,"yontem":"kural","no":7,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":4,"yontem":"kural","no":8,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":9,"hucre":[3,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":10,"hucre":[2,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":11,"hucre":[1,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":12,"hucre":[0,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":13,"hucre":[0,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"kural","no":14,"hucre":[0,3],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"KUZEY tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":4,"yontem":"kural","no":15,"hucre":[1,3],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":4,"yontem":"kural","no":16,"hucre":[1,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":4,"yontem":"kural","no":17,"hucre":[2,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":4,"yontem":"kural","no":18,"hucre":[3,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":4,"yontem":"kural","no":19,"hucre":[3,3],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":4,"yontem":"kural","no":20,"hucre":[4,3],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":4,"yontem":"kural","no":21,"hucre":[4,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":4,"yontem":"tremaux","no":1,"hucre":[5,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":2,"hucre":[5,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":3,"hucre":[5,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":4,"hucre":[5,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":5,"hucre":[4,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":6,"hucre":[4,5],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":4,"yontem":"tremaux","no":7,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: geri dön","gerekce":"Çıkmaz: geri dön"}
+{"tohum":4,"yontem":"tremaux","no":8,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":4,"yontem":"tremaux","no":9,"hucre":[3,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":10,"hucre":[2,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":11,"hucre":[1,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":12,"hucre":[0,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":13,"hucre":[0,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":14,"hucre":[0,3],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":4,"yontem":"tremaux","no":15,"hucre":[1,3],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":4,"yontem":"tremaux","no":16,"hucre":[1,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":17,"hucre":[2,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":18,"hucre":[3,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":19,"hucre":[3,3],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":4,"yontem":"tremaux","no":20,"hucre":[4,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":4,"yontem":"tremaux","no":21,"hucre":[4,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":4,"yontem":"llm","no":1,"hucre":[5,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":4,"yontem":"llm","no":2,"hucre":[5,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":3,"hucre":[5,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":4,"hucre":[5,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":5,"hucre":[4,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":6,"hucre":[4,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.7,"sor":true,"aciklama":"GÜNEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":4,"yontem":"llm","no":7,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":4,"yontem":"llm","no":8,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":9,"hucre":[3,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":10,"hucre":[2,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":11,"hucre":[1,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":12,"hucre":[0,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":13,"hucre":[0,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":4,"yontem":"llm","no":14,"hucre":[0,3],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.71,"sor":true,"aciklama":"KUZEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":4,"yontem":"llm","no":15,"hucre":[1,3],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.44,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":4,"yontem":"llm","no":16,"hucre":[2,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.13,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":4,"yontem":"llm","no":17,"hucre":[2,2],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.07,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":4,"yontem":"llm","no":18,"hucre":[3,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.2,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":4,"yontem":"llm","no":19,"hucre":[3,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.2,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":4,"yontem":"llm","no":20,"hucre":[3,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.15,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":4,"yontem":"llm","no":21,"hucre":[4,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":5,"yontem":"kural","no":1,"hucre":[4,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":2,"hucre":[4,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":3,"hucre":[3,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":4,"hucre":[3,4],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":5,"hucre":[2,4],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":6,"hucre":[1,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":7,"hucre":[1,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":8,"hucre":[0,3],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":9,"hucre":[0,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":10,"hucre":[0,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":5,"yontem":"kural","no":11,"hucre":[1,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":5,"yontem":"tremaux","no":1,"hucre":[4,4],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":5,"yontem":"tremaux","no":2,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":5,"yontem":"tremaux","no":3,"hucre":[3,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":5,"yontem":"tremaux","no":4,"hucre":[3,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":5,"yontem":"tremaux","no":5,"hucre":[2,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":5,"yontem":"tremaux","no":6,"hucre":[1,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":5,"yontem":"tremaux","no":7,"hucre":[1,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":5,"yontem":"tremaux","no":8,"hucre":[0,3],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":5,"yontem":"tremaux","no":9,"hucre":[0,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":5,"yontem":"tremaux","no":10,"hucre":[0,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":5,"yontem":"tremaux","no":11,"hucre":[1,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":5,"yontem":"llm","no":1,"hucre":[4,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":2.87,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":2,"hucre":[4,5],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.01,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":3,"hucre":[3,5],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.07,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":4,"hucre":[3,4],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.98,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":5,"hucre":[2,4],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":6,"hucre":[1,4],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.13,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":7,"hucre":[1,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.96,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":8,"hucre":[0,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.15,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":9,"hucre":[0,2],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.11,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":10,"hucre":[1,2],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.07,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":11,"hucre":[2,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.12,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":12,"hucre":[2,1],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.92,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":13,"hucre":[3,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.05,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":14,"hucre":[3,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.99,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":15,"hucre":[4,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.13,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":16,"hucre":[5,0],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.18,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":17,"hucre":[5,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.08,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":18,"hucre":[5,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.12,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":19,"hucre":[5,3],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.48,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":20,"hucre":[5,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.15,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":21,"hucre":[5,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":5,"yontem":"llm","no":22,"hucre":[5,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":5,"yontem":"llm","no":23,"hucre":[5,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.88,"sor":true,"aciklama":"KUZEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":5,"yontem":"llm","no":24,"hucre":[4,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.67,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":25,"hucre":[4,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.01,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":26,"hucre":[4,1],"yon":"K","kaynak":"llm","hedef":"GEZİLDİ","sure":3.71,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":27,"hucre":[4,2],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.32,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":28,"hucre":[3,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.08,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":29,"hucre":[3,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.66,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":30,"hucre":[2,3],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":5,"yontem":"llm","no":31,"hucre":[3,3],"yon":"D","kaynak":"llm","hedef":"GEZİLDİ","sure":3.23,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":5,"yontem":"llm","no":32,"hucre":[4,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":5,"yontem":"llm","no":33,"hucre":[4,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":5,"yontem":"llm","no":34,"hucre":[4,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":5,"yontem":"llm","no":35,"hucre":[4,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":5,"yontem":"llm","no":36,"hucre":[3,0],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.32,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":37,"hucre":[2,0],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.87,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":38,"hucre":[1,0],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.04,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":39,"hucre":[1,1],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.63,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":40,"hucre":[0,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":2.79,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":5,"yontem":"llm","no":41,"hucre":[0,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":5,"yontem":"llm","no":42,"hucre":[0,1],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":5,"yontem":"llm","no":43,"hucre":[1,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":5,"yontem":"llm","no":44,"hucre":[1,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":5,"yontem":"llm","no":45,"hucre":[2,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":5,"yontem":"llm","no":46,"hucre":[3,0],"yon":"K","kaynak":"llm","hedef":"GEZİLDİ","sure":3.35,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":5,"yontem":"llm","no":47,"hucre":[3,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":5,"yontem":"llm","no":48,"hucre":[2,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":5,"yontem":"llm","no":49,"hucre":[2,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":5,"yontem":"llm","no":50,"hucre":[1,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":5,"yontem":"llm","no":51,"hucre":[0,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":5,"yontem":"llm","no":52,"hucre":[0,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":5,"yontem":"llm","no":53,"hucre":[0,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":5,"yontem":"llm","no":54,"hucre":[0,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":5,"yontem":"llm","no":55,"hucre":[1,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":6,"yontem":"kural","no":1,"hucre":[3,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":6,"yontem":"kural","no":2,"hucre":[4,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":6,"yontem":"kural","no":3,"hucre":[4,1],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"GÜNEY tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":4,"hucre":[5,1],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":5,"hucre":[5,2],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":6,"hucre":[5,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":7,"hucre":[4,3],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":8,"hucre":[4,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":9,"hucre":[5,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":10,"hucre":[5,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":11,"hucre":[4,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":12,"hucre":[3,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":13,"hucre":[2,5],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":6,"yontem":"kural","no":14,"hucre":[1,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":6,"yontem":"tremaux","no":1,"hucre":[3,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":2,"hucre":[4,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":3,"hucre":[4,1],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":6,"yontem":"tremaux","no":4,"hucre":[5,1],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":6,"yontem":"tremaux","no":5,"hucre":[5,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":6,"hucre":[5,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":7,"hucre":[4,3],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":6,"yontem":"tremaux","no":8,"hucre":[4,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":9,"hucre":[5,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":10,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":11,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":12,"hucre":[3,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":13,"hucre":[2,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":6,"yontem":"tremaux","no":14,"hucre":[1,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":6,"yontem":"llm","no":1,"hucre":[3,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":6,"yontem":"llm","no":2,"hucre":[4,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":6,"yontem":"llm","no":3,"hucre":[4,1],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.64,"sor":true,"aciklama":"GÜNEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":6,"yontem":"llm","no":4,"hucre":[5,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":2.97,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":5,"hucre":[5,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":6,"yontem":"llm","no":6,"hucre":[5,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":2.38,"sor":true,"aciklama":"GÜNEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":6,"yontem":"llm","no":7,"hucre":[5,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.27,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":8,"hucre":[5,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.11,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":9,"hucre":[4,3],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.67,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":10,"hucre":[4,4],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.29,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":11,"hucre":[5,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.43,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":12,"hucre":[5,5],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.23,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":13,"hucre":[4,5],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.25,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":14,"hucre":[3,5],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.14,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":15,"hucre":[2,5],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.23,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":6,"yontem":"llm","no":16,"hucre":[1,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":7,"yontem":"kural","no":1,"hucre":[0,0],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":2,"hucre":[0,1],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":3,"hucre":[0,2],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":4,"hucre":[0,3],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":5,"hucre":[0,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":6,"hucre":[0,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":7,"hucre":[1,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":8,"hucre":[1,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":9,"hucre":[2,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":10,"hucre":[2,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":11,"hucre":[3,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":7,"yontem":"kural","no":12,"hucre":[4,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":7,"yontem":"tremaux","no":1,"hucre":[0,0],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":7,"yontem":"tremaux","no":2,"hucre":[0,1],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":7,"yontem":"tremaux","no":3,"hucre":[0,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":7,"yontem":"tremaux","no":4,"hucre":[0,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":7,"yontem":"tremaux","no":5,"hucre":[0,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":7,"yontem":"tremaux","no":6,"hucre":[0,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":7,"yontem":"tremaux","no":7,"hucre":[1,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":7,"yontem":"tremaux","no":8,"hucre":[1,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":7,"yontem":"tremaux","no":9,"hucre":[2,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":7,"yontem":"tremaux","no":10,"hucre":[2,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":7,"yontem":"tremaux","no":11,"hucre":[3,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":7,"yontem":"tremaux","no":12,"hucre":[4,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":7,"yontem":"llm","no":1,"hucre":[0,0],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":2.53,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":2,"hucre":[0,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.17,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":3,"hucre":[0,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.26,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":4,"hucre":[0,3],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.17,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":5,"hucre":[0,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.15,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":6,"hucre":[0,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.91,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":7,"hucre":[1,5],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.09,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":8,"hucre":[1,4],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.01,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":9,"hucre":[2,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.15,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":10,"hucre":[2,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.96,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":11,"hucre":[3,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.06,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":7,"yontem":"llm","no":12,"hucre":[4,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":8,"yontem":"kural","no":1,"hucre":[0,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":8,"yontem":"kural","no":2,"hucre":[0,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"kural","no":3,"hucre":[1,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"kural","no":4,"hucre":[2,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"kural","no":5,"hucre":[3,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":6,"hucre":[3,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":7,"hucre":[4,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":8,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":8,"yontem":"kural","no":9,"hucre":[4,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"DOĞU tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":10,"hucre":[4,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":11,"hucre":[5,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":12,"hucre":[5,3],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":13,"hucre":[5,2],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":14,"hucre":[5,1],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":15,"hucre":[5,0],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":16,"hucre":[4,0],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":17,"hucre":[4,1],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":18,"hucre":[3,1],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":19,"hucre":[2,1],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":20,"hucre":[2,2],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":21,"hucre":[2,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":22,"hucre":[1,3],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":23,"hucre":[1,2],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":24,"hucre":[1,1],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":25,"hucre":[0,1],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":26,"hucre":[0,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":8,"yontem":"kural","no":27,"hucre":[0,1],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"KUZEY tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":28,"hucre":[0,0],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":29,"hucre":[1,0],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":8,"yontem":"kural","no":30,"hucre":[2,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":8,"yontem":"tremaux","no":1,"hucre":[0,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":2,"hucre":[0,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":3,"hucre":[1,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":4,"hucre":[2,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":5,"hucre":[3,4],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":8,"yontem":"tremaux","no":6,"hucre":[3,5],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":8,"yontem":"tremaux","no":7,"hucre":[4,5],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":8,"yontem":"tremaux","no":8,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: geri dön","gerekce":"Çıkmaz: geri dön"}
+{"tohum":8,"yontem":"tremaux","no":9,"hucre":[4,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":8,"yontem":"tremaux","no":10,"hucre":[4,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":11,"hucre":[5,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":12,"hucre":[5,3],"yon":"G","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":8,"yontem":"tremaux","no":13,"hucre":[5,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":14,"hucre":[5,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":15,"hucre":[5,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":16,"hucre":[4,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":17,"hucre":[4,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":18,"hucre":[3,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":19,"hucre":[2,1],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":20,"hucre":[2,2],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":8,"yontem":"tremaux","no":21,"hucre":[2,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":22,"hucre":[1,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":23,"hucre":[1,2],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":8,"yontem":"tremaux","no":24,"hucre":[2,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Döngü kapandı: geldiği yoldan geri dön","gerekce":"Döngü kapandı: geldiği yoldan geri dön"}
+{"tohum":8,"yontem":"tremaux","no":25,"hucre":[1,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":8,"yontem":"tremaux","no":26,"hucre":[1,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":27,"hucre":[0,1],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":8,"yontem":"tremaux","no":28,"hucre":[0,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: geri dön","gerekce":"Çıkmaz: geri dön"}
+{"tohum":8,"yontem":"tremaux","no":29,"hucre":[0,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":8,"yontem":"tremaux","no":30,"hucre":[0,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":31,"hucre":[1,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":8,"yontem":"tremaux","no":32,"hucre":[2,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":8,"yontem":"llm","no":1,"hucre":[0,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":8,"yontem":"llm","no":2,"hucre":[0,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":3,"hucre":[1,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":4,"hucre":[2,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":5,"hucre":[3,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":2.84,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":8,"yontem":"llm","no":6,"hucre":[3,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.98,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":7,"hucre":[4,5],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.03,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":8,"hucre":[4,4],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.82,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":9,"hucre":[5,4],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":2.68,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":10,"hucre":[5,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":2.96,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":11,"hucre":[5,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":2.77,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":12,"hucre":[5,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":2.86,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":13,"hucre":[5,0],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":14,"hucre":[4,0],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.03,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":15,"hucre":[4,1],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.96,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":16,"hucre":[3,1],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.13,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":17,"hucre":[2,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.48,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":18,"hucre":[2,2],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.43,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":19,"hucre":[3,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.3,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":20,"hucre":[3,3],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.61,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":21,"hucre":[4,3],"yon":"D","kaynak":"llm","hedef":"GEZİLDİ","sure":3.7,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":22,"hucre":[5,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":23,"hucre":[5,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":24,"hucre":[4,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":25,"hucre":[4,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.48,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":26,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":8,"yontem":"llm","no":27,"hucre":[4,5],"yon":"G","kaynak":"llm","hedef":"GEZİLDİ","sure":3.37,"sor":true,"aciklama":"DOĞU tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":8,"yontem":"llm","no":28,"hucre":[4,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":29,"hucre":[5,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":30,"hucre":[5,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":31,"hucre":[4,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":32,"hucre":[3,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":33,"hucre":[3,2],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.49,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":34,"hucre":[4,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":8,"yontem":"llm","no":35,"hucre":[3,2],"yon":"K","kaynak":"llm","hedef":"GEZİLDİ","sure":3.45,"sor":true,"aciklama":"DOĞU tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":8,"yontem":"llm","no":36,"hucre":[3,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":37,"hucre":[3,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":38,"hucre":[3,5],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.46,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":39,"hucre":[2,5],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.03,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":40,"hucre":[1,5],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.02,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":41,"hucre":[0,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":8,"yontem":"llm","no":42,"hucre":[1,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":43,"hucre":[2,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":44,"hucre":[3,5],"yon":"G","kaynak":"llm","hedef":"GEZİLDİ","sure":3.3,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":8,"yontem":"llm","no":45,"hucre":[3,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":46,"hucre":[3,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":47,"hucre":[3,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":8,"yontem":"llm","no":48,"hucre":[2,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":2.91,"sor":true,"aciklama":"DOĞU, GÜNEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":8,"yontem":"llm","no":49,"hucre":[2,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.03,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":50,"hucre":[1,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.21,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":8,"yontem":"llm","no":51,"hucre":[1,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":52,"hucre":[1,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":53,"hucre":[0,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.02,"sor":true,"aciklama":"DOĞU tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":8,"yontem":"llm","no":54,"hucre":[0,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":8,"yontem":"llm","no":55,"hucre":[0,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":56,"hucre":[0,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":57,"hucre":[1,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":8,"yontem":"llm","no":58,"hucre":[2,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":9,"yontem":"kural","no":1,"hucre":[1,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":2,"hucre":[2,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":3,"hucre":[2,4],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":4,"hucre":[1,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"KUZEY, DOĞU tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":5,"hucre":[1,3],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":6,"hucre":[1,2],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":7,"hucre":[0,2],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":8,"hucre":[0,1],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":9,"hucre":[1,1],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":10,"hucre":[1,0],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":11,"hucre":[2,0],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":12,"hucre":[3,0],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":13,"hucre":[4,0],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":14,"hucre":[4,1],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":15,"hucre":[5,1],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":16,"hucre":[5,2],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":17,"hucre":[5,3],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":18,"hucre":[4,3],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":19,"hucre":[4,4],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":20,"hucre":[3,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":21,"hucre":[3,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":22,"hucre":[4,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":23,"hucre":[5,5],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":24,"hucre":[5,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":9,"yontem":"kural","no":25,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":9,"yontem":"kural","no":26,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":9,"yontem":"kural","no":27,"hucre":[3,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":9,"yontem":"kural","no":28,"hucre":[3,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"KUZEY tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":29,"hucre":[3,3],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":30,"hucre":[3,2],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":31,"hucre":[4,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":9,"yontem":"kural","no":32,"hucre":[3,2],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"DOĞU tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":9,"yontem":"kural","no":33,"hucre":[3,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":9,"yontem":"tremaux","no":1,"hucre":[1,5],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":9,"yontem":"tremaux","no":2,"hucre":[2,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":3,"hucre":[2,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":4,"hucre":[1,4],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":9,"yontem":"tremaux","no":5,"hucre":[1,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Döngü kapandı: geldiği yoldan geri dön","gerekce":"Döngü kapandı: geldiği yoldan geri dön"}
+{"tohum":9,"yontem":"tremaux","no":6,"hucre":[1,4],"yon":"G","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":9,"yontem":"tremaux","no":7,"hucre":[1,3],"yon":"G","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":9,"yontem":"tremaux","no":8,"hucre":[1,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":9,"hucre":[0,2],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":10,"hucre":[0,1],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":11,"hucre":[1,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":12,"hucre":[1,0],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":9,"yontem":"tremaux","no":13,"hucre":[2,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":14,"hucre":[3,0],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":15,"hucre":[4,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":16,"hucre":[4,1],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":17,"hucre":[5,1],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":9,"yontem":"tremaux","no":18,"hucre":[5,2],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":19,"hucre":[5,3],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":20,"hucre":[4,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":21,"hucre":[4,4],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":22,"hucre":[3,4],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":9,"yontem":"tremaux","no":23,"hucre":[3,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":24,"hucre":[4,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":25,"hucre":[5,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":26,"hucre":[5,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: geri dön","gerekce":"Çıkmaz: geri dön"}
+{"tohum":9,"yontem":"tremaux","no":27,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":9,"yontem":"tremaux","no":28,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":9,"yontem":"tremaux","no":29,"hucre":[3,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":9,"yontem":"tremaux","no":30,"hucre":[3,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":9,"yontem":"tremaux","no":31,"hucre":[3,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":9,"yontem":"tremaux","no":32,"hucre":[3,2],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":9,"yontem":"tremaux","no":33,"hucre":[4,2],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: geri dön","gerekce":"Çıkmaz: geri dön"}
+{"tohum":9,"yontem":"tremaux","no":34,"hucre":[3,2],"yon":"G","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":9,"yontem":"tremaux","no":35,"hucre":[3,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":9,"yontem":"llm","no":1,"hucre":[1,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.75,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":2,"hucre":[2,5],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.15,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":3,"hucre":[2,4],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.98,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":4,"hucre":[1,4],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":2.84,"sor":true,"aciklama":"KUZEY, DOĞU tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":9,"yontem":"llm","no":5,"hucre":[1,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.07,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":6,"hucre":[1,2],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.1,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":7,"hucre":[0,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.16,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":8,"hucre":[0,1],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.03,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":9,"hucre":[1,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":2.83,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":10,"hucre":[1,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.92,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":11,"hucre":[2,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.66,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":12,"hucre":[3,0],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.54,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":13,"hucre":[4,0],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":2.93,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":14,"hucre":[4,1],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.82,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":15,"hucre":[5,1],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.24,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":16,"hucre":[5,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.06,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":17,"hucre":[5,3],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.94,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":18,"hucre":[4,3],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.2,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":19,"hucre":[4,4],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":3.02,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":20,"hucre":[3,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.24,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":21,"hucre":[3,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.92,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":22,"hucre":[4,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.97,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":23,"hucre":[5,5],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":5.46,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":24,"hucre":[5,4],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":9,"yontem":"llm","no":25,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":9,"yontem":"llm","no":26,"hucre":[4,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":9,"yontem":"llm","no":27,"hucre":[3,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":9,"yontem":"llm","no":28,"hucre":[3,4],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.18,"sor":true,"aciklama":"KUZEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":9,"yontem":"llm","no":29,"hucre":[3,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.24,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":30,"hucre":[3,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.35,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":9,"yontem":"llm","no":31,"hucre":[3,1],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":10,"yontem":"kural","no":1,"hucre":[3,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":10,"yontem":"kural","no":2,"hucre":[2,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"kural","no":3,"hucre":[1,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"kural","no":4,"hucre":[1,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"kural","no":5,"hucre":[1,3],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"kural","no":6,"hucre":[2,3],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":7,"hucre":[2,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":8,"hucre":[3,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":9,"hucre":[4,4],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":10,"hucre":[4,5],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":11,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":10,"yontem":"kural","no":12,"hucre":[4,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"kural","no":13,"hucre":[4,4],"yon":"D","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"KUZEY tamamen gezildi, sorulmadı","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":14,"hucre":[5,4],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":15,"hucre":[5,3],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":16,"hucre":[5,2],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":17,"hucre":[5,1],"yon":"G","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":18,"hucre":[5,0],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":19,"hucre":[4,0],"yon":"B","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":20,"hucre":[3,0],"yon":"K","kaynak":"kural","hedef":null,"sure":null,"sor":true,"aciklama":"bütün açık yönler","gerekce":"Kural: en yakın keşfedilmemiş yere"}
+{"tohum":10,"yontem":"kural","no":21,"hucre":[3,1],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}
+{"tohum":10,"yontem":"tremaux","no":1,"hucre":[3,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":2,"hucre":[2,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":3,"hucre":[1,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":4,"hucre":[1,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":5,"hucre":[1,3],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":6,"hucre":[2,3],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":10,"yontem":"tremaux","no":7,"hucre":[2,4],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":8,"hucre":[3,4],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":10,"yontem":"tremaux","no":9,"hucre":[4,4],"yon":"K","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":10,"yontem":"tremaux","no":10,"hucre":[4,5],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":11,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: geri dön","gerekce":"Çıkmaz: geri dön"}
+{"tohum":10,"yontem":"tremaux","no":12,"hucre":[4,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"En az geçilen yol","gerekce":"En az geçilen yol"}
+{"tohum":10,"yontem":"tremaux","no":13,"hucre":[4,4],"yon":"D","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":10,"yontem":"tremaux","no":14,"hucre":[5,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":15,"hucre":[5,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":16,"hucre":[5,2],"yon":"G","kaynak":"tremaux","hedef":null,"sure":null,"sor":false,"aciklama":"Trémaux: ilk izinli yön (K, D, G, B sırası)","gerekce":"Trémaux: ilk izinli yön (K, D, G, B sırası)"}
+{"tohum":10,"yontem":"tremaux","no":17,"hucre":[5,1],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":18,"hucre":[5,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":19,"hucre":[4,0],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":20,"hucre":[3,0],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Tek yol","gerekce":"Tek yol"}
+{"tohum":10,"yontem":"tremaux","no":21,"hucre":[3,1],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görünüyor","gerekce":"Bitiş görünüyor"}
+{"tohum":10,"yontem":"llm","no":1,"hucre":[3,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":10,"yontem":"llm","no":2,"hucre":[2,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"llm","no":3,"hucre":[1,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"llm","no":4,"hucre":[1,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"llm","no":5,"hucre":[1,3],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"llm","no":6,"hucre":[2,3],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.14,"sor":true,"aciklama":"BATI tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":10,"yontem":"llm","no":7,"hucre":[2,4],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.96,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":8,"hucre":[3,4],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":4.73,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":9,"hucre":[3,3],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":4.72,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":10,"hucre":[3,2],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.05,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":11,"hucre":[4,2],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":3.15,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":12,"hucre":[5,2],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.4,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":13,"hucre":[5,3],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.26,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":14,"hucre":[5,4],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.96,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":15,"hucre":[4,4],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.95,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":16,"hucre":[4,5],"yon":"D","kaynak":"llm","hedef":"YENİ","sure":2.97,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":17,"hucre":[5,5],"yon":"B","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":10,"yontem":"llm","no":18,"hucre":[4,5],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı","gerekce":"Öbür yönler tamamen gezildi, bitiş orada olamaz: tek yön kaldı"}
+{"tohum":10,"yontem":"llm","no":19,"hucre":[4,4],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.47,"sor":true,"aciklama":"KUZEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":10,"yontem":"llm","no":20,"hucre":[4,3],"yon":"K","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Çıkmaz: tek açık yön","gerekce":"Çıkmaz: tek açık yön"}
+{"tohum":10,"yontem":"llm","no":21,"hucre":[4,4],"yon":"D","kaynak":"llm","hedef":"GEZİLDİ","sure":3.18,"sor":true,"aciklama":"KUZEY, GÜNEY tamamen gezildi, sorulmadı","gerekce":""}
+{"tohum":10,"yontem":"llm","no":22,"hucre":[5,4],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":10,"yontem":"llm","no":23,"hucre":[5,3],"yon":"G","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Seçilen keşfedilmemiş yere gidiyor","gerekce":"Seçilen keşfedilmemiş yere gidiyor"}
+{"tohum":10,"yontem":"llm","no":24,"hucre":[5,2],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.65,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":25,"hucre":[5,1],"yon":"G","kaynak":"llm","hedef":"YENİ","sure":3.1,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":26,"hucre":[5,0],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.97,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":27,"hucre":[4,0],"yon":"B","kaynak":"llm","hedef":"YENİ","sure":2.93,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":28,"hucre":[3,0],"yon":"K","kaynak":"llm","hedef":"YENİ","sure":3.14,"sor":true,"aciklama":"bütün açık yönler","gerekce":""}
+{"tohum":10,"yontem":"llm","no":29,"hucre":[3,1],"yon":"D","kaynak":"otomatik","hedef":null,"sure":null,"sor":false,"aciklama":"Bitiş görüldü: bitişe gidiyor","gerekce":"Bitiş görüldü: bitişe gidiyor"}

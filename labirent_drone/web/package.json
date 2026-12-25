@@ -1,0 +1,9 @@
+{
+  "name": "labirent-drone-web",
+  "private": true,
+  "type": "module",
+  "description": "Labirent drone'un tarayıcı sürümü: düzenlenebilir 6x6 labirent, Python'daki karar kodunun JavaScript karşılığı",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

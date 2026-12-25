@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labirent drone</title>
+<meta name="claude:search" content="Tarayıcıda çalışan labirent drone simülasyonu. 6x6 ızgarada duvar çizilir, başlangıç ve bitiş hücresi seçilir ya da rastgele çözülebilir labirent üretilir; drone labirenti bilmeden bitişi arar ve kavşaklarda kararı yerel bir dil modeli (Ollama), basit bir kural ya da Trémaux algoritması verir. Üstten görünen mavi duvarlı labirent tahtası, karar paneli ve karar günlüğü var. Maze solver, robot pathfinding, LLM agent demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="bant">
+  <div class="ic">
+    <h1>Labirent drone</h1>
+    <p class="giris">Duvarları çiz, başlangıç ve bitiş hücresini seç. Drone labirenti bilmeden bitişi arar; kavşaklarda kararı bilgisayarındaki dil modeli (Ollama, qwen2.5:3b), basit bir kural ya da Trémaux algoritması verir.</p>
+  </div>
+</header>
+
+<main class="ic calisma">
+  <section class="tahta-alani" aria-labelledby="tahta-baslik">
+    <h2 id="tahta-baslik" class="gizli">Labirent</h2>
+    <div class="arac-cubugu">
+      <div class="parcali" role="radiogroup" aria-label="Düzenleme aracı">
+        <button type="button" id="arac-duvar" role="radio" aria-checked="true" data-arac="duvar"><span class="isaret isaret-duvar" aria-hidden="true"></span>Duvar</button>
+        <button type="button" id="arac-baslangic" role="radio" aria-checked="false" data-arac="baslangic"><span class="isaret isaret-baslangic" aria-hidden="true"></span>Başlangıç</button>
+        <button type="button" id="arac-bitis" role="radio" aria-checked="false" data-arac="bitis"><span class="isaret isaret-bitis" aria-hidden="true"></span>Bitiş</button>
+      </div>
+      <div class="dugme-grubu">
+        <button type="button" id="rastgele">Rastgele labirent</button>
+        <button type="button" id="geri-al" disabled>Geri al</button>
+        <button type="button" id="temizle">Duvarları kaldır</button>
+      </div>
+    </div>
+
+    <svg id="tahta" viewBox="-16 -16 632 632" tabindex="0" role="application" aria-roledescription="labirent düzenleyici" aria-label="Labirent tahtası" aria-describedby="tahta-ipucu"></svg>
+
+    <p id="cozulebilir" class="durum-satiri" role="status"></p>
+    <label class="kutucuk"><input type="checkbox" id="noktalari-koru"> Rastgele labirentte başlangıç ve bitiş yerinde kalsın</label>
+    <p id="tahta-ipucu" class="ipucu">Duvar aracıyla bir kenara tıkla ya da kenarlar boyunca sürükle. Başlangıç ve Bitiş araçlarıyla bir hücreye tıkla. Klavyede: oklar hücre seçer, Shift ile ok o taraftaki duvarı açar ya da kapatır, Enter seçili aracı uygular, Ctrl+Z geri alır.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="panel-baslik">
+    <h2 id="panel-baslik">Kararı kim versin?</h2>
+    <p id="ayar-ozeti" class="ayar-ozeti" hidden></p>
+    <div id="ayarlar">
+    <fieldset class="modlar">
+      <legend class="gizli">Karar yöntemi</legend>
+      <label class="mod"><input type="radio" name="mod" id="mod-llm" value="llm">
+        <span><b>Dil modeli</b> Kavşakta seçenekleri Ollama’daki modele sorar. <span id="llm-not" class="not"></span></span></label>
+      <label class="mod"><input type="radio" name="mod" id="mod-kural" value="kural">
+        <span><b>Kural</b> LLM yok: hep en yakın keşfedilmemiş yere gider.</span></label>
+      <label class="mod"><input type="radio" name="mod" id="mod-tremaux" value="tremaux">
+        <span><b>Trémaux</b> Klasik algoritma: geçitleri işaretleyerek gezer.</span></label>
+    </fieldset>
+
+    <div id="ollama-ayar" class="ollama-ayar">
+      <div class="alanlar">
+        <label>Ollama adresi<input id="ollama-adres" type="url" spellcheck="false" autocomplete="off"></label>
+        <label>Model<input id="ollama-model" type="text" spellcheck="false" autocomplete="off"></label>
+        <label>Süre sınırı (sn)<input id="ollama-sure" type="number" min="2" max="120" step="1"></label>
+      </div>
+      <button type="button" id="baglanti-dene">Bağlantıyı dene</button>
+      <p id="ollama-durum" class="ollama-durum" role="status"></p>
+    </div>
+    </div>
+
+    <div class="kosu-dugmeleri">
+      <button type="button" id="baslat" class="birincil">Başlat</button>
+      <button type="button" id="duraklat" disabled>Duraklat</button>
+      <button type="button" id="adim">Bir adım</button>
+      <button type="button" id="sifirla" disabled>Sıfırla</button>
+      <label class="hiz">Hız
+        <select id="hiz">
+          <option value="yavas">Yavaş</option>
+          <option value="normal">Normal</option>
+          <option value="hizli">Hızlı</option>
+          <option value="aninda">Anında</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="sayilar" class="sayilar" aria-live="off"></div>
+
+    <div class="karar" aria-live="polite">
+      <p id="karar-baslik" class="karar-baslik">Henüz karar yok</p>
+      <dl class="karar-ayrinti">
+        <dt>Gördüğü</dt><dd id="karar-gordugu">Başlat’a bas: drone başlangıç hücresinden bitişi aramaya başlar.</dd>
+        <dt>Seçenekler</dt><dd id="karar-secenekler">—</dd>
+        <dt>Neden</dt><dd id="karar-neden">—</dd>
+      </dl>
+    </div>
+    <p id="sonuc" class="sonuc" role="status"></p>
+  </section>
+</main>
+
+<section class="ic gunluk-alani" aria-labelledby="gunluk-baslik">
+  <h2 id="gunluk-baslik">Karar günlüğü</h2>
+  <p class="ipucu">Son hamle en üstte. Modele sorulan adımlarda istem ve modelin cevabı açılabilir.</p>
+  <ol id="gunluk" class="gunluk" reversed></ol>
+</section>
+
+<section class="ic bilgi">
+  <div>
+    <h2>Dil modeliyle çalıştırmak için</h2>
+    <p>Model sitenin sunucusunda değil, senin bilgisayarında çalışır. Tarayıcı, başka bir adresten açılan sayfanın bilgisayarındaki Ollama’ya istek atmasına izin vermez. Ollama da varsayılan olarak yalnız localhost’tan açılan sayfalara cevap verir. Bu yüzden siteyi kendi bilgisayarında aç:</p>
+    <ol class="adimlar">
+      <li>Ollama’yı kur ve modeli indir: <code>ollama pull qwen2.5:3b</code></li>
+      <li>Proje klasöründe: <code>python labirent_drone/web/sunucu.py</code></li>
+      <li>Tarayıcıda <code>http://127.0.0.1:8000</code> açılır. “Dil modeli”ni seç, “Bağlantıyı dene”ye bas.</li>
+    </ol>
+    <p>Kural ve Trémaux modları her yerde çalışır, modele ihtiyaçları yoktur.</p>
+  </div>
+  <div>
+    <h2>Drone nasıl karar veriyor</h2>
+    <ul class="maddeler">
+      <li>Her hücrede yalnız dört tarafını ölçer: açık mı, duvar mı. Bitişi ancak yanındaki hücreden, aradaki taraf açıksa görür.</li>
+      <li>Çıkmazdan dönüş, tek yön kalınca gitme, bitişi görünce oraya gitme ve modelin seçtiği bilinen yere giden yol sorulmadan yapılır.</li>
+      <li>Kalan kavşaklarda seçenekler etiketlenir: YENİ (hiç gidilmedi), GEZİLDİ (ötesinde keşfedilmemiş yer var). Tamamen gezilmiş kollar hiç sorulmaz.</li>
+      <li>Model geç kalır ya da geçersiz cevap verirse o adımda güvenlik katmanı seçer. Drone aynı döngüyü tekrarlarsa ya da 72 hamlelik bütçe dolarsa yine güvenlik katmanı devreye girer.</li>
+      <li>Kod, Webots sürümündeki karar kodunun JavaScript karşılığıdır. İki sürümün aynı kararları verdiği testle denetlenir. Tek fark hedeftir: Webots’ta dış duvardaki çıkış, burada bitiş hücresi.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="ic altbilgi">
+  <p>Labirent drone, tarayıcı sürümü. Duvarlar, başlangıç ve bitiş bu tarayıcıda saklanır.</p>
+</footer>
+
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>

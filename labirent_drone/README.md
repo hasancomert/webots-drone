@@ -22,6 +22,66 @@ Bunların dışında kararı model verir; her soruda en az iki yönün ötesinde
 
 *Demo dünyası, `qwen2.5:3b`, son sürümle Webots koşusundan ekran görüntüsü (geliştirme ortamında, GPU'suz). 11. hamlede model (0,2) hücresinde GÜNEY'i seçti. Mavi satır modelin kararı ve süresi; altındaki satır, seçilen yönün istemdeki etiketi: YENİ, yani hiç gidilmemiş hücre. Seçeneklerde KUZEY yok: (0,3)–(0,4) kolu tamamen gezildi, çıkış orada olamaz. Zemindeki mavi çizgi bir kez, kırmızı çizgi iki kez geçilen koridor: drone (0,4) çıkmazına bir kez girip döndü. Drone'u turuncu halka gösterir; altındaki gri disk zemindeki yeridir.*
 
+## Tarayıcı sürümü: 6×6 labirent düzenleyici
+
+![Sitede dil modelinin bir koşusu](docs/site_llm.jpg)
+
+*Sitenin varsayılan labirentinde (rastgele, tohum 10) `qwen2.5:3b` ile bir koşu, geliştirme ortamında (GPU'suz). Drone 29 hamlede bitişe vardı, en kısa yol 15 hamle. Kararların 18'ini model verdi, 11 hamle otomatikti, güvenlik katmanı devreye girmedi. Mavi kare bir kez, kırmızı kare birden çok gezilen hücre; gri hücrelere hiç girilmedi. Sarı H başlangıç, yeşil bayrak bitiş.*
+
+`web/` klasöründe aynı drone'un tarayıcıda çalışan, fiziksiz bir sürümü var.
+
+- **Duvar:** 6×6'lık tahtada iki hücre arasındaki herhangi bir kenara tıklayınca duvar konur ya da kalkar. Kenarlar boyunca sürükleyerek de çizilir. Dış duvarlar hep kapalı.
+- **Başlangıç ve bitiş:** Araç çubuğundan seçilip bir hücreye tıklanır. Biri öbürünün üstüne konursa ikisi yer değiştirir.
+- **Rastgele labirent:** Her basışta çözülebilir bir labirent üretir. Önce her hücreye ulaşan döngüsüz bir labirent kurulur (rastgele DFS), sonra 3 duvar daha kaldırılıp döngü açılır. Bitiş, başlangıca en uzak hücrelerden biri olur. İstenirse başlangıç ve bitiş yerinde kalır.
+- **Çözülebilirlik:** Her değişiklikte en kısa yol hesaplanır (BFS). Bitişe yol yoksa tahtanın altında "Bitişe yol yok" yazar ve Başlat kapanır.
+- Geri al (Ctrl+Z), klavyeyle düzenleme, duraklatma, tek adım ve dört hız var. Labirent tarayıcıda saklanır.
+
+Kararı üç yöntemden biri verir: **Dil modeli** (Ollama'daki model), **Kural** (LLM yok: en yakın keşfedilmemiş yere gider; aşağıdaki tablolardaki "basit kural") ya da **Trémaux**. Karar panelinde drone'un o hücrede gördüğü, modele sunulan seçenekler ve kararın kaynağı yazar. Karar günlüğünde modele giden istem ve modelin cevabı açılabilir.
+
+**Çalıştırmak (Windows).** Ollama açık ve `qwen2.5:3b` yüklü olmalı. Python'un standart kütüphanesi yeter:
+
+```powershell
+C:\webots-ws\venv\Scripts\python.exe C:\webots-ws\webots-insans-g-re-\labirent_drone\web\sunucu.py
+```
+
+Tarayıcıda <http://127.0.0.1:8000> açılır. "Dil modeli"ni seçip "Bağlantıyı dene"ye bas. Kapatmak için komut penceresinde Ctrl+C.
+
+**Model sitede değil, bilgisayarda çalışıyor.** Site, sayfayı açan bilgisayardaki Ollama'ya istek atar. Ollama da her adresten açılan sayfaya cevap vermiyor. Bu ortamda Ollama'ya, farklı adreslerden açılmış bir sayfanın tarayıcısı gibi ön istek (CORS preflight) gönderdik: `http://localhost:8000` ve `http://127.0.0.1:5500` izin aldı; `https://hasancomert.github.io`, `https://claude.ai` ve dosyadan açılan sayfa (`Origin: null`) 403 aldı. Yani site internete konsa bile dil modeli modu ancak ziyaretçinin kendi bilgisayarında, Ollama kuruluyken ve sayfa localhost'tan açılınca çalışır. `sunucu.py` bunun için var. Kural ve Trémaux modları her yerde çalışır.
+
+Modeli doğrudan tarayıcıda (WebGPU ile) koşmak başka bir yol. WebLLM kütüphanesinin model listesinde `Qwen2.5-3B-Instruct-q4f16_1-MLC` var; gereken ekran belleği 2504,76 MB yazıyor [11]. Bunu denemedik. Ollama'daki `qwen2.5:3b` Q4_K_M nicemlemeli, WebLLM'deki q4f16_1; aynı istemle aynı kararları verip vermeyeceğini bilmiyoruz.
+
+**Karar kodu Webots sürümüyle aynı.** `web/cekirdek.js`; `pilot.py`, `guvenlik.py`, `tremaux.py` ve `karar.py`'deki istem kodunun JavaScript karşılığı. `tests/test_web.py`, 150 labirentte (4×4, 5×5 ve 6×6; 25'er seed; iki döngü ayarı) beş farklı seçiciyle ve Trémaux modunda, toplam 900 koşuyu Python'da ve JavaScript'te adım adım karşılaştırır. Her adımda hücre, modele sorulup sorulmadığı, seçenekler, kararın kaynağı, açıklama ve Ollama'ya gidecek isteğin tamamı (sistem mesajı, kullanıcı mesajı, JSON şeması) aynı çıkmalı. Karşılaştırma `pilot.py`'nin bütün dallarından geçer. Denemek için JavaScript'teki döngü korumasından 6 hamlelik tekrarı çıkardık; test 290 koşuda farkla düştü.
+
+Webots sürümünden farklar:
+
+- **Hedef ızgaradaki bir hücre.** Webots'ta çıkış dış duvardaki bir açıklık. Sitede drone bitişi ancak yanındaki hücreden, aradaki taraf açıksa görür. İstemde çıkıştan söz eden yerler bitişe göre yazılır (ÇIKIŞ etiketi yerine BİTİŞ, "o taraf bitiş hücresi", "tek BİTİŞ hücresini arıyorsun"); istemin geri kalanı aynı.
+- **Fizik ve sensör yok.** Drone hücrenin dört tarafını doğrudan labirent verisinden okur; bir hamle bir hücre.
+- Bütçe 2·n², 6×6'da 72 hamle. Model cevabı için süre sınırı sitede 10 sn, değiştirilebilir.
+
+**Ölçüm: 10 rastgele 6×6 labirent** (`web/arac/olc.mjs`, tohum 1–10; geliştirme ortamı, CPU; `qwen2.5:3b`, `temperature` 0, `seed` 0, süre sınırı 30 sn). 213 model kararının en yavaşı 5,5 sn sürdü (medyan 3,1 sn), yani sitedeki 10 sn sınırıyla da sonuç aynı olurdu.
+
+| Tohum | En kısa yol | Kural | Trémaux | Dil modeli | Modelin kararı / otomatik hamle |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 19 | 31 | 37 | 29 | 27 / 2 |
+| 2 | 18 | 44 | 50 | 62 | 31 / 31 |
+| 3 | 15 | 31 | 33 | 23 | 17 / 6 |
+| 4 | 19 | 21 | 21 | 21 | 8 / 13 |
+| 5 | 11 | 11 | 11 | 55 | 34 / 21 |
+| 6 | 14 | 14 | 14 | 16 | 12 / 4 |
+| 7 | 12 | 12 | 12 | 12 | 11 / 1 |
+| 8 | 14 | 30 | 32 | 58 | 29 / 29 |
+| 9 | 21 | 33 | 35 | 31 | 26 / 5 |
+| 10 | 15 | 21 | 21 | 29 | 18 / 11 |
+| **Ortalama** | 15,8 | **24,8** | 26,6 | 33,6 | |
+
+- **6×6'da model hem kuraldan hem Trémaux'dan kötü:** ortalama 33,6 hamle; kural 24,8, Trémaux 26,6. Model 10 labirentin 3'ünde kuraldan iyi (tohum 1, 3, 9), 5'inde kötü, 2'sinde eşit. Hepsinde bitişe vardı; yedek ve güvenlik katmanı hiç devreye girmedi, 213 cevabın hepsi geçerliydi.
+- **Farkın çoğu üç labirentten (tohum 2, 5, 8).** Üçünde de ilk farklı kararda iki yön de YENİ'ydi. Kural, eşit uzaklıkta sıradaki ilk yönü alır (KUZEY, DOĞU, GÜNEY, BATI); model öbürünü seçti. Modelin seçtiği kolda bitiş yoktu ve drone labirentin büyük bir kısmını gezip döndü; tohum 5'te en kısa yol 11 iken 55 hamle sürdü. Bu kararlarda kuralın seçimi de şans: iki YENİ yönden hangisinin bitişe gittiğini ikisi de bilmiyor. Modelin 213 kararının 198'inde hedef YENİ bir yerdi.
+- 10 labirent az; ortalamalar birkaç kötü koşuya çok bağlı. Webots sürümünün 30 labirentlik ölçümüyle (son sürümde model 22,3, basit kural 22,4) doğrudan karşılaştırılamaz: boyut, labirent üreticisi ve hedef farklı.
+- Site ile ölçüm aracı aynı kodu çalıştırıyor: tohum 10'da (sitenin varsayılan labirenti) iki yerde de 29 hamle.
+
+Dosyalar: `sonuclar/web_6x6_qwen2.5-3b.csv` (koşular) ve `sonuclar/web_6x6_qwen2.5-3b_kararlar.jsonl` (her hamle).
+
+
 ## Son sürüm: tamamen gezilmiş kollar sorulmuyor
 
 Yol takibi sürümüyle laptopta demo dünyası 17 hamle sürdü (46,2 sn; 12 kararı model verdi, 4 hamle otomatikti, 1 hamleyi güvenlik katmanı verdi). Aynı sürüm burada 15 hamle sürmüştü. Ekran görüntüsündeki sayaçlardan ve zemindeki çizgilerden hamle dizisini geri çıkardık: `KKBGGBKKGKGGGDGDG`. Buradaki dizi `KKBGGBKKGGGDGDG`; fark tek bir karar. Laptoptaki diziyi kodla yeniden oynattık:
@@ -56,7 +116,7 @@ Bu sürümde değişen: **tamamen gezilmiş kola açılan yön modele sunulmuyor
 - **Modele daha az soruluyor.** Seed 1–10'da modelin kararı 169'dan 119'a indi, otomatik hamle 32'den 83'e çıktı. Düşüş çoğunlukla koridorlardan: 53 "tek yön kaldı" hamlesinin 48'i iki açık taraflı bir hücredeydi. Geride tamamen gezilmiş bir kol kalan koridorda ilerlemek artık sorulmuyor. Düşen sorularda seçeneklerden biri kesin olarak işe yaramazdı.
 - **Modelin kalan zayıflığı geri dönüşte.** İki GEZİLDİ yön arasında uzak olanı seçebiliyor: geri dönüş kararlarının seed 1–10'da 7'sinin 1'inde, seed 11–30'da 14'ünün 5'inde. Uzaklık istemde yazıyor ama model karşılaştırmıyor. Bunu bu sürüm çözmüyor.
 - **Webots'ta demo dünyası yine 15 hamle**, yedek dünya 18 (yol takibi sürümüyle 16). Hamle dizileri 2B ile aynı; döngü ve bütçe koruması hiç devreye girmedi. Demo dünyasının iki koşusundan birinde bir karar 10 sn sınırını aştı ve o yönü güvenlik katmanı seçti (yedek); yol değişmedi. Demo dünyasında laptoptaki 10. hamlenin yerinde artık otomatik bir hamle var.
-- Son sürüm laptopta henüz denenmedi. GPU farkı yine bazı cevapları değiştirebilir, ama bilinen bir çıkmaza ikinci kez girmek artık modelin cevabına bağlı değil.
+- **Laptopta (RTX 4060) demo dünyası 41 sn'de çözüldü.** Ekran görüntüsü alınmadı; hamle sayısını ve kararların dağılımını bilmiyoruz. Yol takibi sürümünün laptoptaki 17 hamlesi 46,2 sn sürmüştü, hamle başına yaklaşık 2,7 sn. Bu hızla 41 sn yaklaşık 15 hamle eder, yani buradaki 15 hamlelik diziyle uyumlu. Bu bir tahmin, ölçüm değil.
 
 Ayrıntılar: [Son sürüm: 2B ve Webots](#son-sürüm-2b-ve-webots).
 
@@ -366,7 +426,7 @@ GPU'suz bir makinede model ve Webots aynı CPU çekirdeklerini paylaşır. Geli�
 
 **Ölçüm ortamı:** geliştirme ortamı (Linux, 4 CPU çekirdeği, GPU yok), Ollama 0.40.24, `qwen2.5:3b` (3,1 milyar parametre, Q4_K_M nicemleme; `ollama show` çıktısı). Ayarlar: `temperature` 0,2 (yol takibi sürümünden beri 0), `seed` 0, süre sınırı 10 sn. Eski istemde cevap yalnız yöndü; etiketli istemde önce hedef etiketi, sonra yön. Son sürümün seed 1–10 ölçümü bir kapsayıcıda yapıldı; seed 11–30 ve Webots ölçümleri o kapsayıcı yeniden başladıktan sonra. Yeniden başlama seed 11–30 koşusunu 17. labirentten sonra kesti ve koşu baştan tekrarlandı. Seed 11–17'nin 112 kararı iki koşuda harfi harfine aynı yolu verdi ama ikincisinde daha yavaştı (medyan 2,47 yerine 3,47 sn). Nedenini bilmiyoruz.
 
-**Laptopta hız testi** (Windows, RTX 4060, `tools/llm_hiz_testi.py`, 5 karar): modelin ilk yüklenmesi 9,7 sn, karar medyanı 0,20 sn, en kötü 0,50 sn; 5 cevabın 5'i geçerli. Bu, yukarıdaki CPU ölçümünden (medyan 3,0 sn) yaklaşık 15 kat hızlı; model büyük olasılıkla GPU'da çalıştı. Laptopta Webots'ta demo dünyasında eski istemle bir `llm` koşusu yapıldı: 23 hamlede çıktı (59,5 sn), 18 kararı model, 4 hamleyi güvenlik katmanı verdi, 1 hamle otomatikti; kararlar ekranda 0,2 sn görünüyordu. Aynı dünyada buradaki CPU koşusu 55 hamle sürmüştü; model aynı ama cevaplar farklı. Etiketli istemle laptopta demo dünyası 23 hamle sürdü (60,7 sn; 16 kararı model, 2 hamleyi güvenlik katmanı verdi, 5 hamle otomatikti); aynı sürüm burada 17 hamle sürmüştü. Yol takibi sürümüyle laptopta 17 hamle sürdü (46,2 sn; 12 kararı model, 1 hamleyi güvenlik katmanı verdi, 4 hamle otomatikti); burada 15 hamle sürmüştü ([Son sürüm](#son-sürüm-tamamen-gezilmiş-kollar-sorulmuyor)). Son sürüm laptopta henüz denenmedi. 2B değerlendirmeler laptopta tekrarlanmadı.
+**Laptopta hız testi** (Windows, RTX 4060, `tools/llm_hiz_testi.py`, 5 karar): modelin ilk yüklenmesi 9,7 sn, karar medyanı 0,20 sn, en kötü 0,50 sn; 5 cevabın 5'i geçerli. Bu, yukarıdaki CPU ölçümünden (medyan 3,0 sn) yaklaşık 15 kat hızlı; model büyük olasılıkla GPU'da çalıştı. Laptopta Webots'ta demo dünyasında eski istemle bir `llm` koşusu yapıldı: 23 hamlede çıktı (59,5 sn), 18 kararı model, 4 hamleyi güvenlik katmanı verdi, 1 hamle otomatikti; kararlar ekranda 0,2 sn görünüyordu. Aynı dünyada buradaki CPU koşusu 55 hamle sürmüştü; model aynı ama cevaplar farklı. Etiketli istemle laptopta demo dünyası 23 hamle sürdü (60,7 sn; 16 kararı model, 2 hamleyi güvenlik katmanı verdi, 5 hamle otomatikti); aynı sürüm burada 17 hamle sürmüştü. Yol takibi sürümüyle laptopta 17 hamle sürdü (46,2 sn; 12 kararı model, 1 hamleyi güvenlik katmanı verdi, 4 hamle otomatikti); burada 15 hamle sürmüştü ([Son sürüm](#son-sürüm-tamamen-gezilmiş-kollar-sorulmuyor)). Son sürümle laptopta demo dünyası 41 sn'de çözüldü; ekran görüntüsü alınmadığı için hamle sayısını bilmiyoruz. 2B değerlendirmeler ve site laptopta denenmedi.
 
 ### Son sürüm: 2B ve Webots
 
@@ -635,8 +695,8 @@ Dosyalar: `sonuclar/model_kiyas/`. Tablodaki `klasik` ve 3B'nin seed 1 değerler
 - **Drone neyi biliyor?** Labirentin dış boyutunu (5×5), hücre boyunu (0,6 m), GPS konumunu ve kendi yönünü. İç duvarları bilmez, sensörleriyle bulur. Gezdiği hücrelerin açık taraflarını hafızada tutar; istemdeki etiketler bu basit ızgara haritasından çıkar. SLAM ya da kamerayla görme yok.
 - **LLM ne iddia ediyor?** Drone'u Trémaux'dan hızlı yapmak iddiasında değil. Kararları model veriyor ve sonucu ölçülüyor. Eski istemle 3B model Trémaux'dan belirgin biçimde kötüydü (64,6'ya 23,0 hamle), etiketli istemle de kötüydü (29,2). Son sürümle 30 labirentte Trémaux'dan az hamle yaptı (22,3'e 24,6) ve LLM'siz basit bir kuralla neredeyse aynı (22,4). Seed 1–10'da 20,2 hamleyle ikisinden de iyiydi; seed 11–30'da Trémaux'dan iyi, basit kuraldan kötüydü (23,4'e 22,7). Yol takibi sürümüne göre düşüşün çoğu şans ([Son sürüm](#son-sürüm-tamamen-gezilmiş-kollar-sorulmuyor)).
 - **Zekânın bir kısmı kodda.** Etiketleri kod hesaplıyor: bilinen harita üzerinde genişlik öncelikli arama. Son sürümde kod ayrıca çıkış görününce drone'u dışarı çıkarıyor, model bilinen bir yolu seçince o yolu sonuna kadar sürüyor, `hedef` alanını hücredeki etiketlerle sınırlıyor ve tamamen gezilmiş kolları hiç sormuyor. "Önce YENİ, yoksa en yakın GEZİLDİ" diyen basit bir kural, aynı otomatik hamlelerle 30 labirentte ortalama 22,4 hamle yaptı, model 22,3. Modelin elinde kalan karar keşif sırası: hangi YENİ yöne gidileceği ve geri dönerken hangi GEZİLDİ yoldan gidileceği. Yalnız çıkışın olamayacağı yönler eleniyor: model GEREKSİZ bir yönü artık seçemiyor ama iki GEZİLDİ yönden uzak olanı seçebiliyor. YENİ'yi GEZİLDİ'ye tercih etmek koda yazılmadı; model onu istemdeki tanımlardan ve ipucu cümlesinden çıkarıyor.
-- **Ölçüm ortamı laptop değil.** Gerçek model ölçümleri geliştirme ortamında yapıldı: Linux, 4 CPU çekirdeği, GPU yok. Laptopta (RTX 4060) hız testi (karar medyanı 0,20 sn) ve demo dünyasında üç `llm` koşusu yapıldı: eski istemle 23 hamle, etiketli istemle 23, yol takibi sürümüyle 17. Aynı dünya burada etiketli istemle 17, yol takibi sürümüyle 15 hamle sürmüştü; aynı `seed` ile, `temperature` 0 iken bile GPU'daki sayısal farklar bazı cevapları değiştirdi. Son sürüm ve 2B değerlendirmeler laptopta denenmedi.
-- **`demo.ps1` laptopta denendi.** Geliştirme ortamında PowerShell yok, betik orada yalnız statik olarak denetlendi. Laptoptaki ilk çalıştırmada Webots'u bulamadı, çünkü Webots `C:\Webots` klasörüne kurulmuştu; kayıt defterinden arama bu yüzden eklendi. İkinci çalıştırmada Webots açılırken MySQL Shell'in OpenSSL DLL'i bir hata penceresi çıkardı, sonra demo eski istemle sonuna kadar gitti (23 hamle). Üçüncü çalıştırma (etiketli istem) iki düzeltmeden sonraydı: betik `-Webots` verilmeden Webots'u buldu ve demo sonuna kadar gitti. Bu çalıştırmada DLL penceresinin çıkıp çıkmadığını bilmiyoruz. Yol takibi sürümüyle yapılan laptop koşusu da sonuna kadar gitti (17 hamle).
+- **Ölçüm ortamı laptop değil.** Gerçek model ölçümleri geliştirme ortamında yapıldı: Linux, 4 CPU çekirdeği, GPU yok. Laptopta (RTX 4060) hız testi (karar medyanı 0,20 sn) ve demo dünyasında üç `llm` koşusu yapıldı: eski istemle 23 hamle, etiketli istemle 23, yol takibi sürümüyle 17. Aynı dünya burada etiketli istemle 17, yol takibi sürümüyle 15 hamle sürmüştü; aynı `seed` ile, `temperature` 0 iken bile GPU'daki sayısal farklar bazı cevapları değiştirdi. Son sürümle laptopta demo dünyası 41 sn'de çözüldü; hamle sayısı kaydedilmedi. 2B değerlendirmeler ve site laptopta denenmedi.
+- **`demo.ps1` laptopta denendi.** Geliştirme ortamında PowerShell yok, betik orada yalnız statik olarak denetlendi. Laptoptaki ilk çalıştırmada Webots'u bulamadı, çünkü Webots `C:\Webots` klasörüne kurulmuştu; kayıt defterinden arama bu yüzden eklendi. İkinci çalıştırmada Webots açılırken MySQL Shell'in OpenSSL DLL'i bir hata penceresi çıkardı, sonra demo eski istemle sonuna kadar gitti (23 hamle). Üçüncü çalıştırma (etiketli istem) iki düzeltmeden sonraydı: betik `-Webots` verilmeden Webots'u buldu ve demo sonuna kadar gitti. Bu çalıştırmada DLL penceresinin çıkıp çıkmadığını bilmiyoruz. Yol takibi sürümüyle (17 hamle) ve son sürümle (41 sn) yapılan laptop koşuları da sonuna kadar gitti.
 - **Kamera açısı:** Kamera, zemin görüntünün tamamını kaplayacak şekilde ayarlı. Görüntüyü fareyle döndürürsen arka plan görünür ve yazılar okunması zor bir zemine düşebilir. Reload World kamerayı da geri getirir.
 
 ## Testler
@@ -647,7 +707,7 @@ Dosyalar: `sonuclar/model_kiyas/`. Tablodaki `klasik` ve 3B'nin seed 1 değerler
 python -m unittest discover -s tests
 ```
 
-210 birim testi var. Webots ve Ollama gerekmez; Ollama istemcisi, testin açtığı küçük bir HTTP sunucusuyla denenir.
+214 birim testi var. Webots ve Ollama gerekmez; Ollama istemcisi, testin açtığı küçük bir HTTP sunucusuyla denenir.
 
 | Dosya | Ne denetleniyor |
 | --- | --- |
@@ -660,7 +720,11 @@ python -m unittest discover -s tests
 | `test_ayarlar.py`, `test_llm_hiz.py`, `test_degerlendir_2b.py` | Ortam değişkenleri; hız testi ve 2B değerlendirme araçları |
 | `test_istem_deneyi.py` | İstem deneyi aracının modele controller'la aynı istemi göndermesi; geri dönüş durumlarının seçimi; "doğru tür" puanı |
 
-Controller'ın kendisi (`labirent_drone.py`) birim testinde yok. Webots'ta `tools/toplu_kosu.py` ile koşularak denendi.
+| `test_web.py` | Sitenin karar kodunun Python'la aynı kararları vermesi (900 koşu, adım adım, Ollama'ya gidecek istek dahil); sitenin JavaScript testleri; `web/sunucu.py`'nin dosyaları doğru türle sunması |
+
+Sitenin JavaScript testleri `web/` klasöründen `node --test test/*.test.mjs` ile de koşar (49 test): labirent düzenleme; rastgele labirentin 300 tohumda çözülebilir olması ve her hücreye ulaşılması; kural ve Trémaux'nun 200 rastgele labirentte bitişe varması; koşu adımları, süre sınırı ve duraklatma; Ollama istemcisi; ölçüm aracı. Node kurulu değilse `test_web.py`'deki siteyle ilgili testler atlanır.
+
+Controller'ın kendisi (`labirent_drone.py`) birim testinde yok. Webots'ta `tools/toplu_kosu.py` ile koşularak denendi. Sitenin arayüzü (`uygulama.js`) de birim testinde yok; Chromium'da Playwright ile denendi: düzenleme, geri alma, klavye, kural, Trémaux ve dil modeli koşuları, localhost dışından açılma, dar ekran ve koyu tema.
 
 ## Dosyalar
 
@@ -687,6 +751,16 @@ labirent_drone/
     dunya_uret.py              seed'den .wbt dünyası üretir
     istem_deneyi.py            istem biçimlerini kayıtlı labirent durumlarında karşılaştırır (Ollama gerekir)
   tests/                       birim testleri
+  web/                         tarayıcı sürümü: 6×6 labirent düzenleyici
+    index.html, stil.css       sayfa
+    uygulama.js                arayüz: tahta, düzenleme, koşu kontrolü, karar paneli, günlük
+    cekirdek.js                karar kodu: pilot.py, guvenlik.py, tremaux.py ve istemin JavaScript karşılığı
+    labirent.js                ızgara, duvarlar, en kısa yol, rastgele çözülebilir labirent
+    kosu.js                    bir koşunun adımları: kim karar verir, süre sınırı, duraklatma
+    ollama.js                  tarayıcıdan Ollama'ya istek
+    sunucu.py                  siteyi 127.0.0.1:8000'de açar
+    arac/olc.mjs               karar kodunu Node'da rastgele labirentlerde toplu koşar
+    test/                      JavaScript testleri (node --test)
   sonuclar/                    ölçüm CSV'leri ve karar kayıtları; istem_gelistirme/ ara denemeler
   docs/tasarim.md              tasarım notu
 ```
@@ -727,6 +801,10 @@ python tools/istem_deneyi.py sonuclar/2b_qwen2.5-3b_kararlar.jsonl --seedler 1,2
 python tools/istem_deneyi.py sonuclar/2b_qwen2.5-3b_etiketli_kararlar.jsonl --seedler 1-10 \
     --durum 100 --bicimler hedef,hedef-s --geri-donus
 
+# sitenin karar kodunu Node'da rastgele 6×6 labirentlerde koş (web/ klasöründen; dil modeli için Ollama açık olmalı)
+(cd web && node arac/olc.mjs --tohumlar 1-10 --yontemler kural,tremaux,llm --model qwen2.5:3b --sure 30 \
+    --cikti ../sonuclar/web_6x6_qwen2.5-3b.csv --kararlar ../sonuclar/web_6x6_qwen2.5-3b_kararlar.jsonl)
+
 # Webots'u görüntüsüz koş (xvfb-run ile); gerçek modelle model düşünürken simülasyon bekler
 LABIRENT_CEKIRDEK=3 python tools/toplu_kosu.py --seedler 121 --modlar llm --paralel 1 \
     --cikti sonuc.csv --ham ham/ --goruntu goruntu/
@@ -744,3 +822,4 @@ LABIRENT_CEKIRDEK=3 python tools/toplu_kosu.py --seedler 121 --modlar llm --para
 8. Webots R2023b, "Starting Webots" (`--mode` seçeneği, Windows'ta `msys64\mingw64\bin`): <https://raw.githubusercontent.com/cyberbotics/webots/R2023b/docs/guide/starting-webots.md>
 9. Ollama model sayfası, `qwen2.5:3b`: <https://ollama.com/library/qwen2.5:3b>
 10. Ollama Windows indirme sayfası: <https://ollama.com/download/windows>
+11. WebLLM, `src/config.ts` (hazır model listesi: `Qwen2.5-3B-Instruct-q4f16_1-MLC`, `vram_required_MB`): <https://raw.githubusercontent.com/mlc-ai/web-llm/main/src/config.ts>
